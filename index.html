@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Chennai & Pondicherry — WebAR Companion</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <style>
+    body { margin: 0; overflow: hidden; font-family: system-ui, sans-serif; background: #111; color: #fff; }
+    #overlay {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      pointer-events: none;
+    }
+    .pill {
+      pointer-events: auto;
+      background: rgba(20, 20, 20, 0.78); backdrop-filter: blur(8px);
+      padding: 8px 14px; border-radius: 999px; font-size: 0.84rem;
+      border: 1px solid rgba(255,255,255,0.16); color: #fff; text-decoration: none;
+    }
+    #start-banner {
+      position: fixed; inset: 0; z-index: 30;
+      background: rgba(15, 15, 15, 0.92);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
+    }
+    #start-banner h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    #start-banner p { max-width: 420px; color: #cfcfcf; font-size: 0.92rem; line-height: 1.5; }
+    .btn {
+      margin-top: 14px; border: none; border-radius: 8px; padding: 12px 22px;
+      background: #B55239; color: #fff;
+      font-weight: 600; font-size: 0.95rem; cursor: pointer; text-decoration: none;
+    }
+    .btn.alt { background: rgba(255,255,255,0.12); margin-left: 8px; }
+  </style>
+</head>
+<body>
+  <div id="overlay">
+    <span class="pill">Chennai & Pondicherry · Point camera at printed photos</span>
+    <a class="pill" href="gallery.html">Browse Clips (32)</a>
+  </div>
+
+  <div id="start-banner">
+    <h1>Chennai & Pondicherry — WebAR</h1>
+    <p>Point your phone camera at any video-enabled photo in the printed book to watch the moment come alive. Prefer not to use AR? Browse all clips directly or scan any photo's fallback QR code.</p>
+    <div>
+      <button class="btn" id="start-ar">Start Camera AR</button>
+      <a class="btn alt" href="gallery.html">Open Gallery</a>
+    </div>
+  </div>
+
+  <a-scene
+    id="ar-scene"
+    mindar-image="imageTargetSrc: ./targets/targets.mind; autoStart: false; uiLoading: yes; uiScanning: yes;"
+    color-space="sRGB"
+    renderer="colorManagement: true, physicallyCorrectLights"
+    vr-mode-ui="enabled: false"
+    device-orientation-permission-ui="enabled: false"
+  >
+    <a-assets>
+      <video id="vid-0" src="./clips/f85c0708770c.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-1" src="./clips/b51f68fd15b9.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-2" src="./clips/1bd997cc0ea6.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-3" src="./clips/bce5cce9baf7.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-4" src="./clips/aa2b09b2ccb5.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-5" src="./clips/bea0286a714b.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-6" src="./clips/24c2dd995a18.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-7" src="./clips/6c73cd887c65.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-8" src="./clips/92f996884199.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-9" src="./clips/929550d6eed8.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-10" src="./clips/5552e13567db.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-11" src="./clips/f11e84089777.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-12" src="./clips/255a661e6dd9.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-13" src="./clips/bb36abc362b0.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-14" src="./clips/37755cad45ec.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-15" src="./clips/55f87bb77b25.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-16" src="./clips/2864a556a7f3.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-17" src="./clips/3d0703a077f6.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-18" src="./clips/1e2e8233181a.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-19" src="./clips/e74542fb99d6.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-20" src="./clips/bfa859a63f66.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-21" src="./clips/082c76157be9.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-22" src="./clips/d53047f4c7c2.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-23" src="./clips/81d4e341dfd7.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-24" src="./clips/3e1b718b49f8.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-25" src="./clips/df82449ea041.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-26" src="./clips/fc882e7fdbff.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-27" src="./clips/31ca13dadbb9.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-28" src="./clips/c9eaad76ba8a.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-29" src="./clips/7be0c02c6fa7.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-30" src="./clips/5edb2c1fe67a.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-31" src="./clips/7ddf5c430193.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video>
+    </a-assets>
+    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
+    <a-entity mindar-image-target="targetIndex: 0" data-video-id="vid-0"><a-video src="#vid-0" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 1" data-video-id="vid-1"><a-video src="#vid-1" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 2" data-video-id="vid-2"><a-video src="#vid-2" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 3" data-video-id="vid-3"><a-video src="#vid-3" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 4" data-video-id="vid-4"><a-video src="#vid-4" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 5" data-video-id="vid-5"><a-video src="#vid-5" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 6" data-video-id="vid-6"><a-video src="#vid-6" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 7" data-video-id="vid-7"><a-video src="#vid-7" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 8" data-video-id="vid-8"><a-video src="#vid-8" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 9" data-video-id="vid-9"><a-video src="#vid-9" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 10" data-video-id="vid-10"><a-video src="#vid-10" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 11" data-video-id="vid-11"><a-video src="#vid-11" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 12" data-video-id="vid-12"><a-video src="#vid-12" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 13" data-video-id="vid-13"><a-video src="#vid-13" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 14" data-video-id="vid-14"><a-video src="#vid-14" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 15" data-video-id="vid-15"><a-video src="#vid-15" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 16" data-video-id="vid-16"><a-video src="#vid-16" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 17" data-video-id="vid-17"><a-video src="#vid-17" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 18" data-video-id="vid-18"><a-video src="#vid-18" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 19" data-video-id="vid-19"><a-video src="#vid-19" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 20" data-video-id="vid-20"><a-video src="#vid-20" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 21" data-video-id="vid-21"><a-video src="#vid-21" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 22" data-video-id="vid-22"><a-video src="#vid-22" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 23" data-video-id="vid-23"><a-video src="#vid-23" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 24" data-video-id="vid-24"><a-video src="#vid-24" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 25" data-video-id="vid-25"><a-video src="#vid-25" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 26" data-video-id="vid-26"><a-video src="#vid-26" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 27" data-video-id="vid-27"><a-video src="#vid-27" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 28" data-video-id="vid-28"><a-video src="#vid-28" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 29" data-video-id="vid-29"><a-video src="#vid-29" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 30" data-video-id="vid-30"><a-video src="#vid-30" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 31" data-video-id="vid-31"><a-video src="#vid-31" width="1" height="0.66" position="0 0 0"></a-video></a-entity>
+  </a-scene>
+
+  <script>
+    const banner = document.getElementById('start-banner');
+    const scene = document.getElementById('ar-scene');
+    document.getElementById('start-ar').addEventListener('click', async () => {
+      banner.style.display = 'none';
+      const arSystem = scene.systems['mindar-image-system'];
+      if (arSystem) arSystem.start();
+    });
+    document.querySelectorAll('[mindar-image-target]').forEach(el => {
+      const vid = document.getElementById(el.dataset.videoId);
+      if (!vid) return;
+      el.addEventListener('targetFound', () => vid.play().catch(() => {}));
+      el.addEventListener('targetLost', () => vid.pause());
+    });
+  </script>
+</body>
+</html>
