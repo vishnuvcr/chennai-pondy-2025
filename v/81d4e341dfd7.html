@@ -4,143 +4,151 @@
   <meta charset="UTF-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>360° — 360° perspective from our December trip.</title>
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <title>360° — Scenes from the road between Chennai and Pondy.</title>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { margin: 0; overflow: hidden; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #13293D; color: #FBF6EE; }
-    #top {
-      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 20;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    }
-    .pill {
-      background: rgba(19,41,61,0.78); backdrop-filter: blur(10px);
-      color: #FBF6EE; text-decoration: none; border: 1px solid rgba(251,246,238,0.22);
-      border-radius: 99px; padding: 8px 13px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
-    }
-    #dir-arrow {
-      position: fixed; top: 50%; transform: translateY(-50%); z-index: 22;
-      background: rgba(232,176,59,0.92); color: #13293D; font-weight: 700; font-size: 0.82rem;
-      padding: 10px 14px; border-radius: 99px; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.35);
-      animation: pulse 1.3s ease-in-out infinite; cursor: pointer;
-    }
-    #dir-arrow.left { left: 12px; }
-    #dir-arrow.right { right: 12px; }
-    @keyframes pulse { 0%,100% { opacity: 0.92; } 50% { opacity: 0.6; } }
-    #bottom {
-      position: fixed; bottom: 14px; left: 12px; right: 12px; z-index: 20;
-      display: flex; flex-direction: column; gap: 8px; align-items: center;
-    }
-    .caption-bar {
-      background: rgba(19,41,61,0.78); backdrop-filter: blur(10px);
-      padding: 8px 14px; border-radius: 12px; font-size: 0.86rem; text-align: center;
-      max-width: 600px;
-    }
-    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
-    .hl-pill {
-      border: 1px solid rgba(232,176,59,0.65); background: rgba(19,41,61,0.82); color: #FDE7B4;
-      border-radius: 99px; padding: 6px 12px; font: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer;
-    }
-    .ctrl { background: #D45B56; color: #fff; border: none; border-radius: 99px; padding: 7px 13px; font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
-    .ctrl.sec { background: rgba(251,246,238,0.16); border: 1px solid rgba(251,246,238,0.28); }
+    html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#13293D; color:#FBF6EE; font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+    #gl-canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
+    #gl-canvas:active { cursor:grabbing; }
+    #hud { position:fixed; inset:0; z-index:10; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; padding:12px; }
+    .row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
+    .center-row { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
+    .pill, .hl-pill, .ctrl, #dir-arrow { pointer-events:auto; }
+    .pill { background:rgba(19,41,61,.8); backdrop-filter:blur(10px); color:#FBF6EE; text-decoration:none; border:1px solid rgba(251,246,238,.25); border-radius:99px; padding:8px 13px; font-size:.8rem; font-weight:600; }
+    #dir-arrow { position:fixed; top:50%; transform:translateY(-50%); z-index:15; background:rgba(232,176,59,.94); color:#13293D; font-weight:700; font-size:.82rem; padding:10px 14px; border-radius:99px; display:none; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.35); }
+    #dir-arrow.left { left:12px; } #dir-arrow.right { right:12px; }
+    .cap-bar { background:rgba(19,41,61,.78); backdrop-filter:blur(10px); padding:8px 14px; border-radius:12px; font-size:.86rem; text-align:center; margin:0 auto 6px; max-width:560px; }
+    .hl-pill { border:1px solid rgba(232,176,59,.65); background:rgba(19,41,61,.82); color:#FDE7B4; border-radius:99px; padding:6px 12px; font:inherit; font-size:.76rem; font-weight:600; cursor:pointer; }
+    .ctrl { background:#D45B56; color:#fff; border:none; border-radius:99px; padding:7px 14px; font:inherit; font-size:.78rem; font-weight:700; cursor:pointer; }
+    .ctrl.sec { background:rgba(251,246,238,.18); border:1px solid rgba(251,246,238,.3); }
   </style>
 </head>
 <body>
-  <div id="top">
-    <a class="pill" href="../index.html">&#8592; Gallery</a>
-    <div style="display:flex; gap:6px;"><a class="pill" href="d58f40f3c444.html">&#8592; Prev</a><a class="pill" href="3e1b718b49f8.html">Next &#8594;</a></div>
-  </div>
-
+  <canvas id="gl-canvas"></canvas>
   <div id="dir-arrow"></div>
-
-  <a-scene vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
-    <a-assets>
-      <video id="vid360" src="../clips/81d4e341dfd7_360.mp4" loop muted playsinline webkit-playsinline crossorigin="anonymous" preload="auto"></video>
-    </a-assets>
-    <a-videosphere src="#vid360" rotation="0 -90 0"></a-videosphere>
-    <a-entity id="cam-rig" rotation="0 0 0">
-      <a-camera id="cam" look-controls="magicWindowTrackingEnabled: false; touchEnabled: true; mouseEnabled: true"></a-camera>
-    </a-entity>
-  </a-scene>
-
-  <div id="bottom">
-    <div class="caption-bar">360° perspective from our December trip.</div>
-    <div class="row"><button class="hl-pill" data-yaw="0" data-pitch="0">Main Moment</button><button class="hl-pill" data-yaw="270" data-pitch="0">Side View</button><button class="hl-pill" data-yaw="135" data-pitch="0">Scenic Angle</button></div>
-    <div class="row">
-      <button class="ctrl" id="play-btn">Play</button>
-      <button class="ctrl sec" id="sound-btn">Sound: Off</button>
-      <button class="ctrl sec" id="gyro-btn">Gyro: Off</button>
-      <button class="ctrl sec" id="reset-btn">Reset View</button>
+  <div id="hud">
+    <div class="row"><a class="pill" href="../index.html">&#8592; Living Book</a><div style="display:flex;gap:6px;"><a class="pill" href="d4893693edbe.html">&#8592; Prev</a><a class="pill" href="3e1b718b49f8.html">Next &#8594;</a></div></div>
+    <div>
+      <div class="cap-bar">Scenes from the road between Chennai and Pondy.</div>
+      <div class="center-row" style="margin-bottom:6px;"><button class="hl-pill" data-yaw="0" data-pitch="0">Main Moment</button><button class="hl-pill" data-yaw="270" data-pitch="0">Side View</button><button class="hl-pill" data-yaw="135" data-pitch="0">Scenic Angle</button></div>
+      <div class="center-row">
+        <button class="ctrl" id="play-btn">Play</button>
+        <button class="ctrl sec" id="sound-btn">Sound: Off</button>
+        <button class="ctrl sec" id="gyro-btn">Gyro: Off</button>
+        <button class="ctrl sec" id="reset-btn">Reset</button>
+      </div>
     </div>
   </div>
-
   <script>
     const HIGHLIGHTS = [{"label": "Main Moment", "yaw": 0, "pitch": 0, "time": 2, "score": 60.79, "faces": 0}, {"label": "Side View", "yaw": 270, "pitch": 0, "time": 2, "score": 28.12, "faces": 0}, {"label": "Scenic Angle", "yaw": 135, "pitch": 0, "time": 2, "score": 24.47, "faces": 0}];
-    const vid = document.getElementById('vid360');
-    const cam = document.getElementById('cam');
+    const canvas = document.getElementById('gl-canvas');
+    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1100);
+
+    const video = document.createElement('video');
+    video.src = '../clips/81d4e341dfd7_360.mp4';
+    video.crossOrigin = 'anonymous';
+    video.loop = true;
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute('webkit-playsinline', '');
+
+    const texture = new THREE.VideoTexture(video);
+    texture.colorSpace = THREE.SRGBColorSpace;
+    const sphere = new THREE.SphereGeometry(500, 60, 40);
+    sphere.scale(-1, 1, 1);
+    const mesh = new THREE.Mesh(sphere, new THREE.MeshBasicMaterial({ map: texture }));
+    scene.add(mesh);
+
+    let lon = HIGHLIGHTS[0].yaw || 0, lat = HIGHLIGHTS[0].pitch || 0;
+    let targetLon = lon, targetLat = lat;
+    let isDragging = false, px = 0, py = 0, gyroOn = false;
+
+    function resize() {
+      renderer.setSize(window.innerWidth, window.innerHeight, false);
+      camera.aspect = window.innerWidth / window.innerHeight;
+      camera.updateProjectionMatrix();
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    canvas.addEventListener('pointerdown', e => { isDragging = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
+    canvas.addEventListener('pointermove', e => {
+      if (!isDragging || gyroOn) return;
+      targetLon += (px - e.clientX) * 0.16;
+      targetLat = Math.max(-80, Math.min(80, targetLat + (e.clientY - py) * 0.16));
+      px = e.clientX; py = e.clientY;
+    });
+    canvas.addEventListener('pointerup', () => { isDragging = false; });
+    canvas.addEventListener('pointercancel', () => { isDragging = false; });
+
+    function normAngle(a) { return ((a + 180) % 360 + 360) % 360 - 180; }
     const arrow = document.getElementById('dir-arrow');
     const playBtn = document.getElementById('play-btn');
     const soundBtn = document.getElementById('sound-btn');
     const gyroBtn = document.getElementById('gyro-btn');
-    let gyroOn = false;
-
-    function normAngle(a) {
-      let d = ((a + 180) % 360 + 360) % 360 - 180;
-      return d;
-    }
-
-    function lookAtYaw(targetYaw, targetPitch) {
-      const rot = cam.getAttribute('rotation') || {x: 0, y: 0, z: 0};
-      const rig = document.getElementById('cam-rig');
-      rig.setAttribute('rotation', `${targetPitch} ${targetYaw - rot.y} 0`);
-    }
 
     playBtn.addEventListener('click', () => {
-      if (vid.paused) { vid.play().catch(() => {}); playBtn.textContent = 'Pause'; }
-      else { vid.pause(); playBtn.textContent = 'Play'; }
+      if (video.paused) { video.play().catch(() => {}); playBtn.textContent = 'Pause'; }
+      else { video.pause(); playBtn.textContent = 'Play'; }
     });
-    soundBtn.addEventListener('click', () => {
-      vid.muted = !vid.muted;
-      soundBtn.textContent = vid.muted ? 'Sound: Off' : 'Sound: On';
-    });
-    document.getElementById('reset-btn').addEventListener('click', () => lookAtYaw(HIGHLIGHTS[0].yaw || 0, HIGHLIGHTS[0].pitch || 0));
+    soundBtn.addEventListener('click', () => { video.muted = !video.muted; soundBtn.textContent = video.muted ? 'Sound: Off' : 'Sound: On'; });
+    document.getElementById('reset-btn').addEventListener('click', () => { targetLon = HIGHLIGHTS[0].yaw || 0; targetLat = HIGHLIGHTS[0].pitch || 0; });
+    document.querySelectorAll('.hl-pill').forEach(b => b.addEventListener('click', () => {
+      targetLon = parseFloat(b.dataset.yaw) || 0;
+      targetLat = parseFloat(b.dataset.pitch) || 0;
+    }));
+
+    const zee = new THREE.Vector3(0, 0, 1);
+    const euler = new THREE.Euler();
+    const q0 = new THREE.Quaternion();
+    const q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
+    function onOrient(e) {
+      if (!gyroOn || e.alpha == null) return;
+      const a = THREE.MathUtils.degToRad(e.alpha || 0);
+      const b = THREE.MathUtils.degToRad(e.beta || 0);
+      const g = THREE.MathUtils.degToRad(e.gamma || 0);
+      const orient = THREE.MathUtils.degToRad((window.screen.orientation && window.screen.orientation.angle) || 0);
+      euler.set(b, a, -g, 'YXZ');
+      camera.quaternion.setFromEuler(euler);
+      camera.quaternion.multiply(q1);
+      camera.quaternion.multiply(q0.setFromAxisAngle(zee, -orient));
+    }
+    window.addEventListener('deviceorientation', onOrient);
 
     gyroBtn.addEventListener('click', async () => {
       if (!gyroOn && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-        try {
-          const res = await DeviceOrientationEvent.requestPermission();
-          if (res !== 'granted') return;
-        } catch (_) { return; }
+        try { if (await DeviceOrientationEvent.requestPermission() !== 'granted') return; } catch (_) { return; }
       }
       gyroOn = !gyroOn;
-      cam.setAttribute('look-controls', `magicWindowTrackingEnabled: ${gyroOn}; touchEnabled: true; mouseEnabled: true`);
       gyroBtn.textContent = gyroOn ? 'Gyro: On' : 'Gyro: Off';
     });
 
-    document.querySelectorAll('.hl-pill').forEach(btn => {
-      btn.addEventListener('click', () => lookAtYaw(parseFloat(btn.dataset.yaw), parseFloat(btn.dataset.pitch)));
-    });
-
-    // Directional Highlight Arrow HUD (shown when active highlight is > 35° off-screen)
-    setInterval(() => {
-      if (!HIGHLIGHTS.length) return;
-      const rot = cam.getAttribute('rotation') || {y: 0};
-      const rigRot = document.getElementById('cam-rig').getAttribute('rotation') || {y: 0};
-      const curYaw = (rot.y || 0) + (rigRot.y || 0);
-      const target = HIGHLIGHTS[0];
-      const delta = normAngle((target.yaw || 0) - curYaw);
-      if (Math.abs(delta) > 35) {
-        arrow.className = delta > 0 ? 'left' : 'right';
-        arrow.textContent = delta > 0 ? `◀ Look Left: ${target.label}` : `Look Right: ${target.label} ▶`;
+    function animate() {
+      requestAnimationFrame(animate);
+      if (!gyroOn) {
+        lon += (targetLon - lon) * 0.12;
+        lat += (targetLat - lat) * 0.12;
+        const phi = THREE.MathUtils.degToRad(90 - lat);
+        const theta = THREE.MathUtils.degToRad(lon);
+        camera.lookAt(500 * Math.sin(phi) * Math.cos(theta), 500 * Math.cos(phi), 500 * Math.sin(phi) * Math.sin(theta));
+      }
+      const delta = normAngle((HIGHLIGHTS[0].yaw || 0) - lon);
+      if (Math.abs(delta) > 35 && !gyroOn) {
+        arrow.className = delta > 0 ? 'right' : 'left';
+        arrow.textContent = delta > 0 ? `Look Right: ${HIGHLIGHTS[0].label} ▶` : `◀ Look Left: ${HIGHLIGHTS[0].label}`;
         arrow.style.display = 'block';
-        arrow.onclick = () => lookAtYaw(target.yaw || 0, target.pitch || 0);
+        arrow.onclick = () => { targetLon = HIGHLIGHTS[0].yaw || 0; targetLat = HIGHLIGHTS[0].pitch || 0; };
       } else {
         arrow.style.display = 'none';
       }
-    }, 220);
-
-    // Attempt gentle muted autoplay
-    vid.play().then(() => { playBtn.textContent = 'Pause'; }).catch(() => {});
+      renderer.render(scene, camera);
+    }
+    video.play().then(() => { playBtn.textContent = 'Pause'; }).catch(() => {});
+    animate();
   </script>
 </body>
 </html>

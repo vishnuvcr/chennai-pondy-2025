@@ -3,36 +3,36 @@
     "id": "f85c0708770c",
     "chapter_id": "ch_01",
     "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "Scenes from the road between Chennai and Pondy.",
+    "caption": "360° perspective from our December trip.",
     "is_360": true,
     "video_360_path": "clips/f85c0708770c_360.mp4",
     "video_flat_path": "clips/f85c0708770c_flat.mp4",
-    "aspect_ratio": 0.6667,
-    "best_yaw": 45.0,
+    "aspect_ratio": 1.0,
+    "best_yaw": 225.0,
     "best_pitch": -10.0,
     "highlights": [
       {
         "label": "Main Moment",
-        "yaw": 45,
+        "yaw": 225,
         "pitch": -10,
         "time": 2,
-        "score": 39.68,
+        "score": 69.52,
         "faces": 0
       },
       {
         "label": "Side View",
-        "yaw": 135,
+        "yaw": 315,
         "pitch": -10,
         "time": 2,
-        "score": 36.49,
+        "score": 65.85,
         "faces": 0
       },
       {
         "label": "Scenic Angle",
-        "yaw": 315,
-        "pitch": -10,
+        "yaw": 90,
+        "pitch": 0,
         "time": 2,
-        "score": 22.2,
+        "score": 59.75,
         "faces": 0
       }
     ],
@@ -48,31 +48,31 @@
     "video_360_path": "clips/b51f68fd15b9_360.mp4",
     "video_flat_path": "clips/b51f68fd15b9_flat.mp4",
     "aspect_ratio": 1.0,
-    "best_yaw": 90.0,
-    "best_pitch": 0.0,
+    "best_yaw": 45.0,
+    "best_pitch": -10.0,
     "highlights": [
       {
         "label": "Main Moment",
-        "yaw": 90,
-        "pitch": 0,
+        "yaw": 45,
+        "pitch": -10,
         "time": 2,
-        "score": 45.22,
+        "score": 64.4,
         "faces": 0
       },
       {
         "label": "Side View",
-        "yaw": 0,
-        "pitch": -10,
+        "yaw": 270,
+        "pitch": 0,
         "time": 2,
-        "score": 41.85,
+        "score": 56.02,
         "faces": 0
       },
       {
         "label": "Scenic Angle",
-        "yaw": 270,
+        "yaw": 135,
         "pitch": 0,
         "time": 2,
-        "score": 22.88,
+        "score": 49.8,
         "faces": 0
       }
     ],
@@ -88,31 +88,31 @@
     "video_360_path": "clips/1bd997cc0ea6_360.mp4",
     "video_flat_path": "clips/1bd997cc0ea6_flat.mp4",
     "aspect_ratio": 1.0,
-    "best_yaw": 90.0,
-    "best_pitch": -10.0,
+    "best_yaw": 45.0,
+    "best_pitch": 0.0,
     "highlights": [
       {
         "label": "Main Moment",
-        "yaw": 90,
-        "pitch": -10,
+        "yaw": 45,
+        "pitch": 0,
         "time": 2,
-        "score": 68.83,
+        "score": 69.25,
         "faces": 0
       },
       {
         "label": "Side View",
-        "yaw": 0,
-        "pitch": 0,
+        "yaw": 225,
+        "pitch": -10,
         "time": 2,
-        "score": 53.75,
+        "score": 68.31,
         "faces": 0
       },
       {
         "label": "Scenic Angle",
-        "yaw": 180,
+        "yaw": 135,
         "pitch": -10,
         "time": 2,
-        "score": 26.87,
+        "score": 62.5,
         "faces": 0
       }
     ],
@@ -143,36 +143,76 @@
     "video_360_path": "clips/aa2b09b2ccb5_360.mp4",
     "video_flat_path": "clips/aa2b09b2ccb5_flat.mp4",
     "aspect_ratio": 1.0,
-    "best_yaw": 315.0,
-    "best_pitch": 0.0,
+    "best_yaw": 45.0,
+    "best_pitch": -10.0,
     "highlights": [
       {
         "label": "Main Moment",
-        "yaw": 315,
-        "pitch": 0,
+        "yaw": 45,
+        "pitch": -10,
         "time": 2,
-        "score": 46.19,
+        "score": 64.12,
         "faces": 0
       },
       {
         "label": "Side View",
-        "yaw": 90,
-        "pitch": -10,
+        "yaw": 315,
+        "pitch": 0,
         "time": 2,
-        "score": 31.61,
+        "score": 46.8,
         "faces": 0
       },
       {
         "label": "Scenic Angle",
-        "yaw": 225,
+        "yaw": 135,
         "pitch": 0,
         "time": 2,
-        "score": 19.06,
+        "score": 33.16,
         "faces": 0
       }
     ],
     "duration_sec": 12.0,
     "url": "v/aa2b09b2ccb5.html"
+  },
+  {
+    "id": "92f996884199",
+    "chapter_id": "ch_01",
+    "chapter_title": "Chapter I — Coastlines & Good Company",
+    "caption": "Scenes from the road between Chennai and Pondy.",
+    "is_360": true,
+    "video_360_path": "clips/92f996884199_360.mp4",
+    "video_flat_path": "clips/92f996884199_flat.mp4",
+    "aspect_ratio": 0.6667,
+    "best_yaw": 135.0,
+    "best_pitch": 0.0,
+    "highlights": [
+      {
+        "label": "Main Moment",
+        "yaw": 135,
+        "pitch": 0,
+        "time": 2,
+        "score": 51.13,
+        "faces": 0
+      },
+      {
+        "label": "Side View",
+        "yaw": 315,
+        "pitch": 0,
+        "time": 2,
+        "score": 48.06,
+        "faces": 0
+      },
+      {
+        "label": "Scenic Angle",
+        "yaw": 45,
+        "pitch": 0,
+        "time": 2,
+        "score": 36.82,
+        "faces": 0
+      }
+    ],
+    "duration_sec": 12.0,
+    "url": "v/92f996884199.html"
   },
   {
     "id": "5552e13567db",
@@ -190,34 +230,44 @@
     "url": "v/5552e13567db.html"
   },
   {
-    "id": "f11e84089777",
+    "id": "37755cad45ec",
     "chapter_id": "ch_01",
     "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/f11e84089777.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
+    "caption": "Scenes from the road between Chennai and Pondy.",
+    "is_360": true,
+    "video_360_path": "clips/37755cad45ec_360.mp4",
+    "video_flat_path": "clips/37755cad45ec_flat.mp4",
+    "aspect_ratio": 0.6667,
+    "best_yaw": 270.0,
     "best_pitch": 0.0,
-    "highlights": [],
+    "highlights": [
+      {
+        "label": "Main Moment",
+        "yaw": 270,
+        "pitch": 0,
+        "time": 2,
+        "score": 53.59,
+        "faces": 0
+      },
+      {
+        "label": "Side View",
+        "yaw": 0,
+        "pitch": -10,
+        "time": 2,
+        "score": 30.11,
+        "faces": 0
+      },
+      {
+        "label": "Scenic Angle",
+        "yaw": 180,
+        "pitch": 0,
+        "time": 2,
+        "score": 23.4,
+        "faces": 0
+      }
+    ],
     "duration_sec": 12.0,
-    "url": "v/f11e84089777.html"
-  },
-  {
-    "id": "bb36abc362b0",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/bb36abc362b0.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/bb36abc362b0.html"
+    "url": "v/37755cad45ec.html"
   },
   {
     "id": "55f87bb77b25",
@@ -228,31 +278,31 @@
     "video_360_path": "clips/55f87bb77b25_360.mp4",
     "video_flat_path": "clips/55f87bb77b25_flat.mp4",
     "aspect_ratio": 0.6667,
-    "best_yaw": 135.0,
+    "best_yaw": 270.0,
     "best_pitch": 0.0,
     "highlights": [
       {
         "label": "Main Moment",
-        "yaw": 135,
+        "yaw": 270,
         "pitch": 0,
         "time": 2,
-        "score": 36.2,
+        "score": 46.5,
         "faces": 0
       },
       {
         "label": "Side View",
-        "yaw": 270,
-        "pitch": -10,
+        "yaw": 90,
+        "pitch": 0,
         "time": 2,
-        "score": 31.66,
+        "score": 33.27,
         "faces": 0
       },
       {
         "label": "Scenic Angle",
-        "yaw": 45,
+        "yaw": 180,
         "pitch": 0,
         "time": 2,
-        "score": 23.22,
+        "score": 31.93,
         "faces": 0
       }
     ],
@@ -695,14 +745,29 @@
     "url": "v/d58f40f3c444.html"
   },
   {
+    "id": "d4893693edbe",
+    "chapter_id": "ch_01",
+    "chapter_title": "Chapter I — Coastlines & Good Company",
+    "caption": "A candid moment caught in motion.",
+    "is_360": false,
+    "video_360_path": null,
+    "video_flat_path": "clips/d4893693edbe.mp4",
+    "aspect_ratio": 0.5625,
+    "best_yaw": 0.0,
+    "best_pitch": 0.0,
+    "highlights": [],
+    "duration_sec": 12.0,
+    "url": "v/d4893693edbe.html"
+  },
+  {
     "id": "81d4e341dfd7",
     "chapter_id": "ch_02",
     "chapter_title": "Chapter II — Mustard Walls & Slow Mornings",
-    "caption": "360° perspective from our December trip.",
+    "caption": "Scenes from the road between Chennai and Pondy.",
     "is_360": true,
     "video_360_path": "clips/81d4e341dfd7_360.mp4",
     "video_flat_path": "clips/81d4e341dfd7_flat.mp4",
-    "aspect_ratio": 1.0,
+    "aspect_ratio": 0.6667,
     "best_yaw": 0.0,
     "best_pitch": 0.0,
     "highlights": [
@@ -743,31 +808,31 @@
     "video_360_path": "clips/3e1b718b49f8_360.mp4",
     "video_flat_path": "clips/3e1b718b49f8_flat.mp4",
     "aspect_ratio": 0.6667,
-    "best_yaw": 315.0,
-    "best_pitch": 0.0,
+    "best_yaw": 90.0,
+    "best_pitch": -10.0,
     "highlights": [
       {
         "label": "Main Moment",
-        "yaw": 315,
-        "pitch": 0,
+        "yaw": 90,
+        "pitch": -10,
         "time": 2,
-        "score": 39.81,
+        "score": 44.88,
         "faces": 0
       },
       {
         "label": "Side View",
-        "yaw": 90,
-        "pitch": 0,
+        "yaw": 0,
+        "pitch": -10,
         "time": 2,
-        "score": 38.32,
+        "score": 44.03,
         "faces": 0
       },
       {
         "label": "Scenic Angle",
-        "yaw": 180,
-        "pitch": 0,
+        "yaw": 270,
+        "pitch": -10,
         "time": 2,
-        "score": 28.79,
+        "score": 40.78,
         "faces": 0
       }
     ],
