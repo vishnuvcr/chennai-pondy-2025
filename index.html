@@ -3,83 +3,149 @@
 <head>
   <meta charset="UTF-8">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Chennai & Pondicherry — WebAR Companion</title>
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chennai &amp; Pondicherry — Travel Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    body { margin: 0; overflow: hidden; font-family: system-ui, sans-serif; background: #111; color: #fff; }
-    #overlay {
-      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 20;
-      display: flex; justify-content: space-between; align-items: center; gap: 10px;
-      pointer-events: none;
+    :root {
+      --sand: #FBF6EE; --teal: #186F7E; --mustard: #E8B03B;
+      --coral: #D45B56; --navy: #13293D; --muted: #5E656B;
     }
-    .pill {
-      pointer-events: auto;
-      background: rgba(20, 20, 20, 0.78); backdrop-filter: blur(8px);
-      padding: 8px 14px; border-radius: 999px; font-size: 0.84rem;
-      border: 1px solid rgba(255,255,255,0.16); color: #fff; text-decoration: none;
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--sand); color: var(--navy); line-height: 1.45;
     }
-    #start-banner {
-      position: fixed; inset: 0; z-index: 30;
-      background: rgba(15, 15, 15, 0.92);
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 24px;
+    .hero {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+      color: #FBF6EE; padding: 40px 20px 36px; text-align: center;
+      position: relative; overflow: hidden;
     }
-    #start-banner h1 { margin: 0 0 8px; font-size: 1.5rem; }
-    #start-banner p { max-width: 420px; color: #cfcfcf; font-size: 0.92rem; line-height: 1.5; }
-    .btn {
-      margin-top: 14px; border: none; border-radius: 8px; padding: 12px 22px;
-      background: #B55239; color: #fff;
-      font-weight: 600; font-size: 0.95rem; cursor: pointer; text-decoration: none;
+    .eyebrow {
+      display: inline-block; background: var(--mustard); color: var(--navy);
+      font-size: 0.72rem; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 99px; margin-bottom: 12px;
     }
-    .btn.alt { background: rgba(255,255,255,0.12); margin-left: 8px; }
+    .hero h1 {
+      margin: 0; font-family: 'Playfair Display', Georgia, serif; font-style: italic;
+      font-size: clamp(2rem, 6vw, 3.1rem); line-height: 1.05;
+    }
+    .hero p {
+      max-width: 520px; margin: 12px auto 22px; color: rgba(251,246,238,0.88);
+      font-size: 0.95rem;
+    }
+    .cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--coral); color: #fff; text-decoration: none;
+      font-weight: 700; font-size: 0.95rem; padding: 13px 24px; border-radius: 99px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+    }
+    .filters {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      padding: 18px 16px 8px; max-width: 1120px; margin: 0 auto;
+    }
+    .chip {
+      border: 1.5px solid rgba(24,111,126,0.25); background: #fff; color: var(--navy);
+      border-radius: 99px; padding: 7px 14px; font: inherit; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    main { max-width: 1120px; margin: 10px auto 56px; padding: 0 16px; }
+    .grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(255px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: #fff; border-radius: 14px; overflow: hidden; text-decoration: none; color: inherit;
+      box-shadow: 0 6px 20px rgba(19,41,61,0.08); border: 1px solid rgba(19,41,61,0.06);
+      display: flex; flex-direction: column; transition: transform 0.16s ease;
+    }
+    .card:hover { transform: translateY(-3px); }
+    .thumb-wrap { position: relative; aspect-ratio: 3 / 2; background: var(--navy); }
+    .thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .badge {
+      position: absolute; top: 10px; left: 10px; padding: 4px 10px; border-radius: 99px;
+      font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .badge-360 { background: var(--mustard); color: var(--navy); }
+    .badge-hd { background: rgba(19,41,61,0.82); color: #fff; }
+    .card-body { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .cap { margin: 0; font-size: 0.9rem; font-weight: 500; }
+    .open-link { margin-top: auto; font-size: 0.8rem; font-weight: 700; color: var(--teal); }
+    footer { text-align: center; padding: 24px 16px 36px; font-size: 0.8rem; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div id="overlay">
-    <span class="pill">Chennai & Pondicherry · Point camera at printed photos</span>
-    <a class="pill" href="gallery.html">Browse Clips (32)</a>
-  </div>
+  <header class="hero">
+    <span class="eyebrow">December 25–28, 2025 &bull; 47 Video Moments</span>
+    <h1>Chennai &amp; Pondicherry</h1>
+    <p>Point your camera at the printed travel journal to unlock WebAR highlights, or explore every HD clip and interactive 360° sphere below.</p>
+    <a class="cta" href="ar.html">&#128247; Launch AR Book Scanner</a>
+  </header>
 
-  <div id="start-banner">
-    <h1>Chennai & Pondicherry — WebAR</h1>
-    <p>Point your phone camera at any video-enabled photo in the printed book to watch the moment come alive. Prefer not to use AR? Browse all clips directly or scan any photo's fallback QR code.</p>
-    <div>
-      <button class="btn" id="start-ar">Start Camera AR</button>
-      <a class="btn alt" href="gallery.html">Open Gallery</a>
-    </div>
-  </div>
-
-  <a-scene
-    id="ar-scene"
-    mindar-image="imageTargetSrc: ./targets/targets.mind; autoStart: false; uiLoading: yes; uiScanning: yes;"
-    color-space="sRGB"
-    renderer="colorManagement: true, physicallyCorrectLights"
-    vr-mode-ui="enabled: false"
-    device-orientation-permission-ui="enabled: false"
-  >
-    <a-assets>
-      <video id="vid-0" src="./clips/f85c0708770c.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-1" src="./clips/b51f68fd15b9.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-2" src="./clips/1bd997cc0ea6.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-3" src="./clips/bce5cce9baf7.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-4" src="./clips/aa2b09b2ccb5.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-5" src="./clips/bea0286a714b.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-6" src="./clips/24c2dd995a18.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-7" src="./clips/6c73cd887c65.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-8" src="./clips/92f996884199.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-9" src="./clips/929550d6eed8.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-10" src="./clips/5552e13567db.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-11" src="./clips/f11e84089777.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-12" src="./clips/255a661e6dd9.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-13" src="./clips/bb36abc362b0.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-14" src="./clips/37755cad45ec.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-15" src="./clips/55f87bb77b25.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-16" src="./clips/2864a556a7f3.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-17" src="./clips/3d0703a077f6.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-18" src="./clips/1e2e8233181a.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-19" src="./clips/e74542fb99d6.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-20" src="./clips/bfa859a63f66.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-21" src="./clips/082c76157be9.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-22" src="./clips/d53047f4c7c2.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-23" src="./clips/81d4e341dfd7.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-24" src="./clips/3e1b718b49f8.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-25" src="./clips/df82449ea041.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-26" src="./clips/fc882e7fdbff.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-27" src="./clips/31ca13dadbb9.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-28" src="./clips/c9eaad76ba8a.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-29" src="./clips/7be0c02c6fa7.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-30" src="./clips/5edb2c1fe67a.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video><video id="vid-31" src="./clips/7ddf5c430193.mp4" preload="auto" loop muted playsinline crossorigin="anonymous"></video>
-    </a-assets>
-    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-    <a-entity mindar-image-target="targetIndex: 0" data-video-id="vid-0"><a-video src="#vid-0" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 1" data-video-id="vid-1"><a-video src="#vid-1" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 2" data-video-id="vid-2"><a-video src="#vid-2" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 3" data-video-id="vid-3"><a-video src="#vid-3" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 4" data-video-id="vid-4"><a-video src="#vid-4" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 5" data-video-id="vid-5"><a-video src="#vid-5" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 6" data-video-id="vid-6"><a-video src="#vid-6" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 7" data-video-id="vid-7"><a-video src="#vid-7" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 8" data-video-id="vid-8"><a-video src="#vid-8" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 9" data-video-id="vid-9"><a-video src="#vid-9" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 10" data-video-id="vid-10"><a-video src="#vid-10" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 11" data-video-id="vid-11"><a-video src="#vid-11" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 12" data-video-id="vid-12"><a-video src="#vid-12" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 13" data-video-id="vid-13"><a-video src="#vid-13" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 14" data-video-id="vid-14"><a-video src="#vid-14" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 15" data-video-id="vid-15"><a-video src="#vid-15" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 16" data-video-id="vid-16"><a-video src="#vid-16" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 17" data-video-id="vid-17"><a-video src="#vid-17" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 18" data-video-id="vid-18"><a-video src="#vid-18" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 19" data-video-id="vid-19"><a-video src="#vid-19" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 20" data-video-id="vid-20"><a-video src="#vid-20" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 21" data-video-id="vid-21"><a-video src="#vid-21" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 22" data-video-id="vid-22"><a-video src="#vid-22" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 23" data-video-id="vid-23"><a-video src="#vid-23" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 24" data-video-id="vid-24"><a-video src="#vid-24" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 25" data-video-id="vid-25"><a-video src="#vid-25" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 26" data-video-id="vid-26"><a-video src="#vid-26" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 27" data-video-id="vid-27"><a-video src="#vid-27" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 28" data-video-id="vid-28"><a-video src="#vid-28" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 29" data-video-id="vid-29"><a-video src="#vid-29" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 30" data-video-id="vid-30"><a-video src="#vid-30" width="1" height="0.66" position="0 0 0"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 31" data-video-id="vid-31"><a-video src="#vid-31" width="1" height="0.66" position="0 0 0"></a-video></a-entity>
-  </a-scene>
+  <div class="filters"><button class="chip active" data-ch="all">All Moments</button><button class="chip" data-ch="__360">360° Interactive</button><button class="chip" data-ch="ch_01">Coastlines &amp; Good Company</button><button class="chip" data-ch="ch_02">Mustard Walls &amp; Slow Mornings</button><button class="chip" data-ch="ch_03">Postcards for the Road Home</button></div>
+  <main><div class="grid" id="gallery"><a class="card" href="v/f85c0708770c.html" data-ch="ch_01" data-360="1"><div class="thumb-wrap"><img src="targets/f85c0708770c.jpg" alt="Scenes from the road between Chennai and Pondy." loading="lazy"><span class="badge badge-360">360°</span></div><div class="card-body"><p class="cap">Scenes from the road between Chennai and Pondy.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/b51f68fd15b9.html" data-ch="ch_01" data-360="1"><div class="thumb-wrap"><img src="targets/b51f68fd15b9.jpg" alt="360° perspective from our December trip." loading="lazy"><span class="badge badge-360">360°</span></div><div class="card-body"><p class="cap">360° perspective from our December trip.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/1bd997cc0ea6.html" data-ch="ch_01" data-360="1"><div class="thumb-wrap"><img src="targets/1bd997cc0ea6.jpg" alt="360° perspective from our December trip." loading="lazy"><span class="badge badge-360">360°</span></div><div class="card-body"><p class="cap">360° perspective from our December trip.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/bce5cce9baf7.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/bce5cce9baf7.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/aa2b09b2ccb5.html" data-ch="ch_01" data-360="1"><div class="thumb-wrap"><img src="targets/aa2b09b2ccb5.jpg" alt="360° perspective from our December trip." loading="lazy"><span class="badge badge-360">360°</span></div><div class="card-body"><p class="cap">360° perspective from our December trip.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/5552e13567db.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/5552e13567db.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/f11e84089777.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/f11e84089777.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/bb36abc362b0.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/bb36abc362b0.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/55f87bb77b25.html" data-ch="ch_01" data-360="1"><div class="thumb-wrap"><img src="targets/55f87bb77b25.jpg" alt="Scenes from the road between Chennai and Pondy." loading="lazy"><span class="badge badge-360">360°</span></div><div class="card-body"><p class="cap">Scenes from the road between Chennai and Pondy.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/2864a556a7f3.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/2864a556a7f3.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/3d0703a077f6.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/3d0703a077f6.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/1e2e8233181a.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/1e2e8233181a.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/e74542fb99d6.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/e74542fb99d6.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/bfa859a63f66.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/bfa859a63f66.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/082c76157be9.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/082c76157be9.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/d53047f4c7c2.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/d53047f4c7c2.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/fc8f5ffb9bcb.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/fc8f5ffb9bcb.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/a6cc8efb42f1.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/a6cc8efb42f1.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/fa17c976626f.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/fa17c976626f.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/6101a2ea9401.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/6101a2ea9401.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/076534930b6c.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/076534930b6c.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/ab2809bb3abc.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/ab2809bb3abc.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/9cf847a0b88b.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/9cf847a0b88b.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/817bd3f22826.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/817bd3f22826.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/d66a262a856e.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/d66a262a856e.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/c904b6a9a240.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/c904b6a9a240.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/5eb57d88903e.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/5eb57d88903e.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/ef2fb97d03db.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/ef2fb97d03db.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/da2a8efb0480.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/da2a8efb0480.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/6dc9868945d0.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/6dc9868945d0.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/9853a757b2e4.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/9853a757b2e4.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/3426092814cc.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/3426092814cc.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/6e2328b25f22.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/6e2328b25f22.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/d0132e1f96d3.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/d0132e1f96d3.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/617c4754eae7.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/617c4754eae7.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/e83ac6d2b226.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/e83ac6d2b226.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/f5f0dc1b7633.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/f5f0dc1b7633.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/d58f40f3c444.html" data-ch="ch_01" data-360="0"><div class="thumb-wrap"><img src="targets/d58f40f3c444.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/81d4e341dfd7.html" data-ch="ch_02" data-360="1"><div class="thumb-wrap"><img src="targets/81d4e341dfd7.jpg" alt="360° perspective from our December trip." loading="lazy"><span class="badge badge-360">360°</span></div><div class="card-body"><p class="cap">360° perspective from our December trip.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/3e1b718b49f8.html" data-ch="ch_02" data-360="1"><div class="thumb-wrap"><img src="targets/3e1b718b49f8.jpg" alt="Scenes from the road between Chennai and Pondy." loading="lazy"><span class="badge badge-360">360°</span></div><div class="card-body"><p class="cap">Scenes from the road between Chennai and Pondy.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/df82449ea041.html" data-ch="ch_02" data-360="0"><div class="thumb-wrap"><img src="targets/df82449ea041.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/fc882e7fdbff.html" data-ch="ch_02" data-360="0"><div class="thumb-wrap"><img src="targets/fc882e7fdbff.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/31ca13dadbb9.html" data-ch="ch_02" data-360="0"><div class="thumb-wrap"><img src="targets/31ca13dadbb9.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/c9eaad76ba8a.html" data-ch="ch_02" data-360="0"><div class="thumb-wrap"><img src="targets/c9eaad76ba8a.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/7be0c02c6fa7.html" data-ch="ch_02" data-360="0"><div class="thumb-wrap"><img src="targets/7be0c02c6fa7.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/5edb2c1fe67a.html" data-ch="ch_02" data-360="0"><div class="thumb-wrap"><img src="targets/5edb2c1fe67a.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a>
+<a class="card" href="v/7ddf5c430193.html" data-ch="ch_02" data-360="0"><div class="thumb-wrap"><img src="targets/7ddf5c430193.jpg" alt="A candid moment caught in motion." loading="lazy"><span class="badge badge-hd">HD Clip</span></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p><span class="open-link">Watch &#8594;</span></div></a></div></main>
+  <footer>Private travel companion &bull; Chennai &amp; Pondicherry</footer>
 
   <script>
-    const banner = document.getElementById('start-banner');
-    const scene = document.getElementById('ar-scene');
-    document.getElementById('start-ar').addEventListener('click', async () => {
-      banner.style.display = 'none';
-      const arSystem = scene.systems['mindar-image-system'];
-      if (arSystem) arSystem.start();
-    });
-    document.querySelectorAll('[mindar-image-target]').forEach(el => {
-      const vid = document.getElementById(el.dataset.videoId);
-      if (!vid) return;
-      el.addEventListener('targetFound', () => vid.play().catch(() => {}));
-      el.addEventListener('targetLost', () => vid.pause());
-    });
+    const chips = document.querySelectorAll('.chip');
+    const cards = document.querySelectorAll('.card');
+    chips.forEach(chip => chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const f = chip.dataset.ch;
+      cards.forEach(card => {
+        const show = f === 'all' || (f === '__360' && card.dataset['360'] === '1') || card.dataset.ch === f;
+        card.style.display = show ? 'flex' : 'none';
+      });
+    }));
   </script>
 </body>
 </html>

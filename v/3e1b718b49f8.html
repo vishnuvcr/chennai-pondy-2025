@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>360° — Scenes from the road between Chennai and Pondy.</title>
+  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { margin: 0; overflow: hidden; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; background: #13293D; color: #FBF6EE; }
+    #top {
+      position: fixed; top: 12px; left: 12px; right: 12px; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .pill {
+      background: rgba(19,41,61,0.78); backdrop-filter: blur(10px);
+      color: #FBF6EE; text-decoration: none; border: 1px solid rgba(251,246,238,0.22);
+      border-radius: 99px; padding: 8px 13px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    #dir-arrow {
+      position: fixed; top: 50%; transform: translateY(-50%); z-index: 22;
+      background: rgba(232,176,59,0.92); color: #13293D; font-weight: 700; font-size: 0.82rem;
+      padding: 10px 14px; border-radius: 99px; display: none; box-shadow: 0 6px 20px rgba(0,0,0,0.35);
+      animation: pulse 1.3s ease-in-out infinite; cursor: pointer;
+    }
+    #dir-arrow.left { left: 12px; }
+    #dir-arrow.right { right: 12px; }
+    @keyframes pulse { 0%,100% { opacity: 0.92; } 50% { opacity: 0.6; } }
+    #bottom {
+      position: fixed; bottom: 14px; left: 12px; right: 12px; z-index: 20;
+      display: flex; flex-direction: column; gap: 8px; align-items: center;
+    }
+    .caption-bar {
+      background: rgba(19,41,61,0.78); backdrop-filter: blur(10px);
+      padding: 8px 14px; border-radius: 12px; font-size: 0.86rem; text-align: center;
+      max-width: 600px;
+    }
+    .row { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+    .hl-pill {
+      border: 1px solid rgba(232,176,59,0.65); background: rgba(19,41,61,0.82); color: #FDE7B4;
+      border-radius: 99px; padding: 6px 12px; font: inherit; font-size: 0.76rem; font-weight: 600; cursor: pointer;
+    }
+    .ctrl { background: #D45B56; color: #fff; border: none; border-radius: 99px; padding: 7px 13px; font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .ctrl.sec { background: rgba(251,246,238,0.16); border: 1px solid rgba(251,246,238,0.28); }
+  </style>
+</head>
+<body>
+  <div id="top">
+    <a class="pill" href="../index.html">&#8592; Gallery</a>
+    <div style="display:flex; gap:6px;"><a class="pill" href="81d4e341dfd7.html">&#8592; Prev</a><a class="pill" href="df82449ea041.html">Next &#8594;</a></div>
+  </div>
+
+  <div id="dir-arrow"></div>
+
+  <a-scene vr-mode-ui="enabled: false" device-orientation-permission-ui="enabled: false">
+    <a-assets>
+      <video id="vid360" src="../clips/3e1b718b49f8_360.mp4" loop muted playsinline webkit-playsinline crossorigin="anonymous" preload="auto"></video>
+    </a-assets>
+    <a-videosphere src="#vid360" rotation="0 -90 0"></a-videosphere>
+    <a-entity id="cam-rig" rotation="0 0 0">
+      <a-camera id="cam" look-controls="magicWindowTrackingEnabled: false; touchEnabled: true; mouseEnabled: true"></a-camera>
+    </a-entity>
+  </a-scene>
+
+  <div id="bottom">
+    <div class="caption-bar">Scenes from the road between Chennai and Pondy.</div>
+    <div class="row"><button class="hl-pill" data-yaw="315" data-pitch="0">Main Moment</button><button class="hl-pill" data-yaw="90" data-pitch="0">Side View</button><button class="hl-pill" data-yaw="180" data-pitch="0">Scenic Angle</button></div>
+    <div class="row">
+      <button class="ctrl" id="play-btn">Play</button>
+      <button class="ctrl sec" id="sound-btn">Sound: Off</button>
+      <button class="ctrl sec" id="gyro-btn">Gyro: Off</button>
+      <button class="ctrl sec" id="reset-btn">Reset View</button>
+    </div>
+  </div>
+
+  <script>
+    const HIGHLIGHTS = [{"label": "Main Moment", "yaw": 315, "pitch": 0, "time": 2, "score": 39.81, "faces": 0}, {"label": "Side View", "yaw": 90, "pitch": 0, "time": 2, "score": 38.32, "faces": 0}, {"label": "Scenic Angle", "yaw": 180, "pitch": 0, "time": 2, "score": 28.79, "faces": 0}];
+    const vid = document.getElementById('vid360');
+    const cam = document.getElementById('cam');
+    const arrow = document.getElementById('dir-arrow');
+    const playBtn = document.getElementById('play-btn');
+    const soundBtn = document.getElementById('sound-btn');
+    const gyroBtn = document.getElementById('gyro-btn');
+    let gyroOn = false;
+
+    function normAngle(a) {
+      let d = ((a + 180) % 360 + 360) % 360 - 180;
+      return d;
+    }
+
+    function lookAtYaw(targetYaw, targetPitch) {
+      const rot = cam.getAttribute('rotation') || {x: 0, y: 0, z: 0};
+      const rig = document.getElementById('cam-rig');
+      rig.setAttribute('rotation', `${targetPitch} ${targetYaw - rot.y} 0`);
+    }
+
+    playBtn.addEventListener('click', () => {
+      if (vid.paused) { vid.play().catch(() => {}); playBtn.textContent = 'Pause'; }
+      else { vid.pause(); playBtn.textContent = 'Play'; }
+    });
+    soundBtn.addEventListener('click', () => {
+      vid.muted = !vid.muted;
+      soundBtn.textContent = vid.muted ? 'Sound: Off' : 'Sound: On';
+    });
+    document.getElementById('reset-btn').addEventListener('click', () => lookAtYaw(HIGHLIGHTS[0].yaw || 0, HIGHLIGHTS[0].pitch || 0));
+
+    gyroBtn.addEventListener('click', async () => {
+      if (!gyroOn && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+        try {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (res !== 'granted') return;
+        } catch (_) { return; }
+      }
+      gyroOn = !gyroOn;
+      cam.setAttribute('look-controls', `magicWindowTrackingEnabled: ${gyroOn}; touchEnabled: true; mouseEnabled: true`);
+      gyroBtn.textContent = gyroOn ? 'Gyro: On' : 'Gyro: Off';
+    });
+
+    document.querySelectorAll('.hl-pill').forEach(btn => {
+      btn.addEventListener('click', () => lookAtYaw(parseFloat(btn.dataset.yaw), parseFloat(btn.dataset.pitch)));
+    });
+
+    // Directional Highlight Arrow HUD (shown when active highlight is > 35° off-screen)
+    setInterval(() => {
+      if (!HIGHLIGHTS.length) return;
+      const rot = cam.getAttribute('rotation') || {y: 0};
+      const rigRot = document.getElementById('cam-rig').getAttribute('rotation') || {y: 0};
+      const curYaw = (rot.y || 0) + (rigRot.y || 0);
+      const target = HIGHLIGHTS[0];
+      const delta = normAngle((target.yaw || 0) - curYaw);
+      if (Math.abs(delta) > 35) {
+        arrow.className = delta > 0 ? 'left' : 'right';
+        arrow.textContent = delta > 0 ? `◀ Look Left: ${target.label}` : `Look Right: ${target.label} ▶`;
+        arrow.style.display = 'block';
+        arrow.onclick = () => lookAtYaw(target.yaw || 0, target.pitch || 0);
+      } else {
+        arrow.style.display = 'none';
+      }
+    }, 220);
+
+    // Attempt gentle muted autoplay
+    vid.play().then(() => { playBtn.textContent = 'Pause'; }).catch(() => {});
+  </script>
+</body>
+</html>
