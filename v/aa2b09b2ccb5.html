@@ -4,151 +4,98 @@
   <meta charset="UTF-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>360° — 360° perspective from our December trip.</title>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+  <title>360° — The Alagarsamy crew chilling under the bamboo arch.</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5.11.4/index.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/video-plugin@5.11.4/index.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/markers-plugin@5.11.4/index.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/compass-plugin@5.11.4/index.min.css">
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.168.0/build/three.module.js",
+        "@photo-sphere-viewer/core": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5.11.4/index.module.js",
+        "@photo-sphere-viewer/equirectangular-video-adapter": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/equirectangular-video-adapter@5.11.4/index.module.js",
+        "@photo-sphere-viewer/video-plugin": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/video-plugin@5.11.4/index.module.js",
+        "@photo-sphere-viewer/gyroscope-plugin": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/gyroscope-plugin@5.11.4/index.module.js",
+        "@photo-sphere-viewer/markers-plugin": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/markers-plugin@5.11.4/index.module.js",
+        "@photo-sphere-viewer/compass-plugin": "https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/compass-plugin@5.11.4/index.module.js"
+      }
+    }
+  </script>
   <style>
-    html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#13293D; color:#FBF6EE; font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
-    #gl-canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
-    #gl-canvas:active { cursor:grabbing; }
-    #hud { position:fixed; inset:0; z-index:10; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; padding:12px; }
-    .row { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; }
-    .center-row { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; }
-    .pill, .hl-pill, .ctrl, #dir-arrow { pointer-events:auto; }
-    .pill { background:rgba(19,41,61,.8); backdrop-filter:blur(10px); color:#FBF6EE; text-decoration:none; border:1px solid rgba(251,246,238,.25); border-radius:99px; padding:8px 13px; font-size:.8rem; font-weight:600; }
-    #dir-arrow { position:fixed; top:50%; transform:translateY(-50%); z-index:15; background:rgba(232,176,59,.94); color:#13293D; font-weight:700; font-size:.82rem; padding:10px 14px; border-radius:99px; display:none; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.35); }
+    html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#13293D; font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
+    #viewer { width:100vw; height:100vh; }
+    #top-nav { position:fixed; top:12px; left:12px; right:12px; z-index:40; display:flex; justify-content:space-between; pointer-events:none; }
+    .pill, .hl-pill, #dir-arrow { pointer-events:auto; }
+    .pill { background:rgba(19,41,61,.82); backdrop-filter:blur(8px); color:#FBF6EE; text-decoration:none; border:1px solid rgba(251,246,238,.25); border-radius:99px; padding:8px 13px; font-size:.8rem; font-weight:600; }
+    #hl-bar { position:fixed; bottom:56px; left:12px; right:12px; z-index:40; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; pointer-events:none; }
+    .hl-pill { border:1px solid rgba(232,176,59,.7); background:rgba(19,41,61,.84); color:#FDE7B4; border-radius:99px; padding:6px 12px; font:inherit; font-size:.76rem; font-weight:600; cursor:pointer; }
+    #dir-arrow { position:fixed; top:50%; transform:translateY(-50%); z-index:45; background:rgba(232,176,59,.94); color:#13293D; font-weight:700; font-size:.82rem; padding:10px 14px; border-radius:99px; display:none; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.35); }
     #dir-arrow.left { left:12px; } #dir-arrow.right { right:12px; }
-    .cap-bar { background:rgba(19,41,61,.78); backdrop-filter:blur(10px); padding:8px 14px; border-radius:12px; font-size:.86rem; text-align:center; margin:0 auto 6px; max-width:560px; }
-    .hl-pill { border:1px solid rgba(232,176,59,.65); background:rgba(19,41,61,.82); color:#FDE7B4; border-radius:99px; padding:6px 12px; font:inherit; font-size:.76rem; font-weight:600; cursor:pointer; }
-    .ctrl { background:#D45B56; color:#fff; border:none; border-radius:99px; padding:7px 14px; font:inherit; font-size:.78rem; font-weight:700; cursor:pointer; }
-    .ctrl.sec { background:rgba(251,246,238,.18); border:1px solid rgba(251,246,238,.3); }
   </style>
 </head>
 <body>
-  <canvas id="gl-canvas"></canvas>
+  <div id="viewer"></div>
+  <div id="top-nav"><a class="pill" href="../index.html">&#8592; Living Book</a><div style="display:flex;gap:6px;"><a class="pill" href="bce5cce9baf7.html">&#8592; Prev</a><a class="pill" href="92f996884199.html">Next &#8594;</a></div></div>
   <div id="dir-arrow"></div>
-  <div id="hud">
-    <div class="row"><a class="pill" href="../index.html">&#8592; Living Book</a><div style="display:flex;gap:6px;"><a class="pill" href="bce5cce9baf7.html">&#8592; Prev</a><a class="pill" href="92f996884199.html">Next &#8594;</a></div></div>
-    <div>
-      <div class="cap-bar">360° perspective from our December trip.</div>
-      <div class="center-row" style="margin-bottom:6px;"><button class="hl-pill" data-yaw="45" data-pitch="-10">Main Moment</button><button class="hl-pill" data-yaw="315" data-pitch="0">Side View</button><button class="hl-pill" data-yaw="135" data-pitch="0">Scenic Angle</button></div>
-      <div class="center-row">
-        <button class="ctrl" id="play-btn">Play</button>
-        <button class="ctrl sec" id="sound-btn">Sound: Off</button>
-        <button class="ctrl sec" id="gyro-btn">Gyro: Off</button>
-        <button class="ctrl sec" id="reset-btn">Reset</button>
-      </div>
-    </div>
-  </div>
-  <script>
+  <div id="hl-bar"><button class="hl-pill" data-yaw="45" data-pitch="-10">Main Moment</button><button class="hl-pill" data-yaw="315" data-pitch="0">Side View</button><button class="hl-pill" data-yaw="135" data-pitch="0">Scenic Angle</button></div>
+  <script type="module">
+    import { Viewer } from '@photo-sphere-viewer/core';
+    import { EquirectangularVideoAdapter } from '@photo-sphere-viewer/equirectangular-video-adapter';
+    import { VideoPlugin } from '@photo-sphere-viewer/video-plugin';
+    import { GyroscopePlugin } from '@photo-sphere-viewer/gyroscope-plugin';
+    import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
+    import { CompassPlugin } from '@photo-sphere-viewer/compass-plugin';
+
     const HIGHLIGHTS = [{"label": "Main Moment", "yaw": 45, "pitch": -10, "time": 2, "score": 64.12, "faces": 0}, {"label": "Side View", "yaw": 315, "pitch": 0, "time": 2, "score": 46.8, "faces": 0}, {"label": "Scenic Angle", "yaw": 135, "pitch": 0, "time": 2, "score": 33.16, "faces": 0}];
-    const canvas = document.getElementById('gl-canvas');
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    const scene = new THREE.Scene();
-    const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1100);
+    const deg2rad = d => (d * Math.PI) / 180;
+    const normRad = r => { let d = (r + Math.PI) % (2 * Math.PI); if (d < 0) d += 2 * Math.PI; return d - Math.PI; };
 
-    const video = document.createElement('video');
-    video.src = '../clips/aa2b09b2ccb5_360.mp4';
-    video.crossOrigin = 'anonymous';
-    video.loop = true;
-    video.muted = true;
-    video.playsInline = true;
-    video.setAttribute('webkit-playsinline', '');
-
-    const texture = new THREE.VideoTexture(video);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    const sphere = new THREE.SphereGeometry(500, 60, 40);
-    sphere.scale(-1, 1, 1);
-    const mesh = new THREE.Mesh(sphere, new THREE.MeshBasicMaterial({ map: texture }));
-    scene.add(mesh);
-
-    let lon = HIGHLIGHTS[0].yaw || 0, lat = HIGHLIGHTS[0].pitch || 0;
-    let targetLon = lon, targetLat = lat;
-    let isDragging = false, px = 0, py = 0, gyroOn = false;
-
-    function resize() {
-      renderer.setSize(window.innerWidth, window.innerHeight, false);
-      camera.aspect = window.innerWidth / window.innerHeight;
-      camera.updateProjectionMatrix();
-    }
-    window.addEventListener('resize', resize);
-    resize();
-
-    canvas.addEventListener('pointerdown', e => { isDragging = true; px = e.clientX; py = e.clientY; canvas.setPointerCapture(e.pointerId); });
-    canvas.addEventListener('pointermove', e => {
-      if (!isDragging || gyroOn) return;
-      targetLon += (px - e.clientX) * 0.16;
-      targetLat = Math.max(-80, Math.min(80, targetLat + (e.clientY - py) * 0.16));
-      px = e.clientX; py = e.clientY;
+    const viewer = new Viewer({
+      container: document.getElementById('viewer'),
+      adapter: [EquirectangularVideoAdapter, { muted: true, autoplay: true, resolution: 64 }],
+      panorama: { source: '../clips/aa2b09b2ccb5_360.mp4' },
+      caption: "The Alagarsamy crew chilling under the bamboo arch.",
+      defaultYaw: deg2rad(HIGHLIGHTS[0].yaw || 0),
+      defaultPitch: deg2rad(HIGHLIGHTS[0].pitch || 0),
+      navbar: ['videoPlay', 'videoVolume', 'gyroscope', 'caption', 'fullscreen'],
+      plugins: [
+        [VideoPlugin, { progressbar: true }],
+        [GyroscopePlugin, { touchmove: true }],
+        [CompassPlugin, { position: 'top left' }],
+        [MarkersPlugin, {
+          markers: HIGHLIGHTS.map((h, i) => ({
+            id: 'hl-' + i,
+            position: { yaw: deg2rad(h.yaw || 0), pitch: deg2rad(h.pitch || 0) },
+            html: `<div style="background:#E8B03B;color:#13293D;font-weight:700;font-size:11px;padding:4px 9px;border-radius:99px;box-shadow:0 3px 10px rgba(0,0,0,.4);">● ${h.label}</div>`,
+          })),
+        }],
+      ],
     });
-    canvas.addEventListener('pointerup', () => { isDragging = false; });
-    canvas.addEventListener('pointercancel', () => { isDragging = false; });
 
-    function normAngle(a) { return ((a + 180) % 360 + 360) % 360 - 180; }
     const arrow = document.getElementById('dir-arrow');
-    const playBtn = document.getElementById('play-btn');
-    const soundBtn = document.getElementById('sound-btn');
-    const gyroBtn = document.getElementById('gyro-btn');
-
-    playBtn.addEventListener('click', () => {
-      if (video.paused) { video.play().catch(() => {}); playBtn.textContent = 'Pause'; }
-      else { video.pause(); playBtn.textContent = 'Play'; }
-    });
-    soundBtn.addEventListener('click', () => { video.muted = !video.muted; soundBtn.textContent = video.muted ? 'Sound: Off' : 'Sound: On'; });
-    document.getElementById('reset-btn').addEventListener('click', () => { targetLon = HIGHLIGHTS[0].yaw || 0; targetLat = HIGHLIGHTS[0].pitch || 0; });
-    document.querySelectorAll('.hl-pill').forEach(b => b.addEventListener('click', () => {
-      targetLon = parseFloat(b.dataset.yaw) || 0;
-      targetLat = parseFloat(b.dataset.pitch) || 0;
-    }));
-
-    const zee = new THREE.Vector3(0, 0, 1);
-    const euler = new THREE.Euler();
-    const q0 = new THREE.Quaternion();
-    const q1 = new THREE.Quaternion(-Math.sqrt(0.5), 0, 0, Math.sqrt(0.5));
-    function onOrient(e) {
-      if (!gyroOn || e.alpha == null) return;
-      const a = THREE.MathUtils.degToRad(e.alpha || 0);
-      const b = THREE.MathUtils.degToRad(e.beta || 0);
-      const g = THREE.MathUtils.degToRad(e.gamma || 0);
-      const orient = THREE.MathUtils.degToRad((window.screen.orientation && window.screen.orientation.angle) || 0);
-      euler.set(b, a, -g, 'YXZ');
-      camera.quaternion.setFromEuler(euler);
-      camera.quaternion.multiply(q1);
-      camera.quaternion.multiply(q0.setFromAxisAngle(zee, -orient));
-    }
-    window.addEventListener('deviceorientation', onOrient);
-
-    gyroBtn.addEventListener('click', async () => {
-      if (!gyroOn && typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
-        try { if (await DeviceOrientationEvent.requestPermission() !== 'granted') return; } catch (_) { return; }
-      }
-      gyroOn = !gyroOn;
-      gyroBtn.textContent = gyroOn ? 'Gyro: On' : 'Gyro: Off';
-    });
-
-    function animate() {
-      requestAnimationFrame(animate);
-      if (!gyroOn) {
-        lon += (targetLon - lon) * 0.12;
-        lat += (targetLat - lat) * 0.12;
-        const phi = THREE.MathUtils.degToRad(90 - lat);
-        const theta = THREE.MathUtils.degToRad(lon);
-        camera.lookAt(500 * Math.sin(phi) * Math.cos(theta), 500 * Math.cos(phi), 500 * Math.sin(phi) * Math.sin(theta));
-      }
-      const delta = normAngle((HIGHLIGHTS[0].yaw || 0) - lon);
-      if (Math.abs(delta) > 35 && !gyroOn) {
+    const targetYawRad = deg2rad(HIGHLIGHTS[0].yaw || 0);
+    const targetPitchRad = deg2rad(HIGHLIGHTS[0].pitch || 0);
+    viewer.addEventListener('position-updated', ({ position }) => {
+      const delta = normRad(targetYawRad - position.yaw);
+      if (Math.abs(delta) > deg2rad(35)) {
         arrow.className = delta > 0 ? 'right' : 'left';
         arrow.textContent = delta > 0 ? `Look Right: ${HIGHLIGHTS[0].label} ▶` : `◀ Look Left: ${HIGHLIGHTS[0].label}`;
         arrow.style.display = 'block';
-        arrow.onclick = () => { targetLon = HIGHLIGHTS[0].yaw || 0; targetLat = HIGHLIGHTS[0].pitch || 0; };
+        arrow.onclick = () => viewer.animate({ yaw: targetYawRad, pitch: targetPitchRad, speed: '120rpm' });
       } else {
         arrow.style.display = 'none';
       }
-      renderer.render(scene, camera);
-    }
-    video.play().then(() => { playBtn.textContent = 'Pause'; }).catch(() => {});
-    animate();
+    });
+
+    document.querySelectorAll('.hl-pill').forEach(btn => {
+      btn.addEventListener('click', () => viewer.animate({
+        yaw: deg2rad(parseFloat(btn.dataset.yaw) || 0),
+        pitch: deg2rad(parseFloat(btn.dataset.pitch) || 0),
+        speed: '120rpm',
+      }));
+    });
   </script>
 </body>
 </html>
