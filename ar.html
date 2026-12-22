@@ -4,111 +4,146 @@
   <meta charset="UTF-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>Chennai &amp; Pondicherry — AR Book Scanner</title>
-  <script src="https://aframe.io/releases/1.5.0/aframe.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-aframe.prod.js"></script>
+  <title>Chennai &amp; Pondicherry — Living Photo AR</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/",
+        "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+      }
+    }
+  </script>
   <style>
-    html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:transparent !important; font-family:'Plus Jakarta Sans',system-ui,sans-serif; color:#FBF6EE; }
-    .a-canvas { background:transparent !important; position:fixed !important; inset:0 !important; z-index:1 !important; }
-    #hud-layer { position:fixed; inset:0; z-index:10; pointer-events:none; display:flex; flex-direction:column; justify-content:space-between; padding:12px; }
-    .top-bar { display:flex; justify-content:space-between; align-items:center; gap:8px; }
-    .pill { pointer-events:auto; background:rgba(19,41,61,.82); backdrop-filter:blur(8px); color:#FBF6EE; text-decoration:none; border:1px solid rgba(251,246,238,.25); border-radius:99px; padding:8px 14px; font-size:.8rem; font-weight:600; }
-    #inapp-banner { display:none; pointer-events:auto; margin:8px auto 0; max-width:440px; background:#D45B56; color:#fff; padding:10px 14px; border-radius:12px; font-size:.82rem; font-weight:600; text-align:center; }
-    #start-overlay { pointer-events:auto; position:fixed; inset:0; z-index:20; background:linear-gradient(155deg,rgba(19,41,61,.96),rgba(24,111,126,.94)); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:28px; }
-    #start-overlay h1 { font-family:'Playfair Display',serif; font-style:italic; font-size:2rem; margin:0 0 10px; color:#E8B03B; }
-    #start-overlay p { max-width:400px; font-size:.92rem; line-height:1.5; color:rgba(251,246,238,.88); margin:0 0 18px; }
-    #start-btn { border:none; border-radius:99px; padding:15px 28px; cursor:pointer; background:#D45B56; color:#fff; font:inherit; font-weight:700; font-size:1rem; box-shadow:0 10px 28px rgba(0,0,0,.35); }
-    #error-msg { margin-top:14px; max-width:400px; color:#FFD2CE; font-size:.84rem; }
-    #controls-hud { pointer-events:auto; background:rgba(19,41,61,.86); backdrop-filter:blur(10px); border:1px solid rgba(232,176,59,.55); border-radius:14px; padding:11px 14px; display:none; flex-direction:column; gap:8px; }
-    #controls-hud.visible { display:flex; }
-    .hud-row { display:flex; flex-wrap:wrap; gap:8px; }
-    .hud-btn { border:none; border-radius:99px; padding:8px 14px; font:inherit; font-size:.78rem; font-weight:700; cursor:pointer; text-decoration:none; }
-    #mute-btn { background:#E8B03B; color:#13293D; }
-    #pause-btn { background:rgba(251,246,238,.18); color:#fff; }
-    #expand-btn { background:#186F7E; color:#fff; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      overflow: hidden; background: transparent !important;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #FBF6EE;
+    }
+    #ar-container {
+      position: fixed; inset: 0; width: 100vw; height: 100vh;
+      overflow: hidden; z-index: 1; background: #0B1824;
+    }
+    #ar-video { display: none; }
+    #hud {
+      position: fixed; inset: 0; z-index: 10; pointer-events: none;
+      display: flex; flex-direction: column; justify-content: space-between; padding: 12px;
+    }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .pill {
+      pointer-events: auto; background: rgba(19, 41, 61, 0.84); backdrop-filter: blur(8px);
+      color: #FBF6EE; text-decoration: none; border: 1px solid rgba(251, 246, 238, 0.25);
+      border-radius: 99px; padding: 7px 13px; font-size: 0.78rem; font-weight: 600; cursor: pointer;
+    }
+    #debug-log {
+      pointer-events: auto; display: none; margin-top: 8px; max-height: 32vh; overflow-y: auto;
+      background: rgba(8, 18, 28, 0.92); border: 1px solid rgba(232, 176, 59, 0.55);
+      border-radius: 10px; padding: 8px 10px; font-family: ui-monospace, monospace;
+      font-size: 0.72rem; line-height: 1.4; color: #FDE7B4; white-space: pre-wrap;
+    }
+    #debug-log.open { display: block; }
+    #start-overlay {
+      pointer-events: auto; position: fixed; inset: 0; z-index: 20;
+      background: linear-gradient(155deg, rgba(19, 41, 61, 0.96), rgba(24, 111, 126, 0.94));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 28px;
+    }
+    #start-overlay h1 {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: 2rem; margin: 0 0 10px; color: #E8B03B;
+    }
+    #start-overlay p {
+      max-width: 400px; font-size: 0.92rem; line-height: 1.5;
+      color: rgba(251, 246, 238, 0.9); margin: 0 0 20px;
+    }
+    #start-btn {
+      border: none; border-radius: 99px; padding: 15px 30px; cursor: pointer;
+      background: #D45B56; color: #fff; font: inherit; font-weight: 700; font-size: 1rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    #controls-hud {
+      pointer-events: auto; background: rgba(19, 41, 61, 0.88); backdrop-filter: blur(10px);
+      border: 1px solid rgba(232, 176, 59, 0.55); border-radius: 14px; padding: 11px 14px;
+      display: none; flex-direction: column; gap: 8px;
+    }
+    #controls-hud.visible { display: flex; }
+    .hud-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .hud-btn {
+      border: none; border-radius: 99px; padding: 8px 14px; font: inherit;
+      font-size: 0.78rem; font-weight: 700; cursor: pointer; text-decoration: none;
+    }
+    #mute-btn { background: #E8B03B; color: #13293D; }
+    #pause-btn { background: rgba(251, 246, 238, 0.2); color: #fff; }
+    #expand-btn { background: #186F7E; color: #fff; }
   </style>
 </head>
 <body>
-  <div id="hud-layer">
+  <div id="ar-container"></div>
+  <video id="ar-video" playsinline webkit-playsinline muted loop crossorigin="anonymous" preload="none"></video>
+
+  <div id="hud">
     <div>
       <div class="top-bar">
         <a class="pill" href="index.html">&#8592; Living Book</a>
-        <span class="pill" id="status-pill">Ready (14 AR targets)</span>
+        <div style="display:flex; gap:6px; align-items:center;">
+          <span class="pill" id="status-pill">Ready (11 targets)</span>
+          <button class="pill" id="log-toggle" type="button">Log</button>
+        </div>
       </div>
-      <div id="inapp-banner">In-app browser detected. Tap &#8942; &#8594; Open in Chrome / Safari to enable camera.</div>
+      <div id="debug-log"></div>
     </div>
+
     <div id="controls-hud">
-      <div id="hud-title" style="font-size:.9rem;font-weight:600;"></div>
+      <div id="hud-title" style="font-size:0.9rem; font-weight:600;"></div>
       <div class="hud-row">
-        <button class="hud-btn" id="mute-btn">Unmute</button>
-        <button class="hud-btn" id="pause-btn">Pause</button>
-        <a class="hud-btn" id="expand-btn" href="#">Open 360° &#8594;</a>
+        <button class="hud-btn" id="mute-btn" type="button">Unmute</button>
+        <button class="hud-btn" id="pause-btn" type="button">Pause</button>
+        <a class="hud-btn" id="expand-btn" href="#">Open Full 360° &#8594;</a>
       </div>
     </div>
   </div>
 
   <div id="start-overlay">
     <h1>Chennai &amp; Pondicherry</h1>
-    <p>Launch your camera to watch flagship photos come alive directly inside their printed frames.</p>
+    <p>Tap below to launch your camera and watch printed photos come alive right inside their frames.</p>
     <button id="start-btn" type="button">Launch AR Camera</button>
-    <div id="error-msg"></div>
   </div>
 
-  <a-scene
-    id="ar-scene"
-    mindar-image="imageTargetSrc: ./targets/targets.mind; autoStart: false; uiLoading: no; uiScanning: yes;"
-    color-space="sRGB"
-    renderer="colorManagement: true, physicallyCorrectLights, alpha: true"
-    vr-mode-ui="enabled: false"
-    device-orientation-permission-ui="enabled: false"
-  >
-    <!-- Single recycled video decoder for fast mobile WebGL performance -->
-    <a-assets>
-      <video id="ar-video" playsinline webkit-playsinline muted loop crossorigin="anonymous" preload="none"></video>
-    </a-assets>
-    <a-camera position="0 0 0" look-controls="enabled: false"></a-camera>
-    <a-entity mindar-image-target="targetIndex: 0" data-idx="0"><a-video id="plane-0" src="#ar-video" width="1" height="1.0" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 1" data-idx="1"><a-video id="plane-1" src="#ar-video" width="1" height="1.0" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 2" data-idx="2"><a-video id="plane-2" src="#ar-video" width="1" height="1.0" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 3" data-idx="3"><a-video id="plane-3" src="#ar-video" width="1" height="1.0" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 4" data-idx="4"><a-video id="plane-4" src="#ar-video" width="1" height="0.667" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 5" data-idx="5"><a-video id="plane-5" src="#ar-video" width="1" height="0.667" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 6" data-idx="6"><a-video id="plane-6" src="#ar-video" width="1" height="0.667" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 7" data-idx="7"><a-video id="plane-7" src="#ar-video" width="1" height="0.667" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 8" data-idx="8"><a-video id="plane-8" src="#ar-video" width="1" height="0.667" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 9" data-idx="9"><a-video id="plane-9" src="#ar-video" width="1" height="1.5" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 10" data-idx="10"><a-video id="plane-10" src="#ar-video" width="1" height="0.562" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 11" data-idx="11"><a-video id="plane-11" src="#ar-video" width="1" height="0.562" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 12" data-idx="12"><a-video id="plane-12" src="#ar-video" width="1" height="0.562" position="0 0 0.01" visible="false"></a-video></a-entity><a-entity mindar-image-target="targetIndex: 13" data-idx="13"><a-video id="plane-13" src="#ar-video" width="1" height="0.562" position="0 0 0.01" visible="false"></a-video></a-entity>
-  </a-scene>
+  <script type="module">
+    import * as THREE from 'three';
+    import { MindARThree } from 'mindar-image-three';
 
-  <script>
-    const CLIPS = [{"id": "f85c0708770c", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "360° perspective from our December trip.", "is_360": true, "video_360_path": "clips/f85c0708770c_360.mp4", "video_flat_path": "clips/f85c0708770c_flat.mp4", "aspect_ratio": 1.0, "best_yaw": 225.0, "best_pitch": -10.0, "highlights": [{"label": "Main Moment", "yaw": 225, "pitch": -10, "time": 2, "score": 69.52, "faces": 0}, {"label": "Side View", "yaw": 315, "pitch": -10, "time": 2, "score": 65.85, "faces": 0}, {"label": "Scenic Angle", "yaw": 90, "pitch": 0, "time": 2, "score": 59.75, "faces": 0}], "duration_sec": 12.0, "url": "v/f85c0708770c.html"}, {"id": "b51f68fd15b9", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "360° perspective from our December trip.", "is_360": true, "video_360_path": "clips/b51f68fd15b9_360.mp4", "video_flat_path": "clips/b51f68fd15b9_flat.mp4", "aspect_ratio": 1.0, "best_yaw": 45.0, "best_pitch": -10.0, "highlights": [{"label": "Main Moment", "yaw": 45, "pitch": -10, "time": 2, "score": 64.4, "faces": 0}, {"label": "Side View", "yaw": 270, "pitch": 0, "time": 2, "score": 56.02, "faces": 0}, {"label": "Scenic Angle", "yaw": 135, "pitch": 0, "time": 2, "score": 49.8, "faces": 0}], "duration_sec": 12.0, "url": "v/b51f68fd15b9.html"}, {"id": "1bd997cc0ea6", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "360° perspective from our December trip.", "is_360": true, "video_360_path": "clips/1bd997cc0ea6_360.mp4", "video_flat_path": "clips/1bd997cc0ea6_flat.mp4", "aspect_ratio": 1.0, "best_yaw": 45.0, "best_pitch": 0.0, "highlights": [{"label": "Main Moment", "yaw": 45, "pitch": 0, "time": 2, "score": 69.25, "faces": 0}, {"label": "Side View", "yaw": 225, "pitch": -10, "time": 2, "score": 68.31, "faces": 0}, {"label": "Scenic Angle", "yaw": 135, "pitch": -10, "time": 2, "score": 62.5, "faces": 0}], "duration_sec": 12.0, "url": "v/1bd997cc0ea6.html"}, {"id": "aa2b09b2ccb5", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "The Alagarsamy crew chilling under the bamboo arch.", "is_360": true, "video_360_path": "clips/aa2b09b2ccb5_360.mp4", "video_flat_path": "clips/aa2b09b2ccb5_flat.mp4", "aspect_ratio": 1.0, "best_yaw": 45.0, "best_pitch": -10.0, "highlights": [{"label": "Main Moment", "yaw": 45, "pitch": -10, "time": 2, "score": 64.12, "faces": 0}, {"label": "Side View", "yaw": 315, "pitch": 0, "time": 2, "score": 46.8, "faces": 0}, {"label": "Scenic Angle", "yaw": 135, "pitch": 0, "time": 2, "score": 33.16, "faces": 0}], "duration_sec": 12.0, "url": "v/aa2b09b2ccb5.html"}, {"id": "92f996884199", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "Scenes from the road between Chennai and Pondy.", "is_360": true, "video_360_path": "clips/92f996884199_360.mp4", "video_flat_path": "clips/92f996884199_flat.mp4", "aspect_ratio": 0.6667, "best_yaw": 135.0, "best_pitch": 0.0, "highlights": [{"label": "Main Moment", "yaw": 135, "pitch": 0, "time": 2, "score": 51.13, "faces": 0}, {"label": "Side View", "yaw": 315, "pitch": 0, "time": 2, "score": 48.06, "faces": 0}, {"label": "Scenic Angle", "yaw": 45, "pitch": 0, "time": 2, "score": 36.82, "faces": 0}], "duration_sec": 12.0, "url": "v/92f996884199.html"}, {"id": "37755cad45ec", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "Scenes from the road between Chennai and Pondy.", "is_360": true, "video_360_path": "clips/37755cad45ec_360.mp4", "video_flat_path": "clips/37755cad45ec_flat.mp4", "aspect_ratio": 0.6667, "best_yaw": 270.0, "best_pitch": 0.0, "highlights": [{"label": "Main Moment", "yaw": 270, "pitch": 0, "time": 2, "score": 53.59, "faces": 0}, {"label": "Side View", "yaw": 0, "pitch": -10, "time": 2, "score": 30.11, "faces": 0}, {"label": "Scenic Angle", "yaw": 180, "pitch": 0, "time": 2, "score": 23.4, "faces": 0}], "duration_sec": 12.0, "url": "v/37755cad45ec.html"}, {"id": "55f87bb77b25", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "Scenes from the road between Chennai and Pondy.", "is_360": true, "video_360_path": "clips/55f87bb77b25_360.mp4", "video_flat_path": "clips/55f87bb77b25_flat.mp4", "aspect_ratio": 0.6667, "best_yaw": 270.0, "best_pitch": 0.0, "highlights": [{"label": "Main Moment", "yaw": 270, "pitch": 0, "time": 2, "score": 46.5, "faces": 0}, {"label": "Side View", "yaw": 90, "pitch": 0, "time": 2, "score": 33.27, "faces": 0}, {"label": "Scenic Angle", "yaw": 180, "pitch": 0, "time": 2, "score": 31.93, "faces": 0}], "duration_sec": 12.0, "url": "v/55f87bb77b25.html"}, {"id": "81d4e341dfd7", "chapter_id": "ch_02", "chapter_title": "Chapter II — Mustard Walls & Slow Mornings", "caption": "Scenes from the road between Chennai and Pondy.", "is_360": true, "video_360_path": "clips/81d4e341dfd7_360.mp4", "video_flat_path": "clips/81d4e341dfd7_flat.mp4", "aspect_ratio": 0.6667, "best_yaw": 0.0, "best_pitch": 0.0, "highlights": [{"label": "Main Moment", "yaw": 0, "pitch": 0, "time": 2, "score": 60.79, "faces": 0}, {"label": "Side View", "yaw": 270, "pitch": 0, "time": 2, "score": 28.12, "faces": 0}, {"label": "Scenic Angle", "yaw": 135, "pitch": 0, "time": 2, "score": 24.47, "faces": 0}], "duration_sec": 12.0, "url": "v/81d4e341dfd7.html"}, {"id": "3e1b718b49f8", "chapter_id": "ch_02", "chapter_title": "Chapter II — Mustard Walls & Slow Mornings", "caption": "Scenes from the road between Chennai and Pondy.", "is_360": true, "video_360_path": "clips/3e1b718b49f8_360.mp4", "video_flat_path": "clips/3e1b718b49f8_flat.mp4", "aspect_ratio": 0.6667, "best_yaw": 90.0, "best_pitch": -10.0, "highlights": [{"label": "Main Moment", "yaw": 90, "pitch": -10, "time": 2, "score": 44.88, "faces": 0}, {"label": "Side View", "yaw": 0, "pitch": -10, "time": 2, "score": 44.03, "faces": 0}, {"label": "Scenic Angle", "yaw": 270, "pitch": -10, "time": 2, "score": 40.78, "faces": 0}], "duration_sec": 12.0, "url": "v/3e1b718b49f8.html"}, {"id": "bce5cce9baf7", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "The Alagarsamy crew swings and laughs at Marina Beach!", "is_360": false, "video_360_path": null, "video_flat_path": "clips/bce5cce9baf7.mp4", "aspect_ratio": 1.7778, "best_yaw": 0.0, "best_pitch": 0.0, "highlights": [], "duration_sec": 12.0, "url": "v/bce5cce9baf7.html"}, {"id": "5552e13567db", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "A candid moment caught in motion.", "is_360": false, "video_360_path": null, "video_flat_path": "clips/5552e13567db.mp4", "aspect_ratio": 0.5625, "best_yaw": 0.0, "best_pitch": 0.0, "highlights": [], "duration_sec": 12.0, "url": "v/5552e13567db.html"}, {"id": "2864a556a7f3", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "The Alagarsamy crew relaxes inside a giant bamboo arch on the beach.", "is_360": false, "video_360_path": null, "video_flat_path": "clips/2864a556a7f3.mp4", "aspect_ratio": 0.5625, "best_yaw": 0.0, "best_pitch": 0.0, "highlights": [], "duration_sec": 12.0, "url": "v/2864a556a7f3.html"}, {"id": "3d0703a077f6", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "The Alagarsamy crew savoring street food delights!", "is_360": false, "video_360_path": null, "video_flat_path": "clips/3d0703a077f6.mp4", "aspect_ratio": 0.5625, "best_yaw": 0.0, "best_pitch": 0.0, "highlights": [], "duration_sec": 12.0, "url": "v/3d0703a077f6.html"}, {"id": "1e2e8233181a", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "Family feast at Marina Beach! Dad & Mom savoring snacks with the boys.", "is_360": false, "video_360_path": null, "video_flat_path": "clips/1e2e8233181a.mp4", "aspect_ratio": 0.5625, "best_yaw": 0.0, "best_pitch": 0.0, "highlights": [], "duration_sec": 12.0, "url": "v/1e2e8233181a.html"}];
+    const CLIPS = [{"id": "f85c0708770c", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "360° perspective from our December trip.", "is_360": true, "video_360_path": "clips/f85c0708770c_360.mp4", "video_flat_path": "clips/f85c0708770c_flat.mp4", "aspect_ratio": 1.0, "best_yaw": 225.0, "best_pitch": -10.0, "highlights": [{"label": "Main Moment", "yaw": 225, "pitch": -10, "time": 2, "score": 69.52, "faces": 0}, {"label": "Side View", "yaw": 315, "pitch": -10, "time": 2, "score": 65.85, "faces": 0}, {"label": "Scenic Angle", "yaw": 90, "pitch": 0, "time": 2, "score": 59.75, "faces": 0}], "duration_sec": 12.0, "url": "v/f85c0708770c.html", "ar_target_index": 0}, {"id": "b51f68fd15b9", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "360° perspective from our December trip.", "is_360": true, "video_360_path": "clips/b51f68fd15b9_360.mp4", "video_flat_path": "clips/b51f68fd15b9_flat.mp4", "aspect_ratio": 1.0, "best_yaw": 45.0, "best_pitch": -10.0, "highlights": [{"label": "Main Moment", "yaw": 45, "pitch": -10, "time": 2, "score": 64.4, "faces": 0}, {"label": "Side View", "yaw": 270, "pitch": 0, "time": 2, "score": 56.02, "faces": 0}, {"label": "Scenic Angle", "yaw": 135, "pitch": 0, "time": 2, "score": 49.8, "faces": 0}], "duration_sec": 12.0, "url": "v/b51f68fd15b9.html", "ar_target_index": 1}, {"id": "1bd997cc0ea6", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "360° perspective from our December trip.", "is_360": true, "video_360_path": "clips/1bd997cc0ea6_360.mp4", "video_flat_path": "clips/1bd997cc0ea6_flat.mp4", "aspect_ratio": 1.0, "best_yaw": 45.0, "best_pitch": 0.0, "highlights": [{"label": "Main Moment", "yaw": 45, "pitch": 0, "time": 2, "score": 69.25, "faces": 0}, {"label": "Side View", "yaw": 225, "pitch": -10, "time": 2, "score": 68.31, "faces": 0}, {"label": "Scenic Angle", "yaw": 135, "pitch": -10, "time": 2, "score": 62.5, "faces": 0}], "duration_sec": 12.0, "url": "v/1bd997cc0ea6.html", "ar_target_index": 2}, {"id": "aa2b09b2ccb5", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "The Alagarsamy crew chilling under the bamboo arch.", "is_360": true, "video_360_path": "clips/aa2b09b2ccb5_360.mp4", "video_flat_path": "clips/aa2b09b2ccb5_flat.mp4", "aspect_ratio": 1.0, "best_yaw": 45.0, "best_pitch": -10.0, "highlights": [{"label": "Main Moment", "yaw": 45, "pitch": -10, "time": 2, "score": 64.12, "faces": 0}, {"label": "Side View", "yaw": 315, "pitch": 0, "time": 2, "score": 46.8, "faces": 0}, {"label": "Scenic Angle", "yaw": 135, "pitch": 0, "time": 2, "score": 33.16, "faces": 0}], "duration_sec": 12.0, "url": "v/aa2b09b2ccb5.html", "ar_target_index": 3}, {"id": "92f996884199", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "Scenes from the road between Chennai and Pondy.", "is_360": true, "video_360_path": "clips/92f996884199_360.mp4", "video_flat_path": "clips/92f996884199_flat.mp4", "aspect_ratio": 0.6667, "best_yaw": 135.0, "best_pitch": 0.0, "highlights": [{"label": "Main Moment", "yaw": 135, "pitch": 0, "time": 2, "score": 51.13, "faces": 0}, {"label": "Side View", "yaw": 315, "pitch": 0, "time": 2, "score": 48.06, "faces": 0}, {"label": "Scenic Angle", "yaw": 45, "pitch": 0, "time": 2, "score": 36.82, "faces": 0}], "duration_sec": 12.0, "url": "v/92f996884199.html", "ar_target_index": 4}, {"id": "37755cad45ec", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "Scenes from the road between Chennai and Pondy.", "is_360": true, "video_360_path": "clips/37755cad45ec_360.mp4", "video_flat_path": "clips/37755cad45ec_flat.mp4", "aspect_ratio": 0.6667, "best_yaw": 270.0, "best_pitch": 0.0, "highlights": [{"label": "Main Moment", "yaw": 270, "pitch": 0, "time": 2, "score": 53.59, "faces": 0}, {"label": "Side View", "yaw": 0, "pitch": -10, "time": 2, "score": 30.11, "faces": 0}, {"label": "Scenic Angle", "yaw": 180, "pitch": 0, "time": 2, "score": 23.4, "faces": 0}], "duration_sec": 12.0, "url": "v/37755cad45ec.html", "ar_target_index": 5}, {"id": "55f87bb77b25", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "Scenes from the road between Chennai and Pondy.", "is_360": true, "video_360_path": "clips/55f87bb77b25_360.mp4", "video_flat_path": "clips/55f87bb77b25_flat.mp4", "aspect_ratio": 0.6667, "best_yaw": 270.0, "best_pitch": 0.0, "highlights": [{"label": "Main Moment", "yaw": 270, "pitch": 0, "time": 2, "score": 46.5, "faces": 0}, {"label": "Side View", "yaw": 90, "pitch": 0, "time": 2, "score": 33.27, "faces": 0}, {"label": "Scenic Angle", "yaw": 180, "pitch": 0, "time": 2, "score": 31.93, "faces": 0}], "duration_sec": 12.0, "url": "v/55f87bb77b25.html", "ar_target_index": 6}, {"id": "81d4e341dfd7", "chapter_id": "ch_02", "chapter_title": "Chapter II — Mustard Walls & Slow Mornings", "caption": "Scenes from the road between Chennai and Pondy.", "is_360": true, "video_360_path": "clips/81d4e341dfd7_360.mp4", "video_flat_path": "clips/81d4e341dfd7_flat.mp4", "aspect_ratio": 0.6667, "best_yaw": 0.0, "best_pitch": 0.0, "highlights": [{"label": "Main Moment", "yaw": 0, "pitch": 0, "time": 2, "score": 60.79, "faces": 0}, {"label": "Side View", "yaw": 270, "pitch": 0, "time": 2, "score": 28.12, "faces": 0}, {"label": "Scenic Angle", "yaw": 135, "pitch": 0, "time": 2, "score": 24.47, "faces": 0}], "duration_sec": 12.0, "url": "v/81d4e341dfd7.html", "ar_target_index": 7}, {"id": "3e1b718b49f8", "chapter_id": "ch_02", "chapter_title": "Chapter II — Mustard Walls & Slow Mornings", "caption": "Scenes from the road between Chennai and Pondy.", "is_360": true, "video_360_path": "clips/3e1b718b49f8_360.mp4", "video_flat_path": "clips/3e1b718b49f8_flat.mp4", "aspect_ratio": 0.6667, "best_yaw": 90.0, "best_pitch": -10.0, "highlights": [{"label": "Main Moment", "yaw": 90, "pitch": -10, "time": 2, "score": 44.88, "faces": 0}, {"label": "Side View", "yaw": 0, "pitch": -10, "time": 2, "score": 44.03, "faces": 0}, {"label": "Scenic Angle", "yaw": 270, "pitch": -10, "time": 2, "score": 40.78, "faces": 0}], "duration_sec": 12.0, "url": "v/3e1b718b49f8.html", "ar_target_index": 8}, {"id": "bce5cce9baf7", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "The Alagarsamy crew swings and laughs at Marina Beach!", "is_360": false, "video_360_path": null, "video_flat_path": "clips/bce5cce9baf7.mp4", "aspect_ratio": 1.7778, "best_yaw": 0.0, "best_pitch": 0.0, "highlights": [], "duration_sec": 12.0, "url": "v/bce5cce9baf7.html", "ar_target_index": 9}, {"id": "5552e13567db", "chapter_id": "ch_01", "chapter_title": "Chapter I — Coastlines & Good Company", "caption": "A candid moment caught in motion.", "is_360": false, "video_360_path": null, "video_flat_path": "clips/5552e13567db.mp4", "aspect_ratio": 0.5625, "best_yaw": 0.0, "best_pitch": 0.0, "highlights": [], "duration_sec": 12.0, "url": "v/5552e13567db.html", "ar_target_index": 10}];
     const arVideo = document.getElementById('ar-video');
     const statusPill = document.getElementById('status-pill');
-    const errorMsg = document.getElementById('error-msg');
-    const inAppBanner = document.getElementById('inapp-banner');
+    const logBox = document.getElementById('debug-log');
+    const controlsHud = document.getElementById('controls-hud');
+    const startOverlay = document.getElementById('start-overlay');
     let soundOn = false;
     let activeIdx = -1;
 
-    if (/Instagram|FBAN|FBAV|WhatsApp|Line|MicroMessenger/i.test(navigator.userAgent || '')) {
-      inAppBanner.style.display = 'block';
+    function logStep(msg) {
+      const ts = new Date().toLocaleTimeString();
+      const line = `[${ts}] ${msg}`;
+      console.log(line);
+      logBox.textContent += (logBox.textContent ? '\n' : '') + line;
+      logBox.scrollTop = logBox.scrollHeight;
     }
 
-    document.getElementById('start-btn').addEventListener('click', async () => {
-      errorMsg.textContent = '';
-      if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        errorMsg.textContent = 'Camera requires HTTPS in Chrome or Safari. Tap ⋮ → Open in Browser.';
-        inAppBanner.style.display = 'block';
-        return;
-      }
-      statusPill.textContent = 'Requesting camera…';
-      try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
-        stream.getTracks().forEach(t => t.stop());
-      } catch (err) {
-        statusPill.textContent = 'Camera blocked';
-        errorMsg.textContent = 'Camera permission denied or unavailable: ' + (err.message || err.name);
-        return;
-      }
-      arVideo.muted = true;
-      arVideo.play().then(() => arVideo.pause()).catch(() => {});
-      statusPill.textContent = 'Loading AR targets…';
-      document.getElementById('start-overlay').style.display = 'none';
-      const sceneEl = document.getElementById('ar-scene');
-      sceneEl.addEventListener('arReady', () => { statusPill.textContent = 'Point camera at any tagged photo'; });
-      sceneEl.addEventListener('arError', (ev) => { statusPill.textContent = 'AR error: ' + ((ev && ev.detail && ev.detail.error) || 'target load failed'); });
-      const sys = sceneEl.systems['mindar-image-system'];
-      if (sys) sys.start();
+    window.onerror = (msg, src, line) => {
+      logStep(`ERROR: ${msg} (${src}:${line})`);
+      statusPill.textContent = 'Error (tap Log)';
+      logBox.classList.add('open');
+    };
+    window.onunhandledrejection = (ev) => {
+      logStep(`REJECT: ${ev.reason && ev.reason.message ? ev.reason.message : ev.reason}`);
+      statusPill.textContent = 'Error (tap Log)';
+      logBox.classList.add('open');
+    };
+
+    document.getElementById('log-toggle').addEventListener('click', () => {
+      logBox.classList.toggle('open');
     });
 
     document.getElementById('mute-btn').addEventListener('click', () => {
@@ -121,32 +156,95 @@
       else { arVideo.pause(); document.getElementById('pause-btn').textContent = 'Play'; }
     });
 
-    document.querySelectorAll('[mindar-image-target]').forEach(el => {
-      const idx = parseInt(el.dataset.idx, 10);
-      const clip = CLIPS[idx];
-      const plane = document.getElementById('plane-' + idx);
-      const hud = document.getElementById('controls-hud');
-      el.addEventListener('targetFound', () => {
-        if (!clip) return;
-        activeIdx = idx;
-        const src = clip.video_flat_path || (clip.is_360 ? `clips/${clip.id}_flat.mp4` : `clips/${clip.id}.mp4`);
-        if (arVideo.getAttribute('src') !== src) arVideo.setAttribute('src', src);
-        if (plane) plane.setAttribute('visible', 'true');
-        arVideo.muted = !soundOn;
-        arVideo.play().catch(() => {});
-        document.getElementById('hud-title').textContent = clip.caption || 'Living Photo';
-        const exp = document.getElementById('expand-btn');
-        exp.href = 'v/' + clip.id + '.html';
-        exp.textContent = clip.is_360 ? 'Open 360° Interactive →' : 'Expand Fullscreen →';
-        hud.classList.add('visible');
+    document.getElementById('start-btn').addEventListener('click', async () => {
+      logStep(`1. SecureContext=${window.isSecureContext}`);
+      if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        statusPill.textContent = 'Open in Chrome/Safari (HTTPS)';
+        logStep('ERROR: Camera API unavailable — check HTTPS or exit in-app browser.');
+        logBox.classList.add('open');
+        return;
+      }
+
+      statusPill.textContent = 'Requesting camera…';
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
+        stream.getTracks().forEach(t => t.stop());
+        logStep('2. Camera Permission: GRANTED');
+      } catch (err) {
+        statusPill.textContent = 'Camera blocked';
+        logStep(`2. Camera Permission FAILED: ${err.name} — ${err.message}`);
+        logBox.classList.add('open');
+        return;
+      }
+
+      // Probe targets.mind size before starting MindARThree
+      statusPill.textContent = 'Fetching targets.mind…';
+      try {
+        const head = await fetch('./targets/targets.mind', { method: 'HEAD' });
+        const mb = head.headers.get('content-length')
+          ? (parseInt(head.headers.get('content-length'), 10) / (1024 * 1024)).toFixed(2)
+          : '?';
+        logStep(`3. Fetching targets.mind (${mb} MB) HTTP ${head.status}`);
+        if (!head.ok) throw new Error('HTTP ' + head.status);
+      } catch (err) {
+        logStep(`3. targets.mind fetch warning: ${err.message}`);
+      }
+
+      // Unlock single recycled video decoder inside user gesture
+      arVideo.muted = true;
+      arVideo.play().then(() => arVideo.pause()).catch(() => {});
+
+      startOverlay.style.display = 'none';
+      const mindarThree = new MindARThree({
+        container: document.getElementById('ar-container'),
+        imageTargetSrc: './targets/targets.mind',
+        uiLoading: 'no',
+        uiScanning: 'yes',
       });
-      el.addEventListener('targetLost', () => {
-        if (plane) plane.setAttribute('visible', 'false');
-        if (activeIdx === idx) {
-          arVideo.pause();
-          hud.classList.remove('visible');
-        }
+      const { renderer, scene, camera } = mindarThree;
+      const videoTexture = new THREE.VideoTexture(arVideo);
+      videoTexture.colorSpace = THREE.SRGBColorSpace;
+      const videoMat = new THREE.MeshBasicMaterial({ map: videoTexture });
+
+      CLIPS.forEach((clip, idx) => {
+        const anchor = mindarThree.addAnchor(idx);
+        const h = Math.max(0.45, Math.min(1.5, Number(clip.aspect_ratio) || 0.6667));
+        const plane = new THREE.Mesh(new THREE.PlaneGeometry(1, h), videoMat);
+        plane.position.set(0, 0, 0.01);
+        anchor.group.add(plane);
+
+        anchor.onTargetFound = () => {
+          activeIdx = idx;
+          const src = clip.video_flat_path || (clip.is_360 ? `clips/${clip.id}_flat.mp4` : `clips/${clip.id}.mp4`);
+          if (arVideo.getAttribute('src') !== src) arVideo.setAttribute('src', src);
+          arVideo.muted = !soundOn;
+          arVideo.play().catch(e => logStep(`Video play blocked: ${e.message}`));
+          document.getElementById('hud-title').textContent = clip.caption || 'Living Photo';
+          const exp = document.getElementById('expand-btn');
+          exp.href = 'v/' + clip.id + '.html';
+          exp.textContent = clip.is_360 ? 'Open Full 360° →' : 'Expand Fullscreen →';
+          controlsHud.classList.add('visible');
+          logStep(`Target FOUND #${idx}: ${clip.id}`);
+        };
+        anchor.onTargetLost = () => {
+          if (activeIdx === idx) {
+            arVideo.pause();
+            controlsHud.classList.remove('visible');
+          }
+        };
       });
+
+      try {
+        await mindarThree.start();
+        logStep('4. MindAR Started');
+        statusPill.textContent = 'Tracking Active — point at a photo';
+        logStep('5. Tracking Active');
+        renderer.setAnimationLoop(() => { renderer.render(scene, camera); });
+      } catch (err) {
+        statusPill.textContent = 'MindAR start failed (tap Log)';
+        logStep(`4. MindAR START ERROR: ${err.name} — ${err.message}`);
+        logBox.classList.add('open');
+      }
     });
   </script>
 </body>
