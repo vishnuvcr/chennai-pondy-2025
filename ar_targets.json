@@ -231,8 +231,8 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/31ca13dadbb9.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 1.7778,
+    "target_aspect_ratio": 1.7778,
     "youtube_url": "",
     "url": "v/31ca13dadbb9.html",
     "ar_target_index": 10
