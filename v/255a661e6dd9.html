@@ -117,5 +117,6 @@
       }));
     });
   </script>
+<script id="yt-android-intent">if(/Android/i.test(navigator.userAgent)){document.addEventListener("DOMContentLoaded",function(){document.querySelectorAll("a[href*=\"youtu.be/\"],a[href*=\"youtube.com/watch\"]").forEach(function(a){var h=a.getAttribute("href")||"";var m=h.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/)||h.match(/[?&]v=([A-Za-z0-9_-]{6,})/);if(m){var fb=encodeURIComponent("https://youtu.be/"+m[1]);a.href="intent://youtu.be/"+m[1]+"#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url="+fb+";end";a.removeAttribute("target");}});});}</script>
 </body>
 </html>

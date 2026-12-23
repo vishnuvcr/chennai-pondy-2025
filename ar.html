@@ -208,6 +208,17 @@
       logBox.classList.add('open');
     };
 
+    function ytUrlForDevice(rawUrl) {
+      if (!rawUrl) return '';
+      const m = rawUrl.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/) || rawUrl.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+      if (m && /Android/i.test(navigator.userAgent)) {
+        const vid = m[1];
+        const fb = encodeURIComponent(`https://youtu.be/${vid}`);
+        return `intent://youtu.be/${vid}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${fb};end`;
+      }
+      return rawUrl;
+    }
+
     document.getElementById('log-toggle').addEventListener('click', () => logBox.classList.toggle('open'));
     document.getElementById('mute-btn').addEventListener('click', () => {
       soundOn = !soundOn;
@@ -353,8 +364,8 @@
         document.getElementById('hud-title').textContent = `#${idx + 1} • ${clip.caption || 'Living Photo'}`;
         const exp = document.getElementById('expand-btn');
         if (clip.youtube_url) {
-          exp.href = clip.youtube_url;
-          exp.target = '_blank';
+          exp.href = ytUrlForDevice(clip.youtube_url);
+          exp.target = /Android/i.test(navigator.userAgent) ? '_self' : '_blank';
           exp.rel = 'noopener';
           exp.textContent = clip.is_360 ? 'Open Full 360° (YouTube) →' : 'Watch Full Video (YouTube) →';
         } else {

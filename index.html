@@ -606,6 +606,18 @@
       const pk = btn.dataset.pack;
       cards.forEach(c => { c.style.display = (pk === 'All' || c.dataset.pack === pk) ? '' : 'none'; });
     }));
+    // Android native YouTube app intent rewrite on all YouTube links
+    if (/Android/i.test(navigator.userAgent)) {
+      document.querySelectorAll('a.open-link').forEach(a => {
+        const href = a.getAttribute('href') || '';
+        const m = href.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/) || href.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+        if (m) {
+          const fb = encodeURIComponent(`https://youtu.be/${m[1]}`);
+          a.href = `intent://youtu.be/${m[1]}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${fb};end`;
+          a.removeAttribute('target');
+        }
+      });
+    }
   </script>
 </body>
 </html>
