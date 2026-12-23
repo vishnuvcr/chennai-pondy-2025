@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
-  <title>360° — Scenes from the road between Chennai and Pondy.</title>
+  <title>360° — Morning breeze along the shoreline.</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/core@5.15.1/index.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/video-plugin@5.15.1/index.min.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@photo-sphere-viewer/markers-plugin@5.15.1/index.min.css">
@@ -26,28 +26,31 @@
   <style>
     html, body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; background:#13293D; font-family:'Plus Jakarta Sans',system-ui,sans-serif; }
     #viewer { width:100vw; height:100vh; }
-    #start-360 { position:fixed; inset:0; z-index:60; background:rgba(19,41,61,0.92); backdrop-filter:blur(8px); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; color:#FBF6EE; }
-    #start-360 h2 { font-family:'Playfair Display',serif; font-style:italic; font-size:1.75rem; color:#E8B03B; margin:0 0 10px; }
+    body.pre-play .psv-loader-container, body.pre-play .psv-loader { display:none !important; visibility:hidden !important; }
+    #start-360 { position:fixed; inset:0; z-index:60; background:rgba(19,41,61,0.95); backdrop-filter:blur(8px); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:24px; color:#FBF6EE; }
+    #start-360 h2 { font-family:'Playfair Display',serif; font-style:italic; font-size:1.75rem; color:#E8B03B; margin:0 0 10px; max-width:440px; }
     #play-360-btn { border:none; border-radius:99px; padding:14px 28px; background:#D45B56; color:#fff; font:inherit; font-weight:700; font-size:1rem; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,0.4); }
+    #yt-btn { margin-top:12px; display:inline-block; background:#E8B03B; color:#13293D; text-decoration:none; padding:10px 20px; border-radius:99px; font-weight:700; font-size:.86rem; }
     #top-nav { position:fixed; top:12px; left:12px; right:12px; z-index:40; display:flex; justify-content:space-between; pointer-events:none; }
     .pill, .hl-pill, #dir-arrow { pointer-events:auto; }
-    .pill { background:rgba(19,41,61,.82); backdrop-filter:blur(8px); color:#FBF6EE; text-decoration:none; border:1px solid rgba(251,246,238,.25); border-radius:99px; padding:8px 13px; font-size:.8rem; font-weight:600; }
-    #hl-bar { position:fixed; bottom:56px; left:12px; right:12px; z-index:40; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; pointer-events:none; }
+    .pill { background:rgba(19,41,61,.84); backdrop-filter:blur(8px); color:#FBF6EE; text-decoration:none; border:1px solid rgba(251,246,238,.25); border-radius:99px; padding:8px 13px; font-size:.8rem; font-weight:600; }
+    #hl-bar { position:fixed; bottom:58px; left:12px; right:12px; z-index:40; display:flex; flex-wrap:wrap; justify-content:center; gap:6px; pointer-events:none; }
     .hl-pill { border:1px solid rgba(232,176,59,.72); background:rgba(19,41,61,.84); color:#FDE7B4; border-radius:99px; padding:6px 12px; font:inherit; font-size:.76rem; font-weight:600; cursor:pointer; }
     #dir-arrow { position:fixed; top:50%; transform:translateY(-50%); z-index:45; background:rgba(232,176,59,.94); color:#13293D; font-weight:700; font-size:.82rem; padding:10px 14px; border-radius:99px; display:none; cursor:pointer; box-shadow:0 6px 20px rgba(0,0,0,.35); }
     #dir-arrow.left { left:12px; } #dir-arrow.right { right:12px; }
   </style>
 </head>
-<body>
+<body class="pre-play">
   <div id="viewer"></div>
   <div id="start-360">
-    <h2>Scenes from the road between Chennai and Pondy.</h2>
-    <p style="max-width:360px;font-size:.9rem;color:rgba(251,246,238,.85);margin:0 0 18px;">Drag to look around 360°, or toggle the phone gyroscope inside.</p>
+    <h2>Morning breeze along the shoreline.</h2>
+    <p style="max-width:360px;font-size:.9rem;color:rgba(251,246,238,.85);margin:0 0 18px;">Drag to explore 360°, or toggle the phone gyroscope inside.</p>
     <button id="play-360-btn" type="button">Tap to Play 360°</button>
+    
   </div>
-  <div id="top-nav"><a class="pill" href="../index.html">&#8592; Living Book</a><div style="display:flex;gap:6px;"><a class="pill" href="92f996884199.html">&#8592; Prev</a><a class="pill" href="55f87bb77b25.html">Next &#8594;</a></div></div>
+  <div id="top-nav"><a class="pill" href="../index.html">&#8592; Living Book</a><div style="display:flex;gap:6px;"><a class="pill" href="255a661e6dd9.html">&#8592; Prev</a><a class="pill" href="df82449ea041.html">Next &#8594;</a></div></div>
   <div id="dir-arrow"></div>
-  <div id="hl-bar"><button class="hl-pill" data-yaw="270" data-pitch="0">Main Moment</button><button class="hl-pill" data-yaw="0" data-pitch="-10">Side View</button><button class="hl-pill" data-yaw="180" data-pitch="0">Scenic Angle</button></div>
+  <div id="hl-bar"><button class="hl-pill" data-yaw="90.0" data-pitch="-8.0">Main Moment</button><button class="hl-pill" data-yaw="180.0" data-pitch="0">Side View</button><button class="hl-pill" data-yaw="270.0" data-pitch="0">Horizon View</button></div>
   <script type="module">
     import { Viewer } from '@photo-sphere-viewer/core';
     import { EquirectangularVideoAdapter } from '@photo-sphere-viewer/equirectangular-video-adapter';
@@ -56,15 +59,15 @@
     import { MarkersPlugin } from '@photo-sphere-viewer/markers-plugin';
     import { CompassPlugin } from '@photo-sphere-viewer/compass-plugin';
 
-    const HIGHLIGHTS = [{"label": "Main Moment", "yaw": 270, "pitch": 0, "time": 2, "score": 53.59, "faces": 0}, {"label": "Side View", "yaw": 0, "pitch": -10, "time": 2, "score": 30.11, "faces": 0}, {"label": "Scenic Angle", "yaw": 180, "pitch": 0, "time": 2, "score": 23.4, "faces": 0}];
+    const HIGHLIGHTS = [{"label": "Main Moment", "yaw": 90.0, "pitch": -8.0, "time": 2, "score": 97.21, "faces": 0}, {"label": "Side View", "yaw": 180.0, "pitch": 0, "time": 2, "score": 97.21, "faces": 0}, {"label": "Horizon View", "yaw": 270.0, "pitch": 0, "time": 2, "score": 97.21, "faces": 0}];
     const deg2rad = d => (d * Math.PI) / 180;
     const normRad = r => { let d = (r + Math.PI) % (2 * Math.PI); if (d < 0) d += 2 * Math.PI; return d - Math.PI; };
 
     const viewer = new Viewer({
       container: document.getElementById('viewer'),
       adapter: [EquirectangularVideoAdapter, { muted: false, autoplay: false, resolution: 64 }],
-      panorama: { source: '../clips/37755cad45ec_360.mp4' },
-      caption: "Scenes from the road between Chennai and Pondy.",
+      panorama: { source: '../clips/929550d6eed8_360.mp4' },
+      caption: "Morning breeze along the shoreline.",
       sphereCorrection: { pan: 0, tilt: 0, roll: 0 },
       defaultYaw: deg2rad(HIGHLIGHTS[0].yaw || 0),
       defaultPitch: deg2rad(HIGHLIGHTS[0].pitch || 0),
@@ -72,7 +75,7 @@
       plugins: [
         [VideoPlugin, { progressbar: true }],
         [GyroscopePlugin, { touchmove: true }],
-        [CompassPlugin, { position: 'top left' }],
+        [CompassPlugin, { position: 'bottom right' }],
         [MarkersPlugin, {
           markers: HIGHLIGHTS.map((h, i) => ({
             id: 'hl-' + i,
@@ -86,6 +89,7 @@
 
     const videoPlugin = viewer.getPlugin(VideoPlugin);
     document.getElementById('play-360-btn').addEventListener('click', () => {
+      document.body.classList.remove('pre-play');
       document.getElementById('start-360').style.display = 'none';
       if (videoPlugin) videoPlugin.play();
     });
