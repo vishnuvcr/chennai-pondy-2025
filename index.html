@@ -10,37 +10,23 @@
     :root { --sand: #FBF6EE; --navy: #13293D; --teal: #186F7E; --mustard: #E8B03B; --coral: #D45B56; }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--sand); color: var(--navy); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
-    header {
-      background: linear-gradient(135deg, var(--navy), var(--teal)); color: var(--sand);
-      padding: 36px 20px 28px; text-align: center;
-    }
+    header { background: linear-gradient(135deg, var(--navy), var(--teal)); color: var(--sand); padding: 34px 20px 26px; text-align: center; }
     header h1 { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 8px; color: var(--mustard); }
-    header p { margin: 0 auto 20px; max-width: 520px; opacity: 0.9; font-size: 0.95rem; line-height: 1.5; }
-    .cta {
-      display: inline-block; background: var(--coral); color: #fff; text-decoration: none;
-      padding: 13px 26px; border-radius: 99px; font-weight: 700; font-size: 0.95rem;
-      box-shadow: 0 8px 22px rgba(0,0,0,0.28);
-    }
+    header p { margin: 0 auto 18px; max-width: 520px; opacity: 0.9; font-size: 0.95rem; line-height: 1.5; }
+    .cta { display: inline-block; background: var(--coral); color: #fff; text-decoration: none; padding: 13px 26px; border-radius: 99px; font-weight: 700; font-size: 0.95rem; box-shadow: 0 8px 22px rgba(0,0,0,0.28); }
     .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 18px 16px 8px; }
-    .tab {
-      border: 1px solid rgba(19,41,61,0.18); background: #fff; color: var(--navy);
-      padding: 7px 14px; border-radius: 99px; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
-    }
+    .tab { border: 1px solid rgba(19,41,61,0.18); background: #fff; color: var(--navy); padding: 7px 14px; border-radius: 99px; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
     .tab.active { background: var(--teal); color: #fff; border-color: var(--teal); }
-    main {
-      max-width: 1120px; margin: 0 auto; padding: 14px 16px 48px;
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
-    }
+    main { max-width: 1180px; margin: 0 auto; padding: 14px 16px 48px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
     .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 14px rgba(19,41,61,0.08); }
     .media-wrap { position: relative; aspect-ratio: 4 / 3; background: #0d1e2e; }
     .media-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
-    .badge {
-      position: absolute; top: 10px; right: 10px; background: rgba(19,41,61,0.82); color: #fff;
-      padding: 3px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 700;
-    }
+    .badge { position: absolute; top: 10px; right: 10px; background: rgba(19,41,61,0.82); color: #fff; padding: 3px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 700; }
     .badge.b360 { background: var(--coral); }
-    .card-foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; font-size: 0.82rem; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; font-size: 0.8rem; }
     .ch-name { font-weight: 700; color: var(--navy); }
+    .links { display: flex; gap: 8px; align-items: center; }
+    .ar-link { background: rgba(212,91,86,0.12); color: var(--coral); text-decoration: none; font-weight: 700; padding: 3px 8px; border-radius: 99px; font-size: 0.72rem; }
     .open-link { color: var(--teal); text-decoration: none; font-weight: 700; }
     footer { text-align: center; padding: 16px; font-size: 0.78rem; opacity: 0.65; }
   </style>
@@ -48,289 +34,577 @@
 <body>
   <header>
     <h1>Chennai &amp; Pondicherry</h1>
-    <p>December 2025 &mdash; Tap any photo to play it right inside its frame, or launch the AR scanner to bring your printed book to life.</p>
-    <a class="cta" href="ar.html">Launch AR Book Scanner</a>
+    <p>December 2025 &mdash; All 46 clips are live AR-scannable by chapter. Tap any frame to play inline or launch the scanner.</p>
+    <a class="cta" href="ar.html?ch=top">Launch AR Book Scanner</a>
   </header>
-  <nav class="tabs"><button class="tab active" data-ch="All">All</button>
-<button class="tab" data-ch="Marina Coast">Marina Coast</button>
-<button class="tab" data-ch="VGP &amp; Snow">VGP &amp; Snow</button>
-<button class="tab" data-ch="Boat House">Boat House</button>
-<button class="tab" data-ch="Pondicherry">Pondicherry</button></nav>
-  <main id="gallery">
-    <article class="card" data-ch="Marina Coast">
-  <div class="media-wrap">
-    <video src="clips/bce5cce9baf7.mp4" poster="targets/bce5cce9baf7.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">Marina Coast</div>
-    <a class="open-link" href="v/bce5cce9baf7.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="Marina Coast">
+  <nav class="tabs"><button class="tab active" data-pack="All">All</button>
+<button class="tab" data-pack="marina">Marina</button>
+<button class="tab" data-pack="vgp">VGP</button>
+<button class="tab" data-pack="snow">Snow</button>
+<button class="tab" data-pack="boat">Boat</button>
+<button class="tab" data-pack="pondy">Pondy</button></nav>
+  <main id="gallery"><article class="card" data-pack="marina">
   <div class="media-wrap">
     <video src="clips/aa2b09b2ccb5_flat.mp4" poster="targets/aa2b09b2ccb5.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
     <span class="badge b360">360°</span>
   </div>
   <div class="card-foot">
-    <div class="ch-name">Marina Coast</div>
-    <a class="open-link" href="v/aa2b09b2ccb5.html">Open 360° →</a>
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="https://youtu.be/XaW4ecRe2aI" target="_blank" rel="noopener">YouTube 360° →</a>
+    </div>
   </div>
-</article><article class="card" data-ch="Marina Coast">
+</article><article class="card" data-pack="marina">
   <div class="media-wrap">
-    <video src="clips/5552e13567db.mp4" poster="targets/5552e13567db.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">Marina Coast</div>
-    <a class="open-link" href="v/5552e13567db.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="Marina Coast">
-  <div class="media-wrap">
-    <video src="clips/55f87bb77b25_flat.mp4" poster="targets/55f87bb77b25.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <video src="clips/255a661e6dd9_flat.mp4" poster="targets/255a661e6dd9.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
     <span class="badge b360">360°</span>
   </div>
   <div class="card-foot">
-    <div class="ch-name">Marina Coast</div>
-    <a class="open-link" href="v/55f87bb77b25.html">Open 360° →</a>
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="https://youtu.be/K5iALEP3Rp4" target="_blank" rel="noopener">YouTube 360° →</a>
+    </div>
   </div>
-</article><article class="card" data-ch="Marina Coast">
+</article><article class="card" data-pack="marina">
   <div class="media-wrap">
-    <video src="clips/2864a556a7f3.mp4" poster="targets/2864a556a7f3.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">Marina Coast</div>
-    <a class="open-link" href="v/2864a556a7f3.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="Marina Coast">
-  <div class="media-wrap">
-    <video src="clips/1e2e8233181a.mp4" poster="targets/1e2e8233181a.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">Marina Coast</div>
-    <a class="open-link" href="v/1e2e8233181a.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="Marina Coast">
-  <div class="media-wrap">
-    <video src="clips/d53047f4c7c2.mp4" poster="targets/d53047f4c7c2.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">Marina Coast</div>
-    <a class="open-link" href="v/d53047f4c7c2.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="Marina Coast">
-  <div class="media-wrap">
-    <video src="clips/fc8f5ffb9bcb.mp4" poster="targets/fc8f5ffb9bcb.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">Marina Coast</div>
-    <a class="open-link" href="v/fc8f5ffb9bcb.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="Marina Coast">
-  <div class="media-wrap">
-    <video src="clips/a6cc8efb42f1.mp4" poster="targets/a6cc8efb42f1.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">Marina Coast</div>
-    <a class="open-link" href="v/a6cc8efb42f1.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/6101a2ea9401.mp4" poster="targets/6101a2ea9401.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/6101a2ea9401.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/9cf847a0b88b.mp4" poster="targets/9cf847a0b88b.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/9cf847a0b88b.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/817bd3f22826.mp4" poster="targets/817bd3f22826.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/817bd3f22826.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/d66a262a856e.mp4" poster="targets/d66a262a856e.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/d66a262a856e.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/5eb57d88903e.mp4" poster="targets/5eb57d88903e.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/5eb57d88903e.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/ef2fb97d03db.mp4" poster="targets/ef2fb97d03db.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/ef2fb97d03db.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/da2a8efb0480.mp4" poster="targets/da2a8efb0480.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/da2a8efb0480.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/6dc9868945d0.mp4" poster="targets/6dc9868945d0.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/6dc9868945d0.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/9853a757b2e4.mp4" poster="targets/9853a757b2e4.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/9853a757b2e4.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/3426092814cc.mp4" poster="targets/3426092814cc.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/3426092814cc.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/6e2328b25f22.mp4" poster="targets/6e2328b25f22.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/6e2328b25f22.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/d0132e1f96d3.mp4" poster="targets/d0132e1f96d3.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/d0132e1f96d3.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/617c4754eae7.mp4" poster="targets/617c4754eae7.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/617c4754eae7.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/d58f40f3c444.mp4" poster="targets/d58f40f3c444.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/d58f40f3c444.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="VGP &amp; Snow">
-  <div class="media-wrap">
-    <video src="clips/d4893693edbe.mp4" poster="targets/d4893693edbe.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
-    <span class="badge">HD Clip</span>
-  </div>
-  <div class="card-foot">
-    <div class="ch-name">VGP &amp; Snow</div>
-    <a class="open-link" href="v/d4893693edbe.html">Fullscreen →</a>
-  </div>
-</article><article class="card" data-ch="Boat House">
-  <div class="media-wrap">
-    <video src="clips/81d4e341dfd7_flat.mp4" poster="targets/81d4e341dfd7.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <video src="clips/929550d6eed8_flat.mp4" poster="targets/929550d6eed8.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
     <span class="badge b360">360°</span>
   </div>
   <div class="card-foot">
-    <div class="ch-name">Boat House</div>
-    <a class="open-link" href="v/81d4e341dfd7.html">Open 360° →</a>
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="https://youtu.be/wHgcjKbgxb8" target="_blank" rel="noopener">YouTube 360° →</a>
+    </div>
   </div>
-</article><article class="card" data-ch="Boat House">
+</article><article class="card" data-pack="boat">
   <div class="media-wrap">
     <video src="clips/df82449ea041.mp4" poster="targets/df82449ea041.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
     <span class="badge">HD Clip</span>
   </div>
   <div class="card-foot">
-    <div class="ch-name">Boat House</div>
-    <a class="open-link" href="v/df82449ea041.html">Fullscreen →</a>
+    <div class="ch-name">Boat</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=boat">Scan AR</a>
+      <a class="open-link" href="https://youtu.be/2z_oIFvur54" target="_blank" rel="noopener">Full Video →</a>
+    </div>
   </div>
-</article><article class="card" data-ch="Boat House">
+</article><article class="card" data-pack="marina">
   <div class="media-wrap">
-    <video src="clips/31ca13dadbb9.mp4" poster="targets/31ca13dadbb9.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <video src="clips/bb36abc362b0.mp4" poster="targets/bb36abc362b0.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
     <span class="badge">HD Clip</span>
   </div>
   <div class="card-foot">
-    <div class="ch-name">Boat House</div>
-    <a class="open-link" href="v/31ca13dadbb9.html">Fullscreen →</a>
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/bb36abc362b0.html">Fullscreen →</a>
+    </div>
   </div>
-</article><article class="card" data-ch="Pondicherry">
+</article><article class="card" data-pack="marina">
+  <div class="media-wrap">
+    <video src="clips/e74542fb99d6.mp4" poster="targets/e74542fb99d6.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/e74542fb99d6.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/137ea5ab8ad5.mp4" poster="targets/137ea5ab8ad5.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/137ea5ab8ad5.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="pondy">
   <div class="media-wrap">
     <video src="clips/c9eaad76ba8a.mp4" poster="targets/c9eaad76ba8a.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
     <span class="badge">HD Clip</span>
   </div>
   <div class="card-foot">
-    <div class="ch-name">Pondicherry</div>
-    <a class="open-link" href="v/c9eaad76ba8a.html">Fullscreen →</a>
+    <div class="ch-name">Pondy</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=pondy">Scan AR</a>
+      <a class="open-link" href="v/c9eaad76ba8a.html">Fullscreen →</a>
+    </div>
   </div>
-</article><article class="card" data-ch="Pondicherry">
+</article><article class="card" data-pack="vgp">
+  <div class="media-wrap">
+    <video src="clips/617c4754eae7.mp4" poster="targets/617c4754eae7.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=vgp">Scan AR</a>
+      <a class="open-link" href="v/617c4754eae7.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="marina">
+  <div class="media-wrap">
+    <video src="clips/2864a556a7f3.mp4" poster="targets/2864a556a7f3.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/2864a556a7f3.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="boat">
+  <div class="media-wrap">
+    <video src="clips/31ca13dadbb9.mp4" poster="targets/31ca13dadbb9.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Boat</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=boat">Scan AR</a>
+      <a class="open-link" href="v/31ca13dadbb9.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="marina">
+  <div class="media-wrap">
+    <video src="clips/a6cc8efb42f1.mp4" poster="targets/a6cc8efb42f1.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/a6cc8efb42f1.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="marina">
+  <div class="media-wrap">
+    <video src="clips/1e2e8233181a.mp4" poster="targets/1e2e8233181a.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/1e2e8233181a.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/d0132e1f96d3.mp4" poster="targets/d0132e1f96d3.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/d0132e1f96d3.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="vgp">
+  <div class="media-wrap">
+    <video src="clips/6101a2ea9401.mp4" poster="targets/6101a2ea9401.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=vgp">Scan AR</a>
+      <a class="open-link" href="v/6101a2ea9401.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="vgp">
+  <div class="media-wrap">
+    <video src="clips/817bd3f22826.mp4" poster="targets/817bd3f22826.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=vgp">Scan AR</a>
+      <a class="open-link" href="v/817bd3f22826.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="marina">
+  <div class="media-wrap">
+    <video src="clips/d53047f4c7c2.mp4" poster="targets/d53047f4c7c2.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/d53047f4c7c2.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="marina">
+  <div class="media-wrap">
+    <video src="clips/bce5cce9baf7.mp4" poster="targets/bce5cce9baf7.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/bce5cce9baf7.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/14f832c02543.mp4" poster="targets/14f832c02543.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/14f832c02543.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/5eb57d88903e.mp4" poster="targets/5eb57d88903e.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/5eb57d88903e.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="vgp">
+  <div class="media-wrap">
+    <video src="clips/d58f40f3c444.mp4" poster="targets/d58f40f3c444.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=vgp">Scan AR</a>
+      <a class="open-link" href="v/d58f40f3c444.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="pondy">
   <div class="media-wrap">
     <video src="clips/5edb2c1fe67a.mp4" poster="targets/5edb2c1fe67a.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
     <span class="badge">HD Clip</span>
   </div>
   <div class="card-foot">
-    <div class="ch-name">Pondicherry</div>
-    <a class="open-link" href="v/5edb2c1fe67a.html">Fullscreen →</a>
+    <div class="ch-name">Pondy</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=pondy">Scan AR</a>
+      <a class="open-link" href="v/5edb2c1fe67a.html">Fullscreen →</a>
+    </div>
   </div>
-</article>
-  </main>
-  <footer>Living Companion &bull; 29 curated clips &bull; Dec 2025</footer>
+</article><article class="card" data-pack="marina">
+  <div class="media-wrap">
+    <video src="clips/5552e13567db.mp4" poster="targets/5552e13567db.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/5552e13567db.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/8243691b69a0.mp4" poster="targets/8243691b69a0.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/8243691b69a0.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/199421276f54.mp4" poster="targets/199421276f54.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/199421276f54.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/ef2fb97d03db.mp4" poster="targets/ef2fb97d03db.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/ef2fb97d03db.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/6e2328b25f22.mp4" poster="targets/6e2328b25f22.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/6e2328b25f22.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/da2a8efb0480.mp4" poster="targets/da2a8efb0480.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/da2a8efb0480.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="vgp">
+  <div class="media-wrap">
+    <video src="clips/d66a262a856e.mp4" poster="targets/d66a262a856e.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=vgp">Scan AR</a>
+      <a class="open-link" href="v/d66a262a856e.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="vgp">
+  <div class="media-wrap">
+    <video src="clips/9cf847a0b88b.mp4" poster="targets/9cf847a0b88b.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=vgp">Scan AR</a>
+      <a class="open-link" href="v/9cf847a0b88b.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/5da801e1296a.mp4" poster="targets/5da801e1296a.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/5da801e1296a.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="vgp">
+  <div class="media-wrap">
+    <video src="clips/d4893693edbe.mp4" poster="targets/d4893693edbe.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=vgp">Scan AR</a>
+      <a class="open-link" href="v/d4893693edbe.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/9853a757b2e4.mp4" poster="targets/9853a757b2e4.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/9853a757b2e4.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/6dc9868945d0.mp4" poster="targets/6dc9868945d0.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/6dc9868945d0.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="marina">
+  <div class="media-wrap">
+    <video src="clips/fc8f5ffb9bcb.mp4" poster="targets/fc8f5ffb9bcb.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/fc8f5ffb9bcb.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/a055e8883996.mp4" poster="targets/a055e8883996.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/a055e8883996.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/3426092814cc.mp4" poster="targets/3426092814cc.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/3426092814cc.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="marina">
+  <div class="media-wrap">
+    <video src="clips/082c76157be9.mp4" poster="targets/082c76157be9.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/082c76157be9.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="marina">
+  <div class="media-wrap">
+    <video src="clips/fa17c976626f.mp4" poster="targets/fa17c976626f.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/fa17c976626f.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="marina">
+  <div class="media-wrap">
+    <video src="clips/f11e84089777.mp4" poster="targets/f11e84089777.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/f11e84089777.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="marina">
+  <div class="media-wrap">
+    <video src="clips/bfa859a63f66.mp4" poster="targets/bfa859a63f66.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=marina">Scan AR</a>
+      <a class="open-link" href="v/bfa859a63f66.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="vgp">
+  <div class="media-wrap">
+    <video src="clips/c904b6a9a240.mp4" poster="targets/c904b6a9a240.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=vgp">Scan AR</a>
+      <a class="open-link" href="v/c904b6a9a240.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/8975533ae9fb.mp4" poster="targets/8975533ae9fb.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/8975533ae9fb.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="snow">
+  <div class="media-wrap">
+    <video src="clips/68cb05538538.mp4" poster="targets/68cb05538538.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Snow</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=snow">Scan AR</a>
+      <a class="open-link" href="v/68cb05538538.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="boat">
+  <div class="media-wrap">
+    <video src="clips/fc882e7fdbff.mp4" poster="targets/fc882e7fdbff.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Boat</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=boat">Scan AR</a>
+      <a class="open-link" href="v/fc882e7fdbff.html">Fullscreen →</a>
+    </div>
+  </div>
+</article><article class="card" data-pack="pondy">
+  <div class="media-wrap">
+    <video src="clips/7be0c02c6fa7.mp4" poster="targets/7be0c02c6fa7.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Pondy</div>
+    <div class="links">
+      <a class="ar-link" href="ar.html?ch=pondy">Scan AR</a>
+      <a class="open-link" href="v/7be0c02c6fa7.html">Fullscreen →</a>
+    </div>
+  </div>
+</article></main>
+  <footer>Living Companion &bull; 46 AR-enabled clips &bull; Dec 2025</footer>
   <script>
     const tabs = document.querySelectorAll('.tab');
     const cards = document.querySelectorAll('.card');
     tabs.forEach(btn => btn.addEventListener('click', () => {
       tabs.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      const ch = btn.dataset.ch;
-      cards.forEach(c => {
-        c.style.display = (ch === 'All' || c.dataset.ch === ch) ? '' : 'none';
-      });
+      const pk = btn.dataset.pack;
+      cards.forEach(c => { c.style.display = (pk === 'All' || c.dataset.pack === pk) ? '' : 'none'; });
     }));
   </script>
 </body>

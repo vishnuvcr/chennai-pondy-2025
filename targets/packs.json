@@ -1,0 +1,112 @@
+{
+  "top": {
+    "label": "Top 16",
+    "mind_file": "targets/targets.mind",
+    "count": 16,
+    "size_mb": 4.0,
+    "clip_ids": [
+      "aa2b09b2ccb5",
+      "255a661e6dd9",
+      "929550d6eed8",
+      "df82449ea041",
+      "bb36abc362b0",
+      "e74542fb99d6",
+      "137ea5ab8ad5",
+      "c9eaad76ba8a",
+      "617c4754eae7",
+      "2864a556a7f3",
+      "31ca13dadbb9",
+      "a6cc8efb42f1",
+      "1e2e8233181a",
+      "d0132e1f96d3",
+      "6101a2ea9401",
+      "817bd3f22826"
+    ]
+  },
+  "marina": {
+    "label": "Marina",
+    "mind_file": "targets/marina.mind",
+    "count": 16,
+    "size_mb": 3.93,
+    "clip_ids": [
+      "aa2b09b2ccb5",
+      "255a661e6dd9",
+      "929550d6eed8",
+      "bb36abc362b0",
+      "e74542fb99d6",
+      "2864a556a7f3",
+      "a6cc8efb42f1",
+      "1e2e8233181a",
+      "d53047f4c7c2",
+      "bce5cce9baf7",
+      "5552e13567db",
+      "fc8f5ffb9bcb",
+      "082c76157be9",
+      "fa17c976626f",
+      "f11e84089777",
+      "bfa859a63f66"
+    ]
+  },
+  "vgp": {
+    "label": "VGP",
+    "mind_file": "targets/vgp.mind",
+    "count": 8,
+    "size_mb": 2.18,
+    "clip_ids": [
+      "617c4754eae7",
+      "6101a2ea9401",
+      "817bd3f22826",
+      "d58f40f3c444",
+      "d66a262a856e",
+      "9cf847a0b88b",
+      "d4893693edbe",
+      "c904b6a9a240"
+    ]
+  },
+  "snow": {
+    "label": "Snow",
+    "mind_file": "targets/snow.mind",
+    "count": 16,
+    "size_mb": 4.13,
+    "clip_ids": [
+      "137ea5ab8ad5",
+      "d0132e1f96d3",
+      "14f832c02543",
+      "5eb57d88903e",
+      "8243691b69a0",
+      "199421276f54",
+      "ef2fb97d03db",
+      "6e2328b25f22",
+      "da2a8efb0480",
+      "5da801e1296a",
+      "9853a757b2e4",
+      "6dc9868945d0",
+      "a055e8883996",
+      "3426092814cc",
+      "8975533ae9fb",
+      "68cb05538538"
+    ]
+  },
+  "boat": {
+    "label": "Boat",
+    "mind_file": "targets/boat.mind",
+    "count": 3,
+    "size_mb": 0.67,
+    "clip_ids": [
+      "df82449ea041",
+      "31ca13dadbb9",
+      "fc882e7fdbff"
+    ]
+  },
+  "pondy": {
+    "label": "Pondy",
+    "mind_file": "targets/pondy.mind",
+    "count": 3,
+    "size_mb": 0.72,
+    "clip_ids": [
+      "c9eaad76ba8a",
+      "5edb2c1fe67a",
+      "7be0c02c6fa7"
+    ]
+  }
+}

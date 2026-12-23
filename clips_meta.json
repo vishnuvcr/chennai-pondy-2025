@@ -38,7 +38,9 @@
         "score": 102.03,
         "faces": 0
       }
-    ]
+    ],
+    "pack": "marina",
+    "targetIndex": 0
   },
   {
     "id": "255a661e6dd9",
@@ -79,7 +81,9 @@
         "score": 72.53,
         "faces": 0
       }
-    ]
+    ],
+    "pack": "marina",
+    "targetIndex": 1
   },
   {
     "id": "929550d6eed8",
@@ -120,7 +124,9 @@
         "score": 97.21,
         "faces": 0
       }
-    ]
+    ],
+    "pack": "marina",
+    "targetIndex": 2
   },
   {
     "id": "df82449ea041",
@@ -130,10 +136,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/df82449ea041.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "https://youtu.be/2z_oIFvur54",
-    "url": "https://youtu.be/2z_oIFvur54"
+    "url": "https://youtu.be/2z_oIFvur54",
+    "pack": "boat",
+    "targetIndex": 0
   },
   {
     "id": "bb36abc362b0",
@@ -143,10 +151,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/bb36abc362b0.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/bb36abc362b0.html"
+    "url": "v/bb36abc362b0.html",
+    "pack": "marina",
+    "targetIndex": 3
   },
   {
     "id": "e74542fb99d6",
@@ -156,10 +166,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/e74542fb99d6.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/e74542fb99d6.html"
+    "url": "v/e74542fb99d6.html",
+    "pack": "marina",
+    "targetIndex": 4
   },
   {
     "id": "137ea5ab8ad5",
@@ -169,10 +181,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/137ea5ab8ad5.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/137ea5ab8ad5.html"
+    "url": "v/137ea5ab8ad5.html",
+    "pack": "snow",
+    "targetIndex": 0
   },
   {
     "id": "c9eaad76ba8a",
@@ -182,10 +196,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/c9eaad76ba8a.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/c9eaad76ba8a.html"
+    "url": "v/c9eaad76ba8a.html",
+    "pack": "pondy",
+    "targetIndex": 0
   },
   {
     "id": "617c4754eae7",
@@ -195,10 +211,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/617c4754eae7.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/617c4754eae7.html"
+    "url": "v/617c4754eae7.html",
+    "pack": "vgp",
+    "targetIndex": 0
   },
   {
     "id": "2864a556a7f3",
@@ -208,10 +226,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/2864a556a7f3.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/2864a556a7f3.html"
+    "url": "v/2864a556a7f3.html",
+    "pack": "marina",
+    "targetIndex": 5
   },
   {
     "id": "31ca13dadbb9",
@@ -221,10 +241,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/31ca13dadbb9.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/31ca13dadbb9.html"
+    "url": "v/31ca13dadbb9.html",
+    "pack": "boat",
+    "targetIndex": 1
   },
   {
     "id": "a6cc8efb42f1",
@@ -234,10 +256,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/a6cc8efb42f1.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/a6cc8efb42f1.html"
+    "url": "v/a6cc8efb42f1.html",
+    "pack": "marina",
+    "targetIndex": 6
   },
   {
     "id": "1e2e8233181a",
@@ -247,10 +271,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/1e2e8233181a.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/1e2e8233181a.html"
+    "url": "v/1e2e8233181a.html",
+    "pack": "marina",
+    "targetIndex": 7
   },
   {
     "id": "d0132e1f96d3",
@@ -260,10 +286,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/d0132e1f96d3.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/d0132e1f96d3.html"
+    "url": "v/d0132e1f96d3.html",
+    "pack": "snow",
+    "targetIndex": 1
   },
   {
     "id": "6101a2ea9401",
@@ -273,10 +301,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/6101a2ea9401.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/6101a2ea9401.html"
+    "url": "v/6101a2ea9401.html",
+    "pack": "vgp",
+    "targetIndex": 1
   },
   {
     "id": "817bd3f22826",
@@ -286,10 +316,12 @@
     "is_ar": true,
     "video_360_path": "",
     "video_flat_path": "clips/817bd3f22826.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/817bd3f22826.html"
+    "url": "v/817bd3f22826.html",
+    "pack": "vgp",
+    "targetIndex": 2
   },
   {
     "id": "d53047f4c7c2",
@@ -302,7 +334,9 @@
     "aspect_ratio": 1.0,
     "target_aspect_ratio": 1.0,
     "youtube_url": "",
-    "url": "v/d53047f4c7c2.html"
+    "url": "v/d53047f4c7c2.html",
+    "pack": "marina",
+    "targetIndex": 8
   },
   {
     "id": "bce5cce9baf7",
@@ -312,10 +346,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/bce5cce9baf7.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/bce5cce9baf7.html"
+    "url": "v/bce5cce9baf7.html",
+    "pack": "marina",
+    "targetIndex": 9
   },
   {
     "id": "14f832c02543",
@@ -325,10 +361,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/14f832c02543.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/14f832c02543.html"
+    "url": "v/14f832c02543.html",
+    "pack": "snow",
+    "targetIndex": 2
   },
   {
     "id": "5eb57d88903e",
@@ -338,10 +376,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/5eb57d88903e.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/5eb57d88903e.html"
+    "url": "v/5eb57d88903e.html",
+    "pack": "snow",
+    "targetIndex": 3
   },
   {
     "id": "d58f40f3c444",
@@ -351,10 +391,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/d58f40f3c444.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/d58f40f3c444.html"
+    "url": "v/d58f40f3c444.html",
+    "pack": "vgp",
+    "targetIndex": 3
   },
   {
     "id": "5edb2c1fe67a",
@@ -364,10 +406,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/5edb2c1fe67a.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/5edb2c1fe67a.html"
+    "url": "v/5edb2c1fe67a.html",
+    "pack": "pondy",
+    "targetIndex": 1
   },
   {
     "id": "5552e13567db",
@@ -377,10 +421,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/5552e13567db.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/5552e13567db.html"
+    "url": "v/5552e13567db.html",
+    "pack": "marina",
+    "targetIndex": 10
   },
   {
     "id": "8243691b69a0",
@@ -390,10 +436,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/8243691b69a0.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/8243691b69a0.html"
+    "url": "v/8243691b69a0.html",
+    "pack": "snow",
+    "targetIndex": 4
   },
   {
     "id": "199421276f54",
@@ -403,10 +451,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/199421276f54.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/199421276f54.html"
+    "url": "v/199421276f54.html",
+    "pack": "snow",
+    "targetIndex": 5
   },
   {
     "id": "ef2fb97d03db",
@@ -416,10 +466,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/ef2fb97d03db.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/ef2fb97d03db.html"
+    "url": "v/ef2fb97d03db.html",
+    "pack": "snow",
+    "targetIndex": 6
   },
   {
     "id": "6e2328b25f22",
@@ -429,10 +481,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/6e2328b25f22.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/6e2328b25f22.html"
+    "url": "v/6e2328b25f22.html",
+    "pack": "snow",
+    "targetIndex": 7
   },
   {
     "id": "da2a8efb0480",
@@ -442,10 +496,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/da2a8efb0480.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/da2a8efb0480.html"
+    "url": "v/da2a8efb0480.html",
+    "pack": "snow",
+    "targetIndex": 8
   },
   {
     "id": "d66a262a856e",
@@ -455,10 +511,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/d66a262a856e.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/d66a262a856e.html"
+    "url": "v/d66a262a856e.html",
+    "pack": "vgp",
+    "targetIndex": 4
   },
   {
     "id": "9cf847a0b88b",
@@ -468,10 +526,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/9cf847a0b88b.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/9cf847a0b88b.html"
+    "url": "v/9cf847a0b88b.html",
+    "pack": "vgp",
+    "targetIndex": 5
   },
   {
     "id": "5da801e1296a",
@@ -481,10 +541,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/5da801e1296a.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/5da801e1296a.html"
+    "url": "v/5da801e1296a.html",
+    "pack": "snow",
+    "targetIndex": 9
   },
   {
     "id": "d4893693edbe",
@@ -494,10 +556,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/d4893693edbe.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/d4893693edbe.html"
+    "url": "v/d4893693edbe.html",
+    "pack": "vgp",
+    "targetIndex": 6
   },
   {
     "id": "9853a757b2e4",
@@ -507,10 +571,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/9853a757b2e4.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/9853a757b2e4.html"
+    "url": "v/9853a757b2e4.html",
+    "pack": "snow",
+    "targetIndex": 10
   },
   {
     "id": "6dc9868945d0",
@@ -520,10 +586,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/6dc9868945d0.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/6dc9868945d0.html"
+    "url": "v/6dc9868945d0.html",
+    "pack": "snow",
+    "targetIndex": 11
   },
   {
     "id": "fc8f5ffb9bcb",
@@ -533,10 +601,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/fc8f5ffb9bcb.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/fc8f5ffb9bcb.html"
+    "url": "v/fc8f5ffb9bcb.html",
+    "pack": "marina",
+    "targetIndex": 11
   },
   {
     "id": "a055e8883996",
@@ -546,10 +616,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/a055e8883996.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/a055e8883996.html"
+    "url": "v/a055e8883996.html",
+    "pack": "snow",
+    "targetIndex": 12
   },
   {
     "id": "3426092814cc",
@@ -559,10 +631,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/3426092814cc.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/3426092814cc.html"
+    "url": "v/3426092814cc.html",
+    "pack": "snow",
+    "targetIndex": 13
   },
   {
     "id": "082c76157be9",
@@ -572,10 +646,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/082c76157be9.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/082c76157be9.html"
+    "url": "v/082c76157be9.html",
+    "pack": "marina",
+    "targetIndex": 12
   },
   {
     "id": "fa17c976626f",
@@ -585,10 +661,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/fa17c976626f.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/fa17c976626f.html"
+    "url": "v/fa17c976626f.html",
+    "pack": "marina",
+    "targetIndex": 13
   },
   {
     "id": "f11e84089777",
@@ -598,10 +676,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/f11e84089777.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/f11e84089777.html"
+    "url": "v/f11e84089777.html",
+    "pack": "marina",
+    "targetIndex": 14
   },
   {
     "id": "bfa859a63f66",
@@ -614,7 +694,9 @@
     "aspect_ratio": 1.3333,
     "target_aspect_ratio": 1.3333,
     "youtube_url": "",
-    "url": "v/bfa859a63f66.html"
+    "url": "v/bfa859a63f66.html",
+    "pack": "marina",
+    "targetIndex": 15
   },
   {
     "id": "c904b6a9a240",
@@ -624,10 +706,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/c904b6a9a240.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/c904b6a9a240.html"
+    "url": "v/c904b6a9a240.html",
+    "pack": "vgp",
+    "targetIndex": 7
   },
   {
     "id": "8975533ae9fb",
@@ -637,10 +721,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/8975533ae9fb.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/8975533ae9fb.html"
+    "url": "v/8975533ae9fb.html",
+    "pack": "snow",
+    "targetIndex": 14
   },
   {
     "id": "68cb05538538",
@@ -650,10 +736,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/68cb05538538.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/68cb05538538.html"
+    "url": "v/68cb05538538.html",
+    "pack": "snow",
+    "targetIndex": 15
   },
   {
     "id": "fc882e7fdbff",
@@ -663,10 +751,12 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/fc882e7fdbff.mp4",
-    "aspect_ratio": 1.7778,
-    "target_aspect_ratio": 1.7778,
+    "aspect_ratio": 1.7822,
+    "target_aspect_ratio": 1.7822,
     "youtube_url": "",
-    "url": "v/fc882e7fdbff.html"
+    "url": "v/fc882e7fdbff.html",
+    "pack": "boat",
+    "targetIndex": 2
   },
   {
     "id": "7be0c02c6fa7",
@@ -676,9 +766,11 @@
     "is_ar": false,
     "video_360_path": "",
     "video_flat_path": "clips/7be0c02c6fa7.mp4",
-    "aspect_ratio": 0.5625,
-    "target_aspect_ratio": 0.5625,
+    "aspect_ratio": 0.5639,
+    "target_aspect_ratio": 0.5639,
     "youtube_url": "",
-    "url": "v/7be0c02c6fa7.html"
+    "url": "v/7be0c02c6fa7.html",
+    "pack": "pondy",
+    "targetIndex": 2
   }
 ]
