@@ -3,7 +3,7 @@
     "label": "Top 16",
     "mind_file": "targets/targets.mind",
     "count": 16,
-    "size_mb": 4.0,
+    "size_mb": 4.11,
     "clip_ids": [
       "aa2b09b2ccb5",
       "255a661e6dd9",
@@ -27,7 +27,7 @@
     "label": "Marina",
     "mind_file": "targets/marina.mind",
     "count": 16,
-    "size_mb": 3.93,
+    "size_mb": 4.1,
     "clip_ids": [
       "aa2b09b2ccb5",
       "255a661e6dd9",
