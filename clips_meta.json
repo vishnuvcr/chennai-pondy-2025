@@ -1,129 +1,9 @@
 [
   {
-    "id": "f85c0708770c",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "360° perspective from our December trip.",
-    "is_360": true,
-    "video_360_path": "clips/f85c0708770c_360.mp4",
-    "video_flat_path": "clips/f85c0708770c_flat.mp4",
-    "aspect_ratio": 1.0,
-    "best_yaw": 225.0,
-    "best_pitch": -10.0,
-    "highlights": [
-      {
-        "label": "Main Moment",
-        "yaw": 225,
-        "pitch": -10,
-        "time": 2,
-        "score": 69.52,
-        "faces": 0
-      },
-      {
-        "label": "Side View",
-        "yaw": 315,
-        "pitch": -10,
-        "time": 2,
-        "score": 65.85,
-        "faces": 0
-      },
-      {
-        "label": "Scenic Angle",
-        "yaw": 90,
-        "pitch": 0,
-        "time": 2,
-        "score": 59.75,
-        "faces": 0
-      }
-    ],
-    "duration_sec": 12.0,
-    "url": "v/f85c0708770c.html"
-  },
-  {
-    "id": "b51f68fd15b9",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "360° perspective from our December trip.",
-    "is_360": true,
-    "video_360_path": "clips/b51f68fd15b9_360.mp4",
-    "video_flat_path": "clips/b51f68fd15b9_flat.mp4",
-    "aspect_ratio": 1.0,
-    "best_yaw": 45.0,
-    "best_pitch": -10.0,
-    "highlights": [
-      {
-        "label": "Main Moment",
-        "yaw": 45,
-        "pitch": -10,
-        "time": 2,
-        "score": 64.4,
-        "faces": 0
-      },
-      {
-        "label": "Side View",
-        "yaw": 270,
-        "pitch": 0,
-        "time": 2,
-        "score": 56.02,
-        "faces": 0
-      },
-      {
-        "label": "Scenic Angle",
-        "yaw": 135,
-        "pitch": 0,
-        "time": 2,
-        "score": 49.8,
-        "faces": 0
-      }
-    ],
-    "duration_sec": 12.0,
-    "url": "v/b51f68fd15b9.html"
-  },
-  {
-    "id": "1bd997cc0ea6",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "360° perspective from our December trip.",
-    "is_360": true,
-    "video_360_path": "clips/1bd997cc0ea6_360.mp4",
-    "video_flat_path": "clips/1bd997cc0ea6_flat.mp4",
-    "aspect_ratio": 1.0,
-    "best_yaw": 45.0,
-    "best_pitch": 0.0,
-    "highlights": [
-      {
-        "label": "Main Moment",
-        "yaw": 45,
-        "pitch": 0,
-        "time": 2,
-        "score": 69.25,
-        "faces": 0
-      },
-      {
-        "label": "Side View",
-        "yaw": 225,
-        "pitch": -10,
-        "time": 2,
-        "score": 68.31,
-        "faces": 0
-      },
-      {
-        "label": "Scenic Angle",
-        "yaw": 135,
-        "pitch": -10,
-        "time": 2,
-        "score": 62.5,
-        "faces": 0
-      }
-    ],
-    "duration_sec": 12.0,
-    "url": "v/1bd997cc0ea6.html"
-  },
-  {
     "id": "bce5cce9baf7",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "The Alagarsamy crew swings and laughs at Marina Beach!",
+    "chapter_title": "Marina Coast",
+    "caption": "Waves, morning light & easy starts",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/bce5cce9baf7.mp4",
@@ -137,8 +17,8 @@
   {
     "id": "aa2b09b2ccb5",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "The Alagarsamy crew chilling under the bamboo arch.",
+    "chapter_title": "Marina Coast",
+    "caption": "Waves, morning light & easy starts",
     "is_360": true,
     "video_360_path": "clips/aa2b09b2ccb5_360.mp4",
     "video_flat_path": "clips/aa2b09b2ccb5_flat.mp4",
@@ -175,50 +55,10 @@
     "url": "v/aa2b09b2ccb5.html"
   },
   {
-    "id": "92f996884199",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "Scenes from the road between Chennai and Pondy.",
-    "is_360": true,
-    "video_360_path": "clips/92f996884199_360.mp4",
-    "video_flat_path": "clips/92f996884199_flat.mp4",
-    "aspect_ratio": 0.6667,
-    "best_yaw": 135.0,
-    "best_pitch": 0.0,
-    "highlights": [
-      {
-        "label": "Main Moment",
-        "yaw": 135,
-        "pitch": 0,
-        "time": 2,
-        "score": 51.13,
-        "faces": 0
-      },
-      {
-        "label": "Side View",
-        "yaw": 315,
-        "pitch": 0,
-        "time": 2,
-        "score": 48.06,
-        "faces": 0
-      },
-      {
-        "label": "Scenic Angle",
-        "yaw": 45,
-        "pitch": 0,
-        "time": 2,
-        "score": 36.82,
-        "faces": 0
-      }
-    ],
-    "duration_sec": 12.0,
-    "url": "v/92f996884199.html"
-  },
-  {
     "id": "5552e13567db",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "Marina Coast",
+    "caption": "Waves, morning light & easy starts",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/5552e13567db.mp4",
@@ -230,50 +70,10 @@
     "url": "v/5552e13567db.html"
   },
   {
-    "id": "37755cad45ec",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "Scenes from the road between Chennai and Pondy.",
-    "is_360": true,
-    "video_360_path": "clips/37755cad45ec_360.mp4",
-    "video_flat_path": "clips/37755cad45ec_flat.mp4",
-    "aspect_ratio": 0.6667,
-    "best_yaw": 270.0,
-    "best_pitch": 0.0,
-    "highlights": [
-      {
-        "label": "Main Moment",
-        "yaw": 270,
-        "pitch": 0,
-        "time": 2,
-        "score": 53.59,
-        "faces": 0
-      },
-      {
-        "label": "Side View",
-        "yaw": 0,
-        "pitch": -10,
-        "time": 2,
-        "score": 30.11,
-        "faces": 0
-      },
-      {
-        "label": "Scenic Angle",
-        "yaw": 180,
-        "pitch": 0,
-        "time": 2,
-        "score": 23.4,
-        "faces": 0
-      }
-    ],
-    "duration_sec": 12.0,
-    "url": "v/37755cad45ec.html"
-  },
-  {
     "id": "55f87bb77b25",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "Scenes from the road between Chennai and Pondy.",
+    "chapter_title": "Marina Coast",
+    "caption": "Waves, morning light & easy starts",
     "is_360": true,
     "video_360_path": "clips/55f87bb77b25_360.mp4",
     "video_flat_path": "clips/55f87bb77b25_flat.mp4",
@@ -312,8 +112,8 @@
   {
     "id": "2864a556a7f3",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "The Alagarsamy crew relaxes inside a giant bamboo arch on the beach.",
+    "chapter_title": "Marina Coast",
+    "caption": "Waves, morning light & easy starts",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/2864a556a7f3.mp4",
@@ -325,25 +125,10 @@
     "url": "v/2864a556a7f3.html"
   },
   {
-    "id": "3d0703a077f6",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "The Alagarsamy crew savoring street food delights!",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/3d0703a077f6.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/3d0703a077f6.html"
-  },
-  {
     "id": "1e2e8233181a",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "Family feast at Marina Beach! Dad & Mom savoring snacks with the boys.",
+    "chapter_title": "Marina Coast",
+    "caption": "Waves, morning light & easy starts",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/1e2e8233181a.mp4",
@@ -355,55 +140,10 @@
     "url": "v/1e2e8233181a.html"
   },
   {
-    "id": "e74542fb99d6",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "The Alagarsamy crew enjoys a sunny beachside feast!",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/e74542fb99d6.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/e74542fb99d6.html"
-  },
-  {
-    "id": "bfa859a63f66",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "Selvi & Alagarsamy enjoy a breezy morning ride on Marina Beach!",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/bfa859a63f66.mp4",
-    "aspect_ratio": 1.3333,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/bfa859a63f66.html"
-  },
-  {
-    "id": "082c76157be9",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "The Alagarsamy crew sips snacks together by Marina Beach.",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/082c76157be9.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/082c76157be9.html"
-  },
-  {
     "id": "d53047f4c7c2",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "The Alagarsamy crew splashes and plays in Marina Beach waves!",
+    "chapter_title": "Marina Coast",
+    "caption": "Waves, morning light & easy starts",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/d53047f4c7c2.mp4",
@@ -417,8 +157,8 @@
   {
     "id": "fc8f5ffb9bcb",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "The Alagarsamy crew poses on a heart-shaped bench in the dunes.",
+    "chapter_title": "Marina Coast",
+    "caption": "Waves, morning light & easy starts",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/fc8f5ffb9bcb.mp4",
@@ -432,8 +172,8 @@
   {
     "id": "a6cc8efb42f1",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "Alagarsamy crew wades through waves at VGP Marine Kingdom!",
+    "chapter_title": "Marina Coast",
+    "caption": "Waves, morning light & easy starts",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/a6cc8efb42f1.mp4",
@@ -445,25 +185,10 @@
     "url": "v/a6cc8efb42f1.html"
   },
   {
-    "id": "fa17c976626f",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "Vishnu & Vignesh relax under the canopy with Mom & Dad.",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/fa17c976626f.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/fa17c976626f.html"
-  },
-  {
     "id": "6101a2ea9401",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/6101a2ea9401.mp4",
@@ -475,40 +200,10 @@
     "url": "v/6101a2ea9401.html"
   },
   {
-    "id": "076534930b6c",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/076534930b6c.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/076534930b6c.html"
-  },
-  {
-    "id": "ab2809bb3abc",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/ab2809bb3abc.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/ab2809bb3abc.html"
-  },
-  {
     "id": "9cf847a0b88b",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "The Alagarsamy crew marvels at the aquatic wonders!",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/9cf847a0b88b.mp4",
@@ -522,8 +217,8 @@
   {
     "id": "817bd3f22826",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "Santa and Dad dive together as Mom & brothers watch!",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/817bd3f22826.mp4",
@@ -537,8 +232,8 @@
   {
     "id": "d66a262a856e",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "Families exploring the VGP Marine Kingdom’s glowing underwater tunnel.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/d66a262a856e.mp4",
@@ -550,25 +245,10 @@
     "url": "v/d66a262a856e.html"
   },
   {
-    "id": "c904b6a9a240",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/c904b6a9a240.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/c904b6a9a240.html"
-  },
-  {
     "id": "5eb57d88903e",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/5eb57d88903e.mp4",
@@ -582,8 +262,8 @@
   {
     "id": "ef2fb97d03db",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/ef2fb97d03db.mp4",
@@ -597,8 +277,8 @@
   {
     "id": "da2a8efb0480",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/da2a8efb0480.mp4",
@@ -612,8 +292,8 @@
   {
     "id": "6dc9868945d0",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/6dc9868945d0.mp4",
@@ -627,8 +307,8 @@
   {
     "id": "9853a757b2e4",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/9853a757b2e4.mp4",
@@ -642,8 +322,8 @@
   {
     "id": "3426092814cc",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/3426092814cc.mp4",
@@ -657,8 +337,8 @@
   {
     "id": "6e2328b25f22",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/6e2328b25f22.mp4",
@@ -672,8 +352,8 @@
   {
     "id": "d0132e1f96d3",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/d0132e1f96d3.mp4",
@@ -687,8 +367,8 @@
   {
     "id": "617c4754eae7",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/617c4754eae7.mp4",
@@ -700,40 +380,10 @@
     "url": "v/617c4754eae7.html"
   },
   {
-    "id": "e83ac6d2b226",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/e83ac6d2b226.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/e83ac6d2b226.html"
-  },
-  {
-    "id": "f5f0dc1b7633",
-    "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/f5f0dc1b7633.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/f5f0dc1b7633.html"
-  },
-  {
     "id": "d58f40f3c444",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/d58f40f3c444.mp4",
@@ -747,8 +397,8 @@
   {
     "id": "d4893693edbe",
     "chapter_id": "ch_01",
-    "chapter_title": "Chapter I — Coastlines & Good Company",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "VGP & Snow",
+    "caption": "Underwater worlds & winter coats",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/d4893693edbe.mp4",
@@ -762,8 +412,8 @@
   {
     "id": "81d4e341dfd7",
     "chapter_id": "ch_02",
-    "chapter_title": "Chapter II — Mustard Walls & Slow Mornings",
-    "caption": "Scenes from the road between Chennai and Pondy.",
+    "chapter_title": "Boat House",
+    "caption": "Orange vests & quiet backwaters",
     "is_360": true,
     "video_360_path": "clips/81d4e341dfd7_360.mp4",
     "video_flat_path": "clips/81d4e341dfd7_flat.mp4",
@@ -800,50 +450,10 @@
     "url": "v/81d4e341dfd7.html"
   },
   {
-    "id": "3e1b718b49f8",
-    "chapter_id": "ch_02",
-    "chapter_title": "Chapter II — Mustard Walls & Slow Mornings",
-    "caption": "Scenes from the road between Chennai and Pondy.",
-    "is_360": true,
-    "video_360_path": "clips/3e1b718b49f8_360.mp4",
-    "video_flat_path": "clips/3e1b718b49f8_flat.mp4",
-    "aspect_ratio": 0.6667,
-    "best_yaw": 90.0,
-    "best_pitch": -10.0,
-    "highlights": [
-      {
-        "label": "Main Moment",
-        "yaw": 90,
-        "pitch": -10,
-        "time": 2,
-        "score": 44.88,
-        "faces": 0
-      },
-      {
-        "label": "Side View",
-        "yaw": 0,
-        "pitch": -10,
-        "time": 2,
-        "score": 44.03,
-        "faces": 0
-      },
-      {
-        "label": "Scenic Angle",
-        "yaw": 270,
-        "pitch": -10,
-        "time": 2,
-        "score": 40.78,
-        "faces": 0
-      }
-    ],
-    "duration_sec": 12.0,
-    "url": "v/3e1b718b49f8.html"
-  },
-  {
     "id": "df82449ea041",
     "chapter_id": "ch_02",
-    "chapter_title": "Chapter II — Mustard Walls & Slow Mornings",
-    "caption": "Mom & Dad paddle yellow kayak on green waters with the brothers!",
+    "chapter_title": "Boat House",
+    "caption": "Orange vests & quiet backwaters",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/df82449ea041.mp4",
@@ -855,25 +465,10 @@
     "url": "v/df82449ea041.html"
   },
   {
-    "id": "fc882e7fdbff",
-    "chapter_id": "ch_02",
-    "chapter_title": "Chapter II — Mustard Walls & Slow Mornings",
-    "caption": "A candid moment caught in motion.",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/fc882e7fdbff.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/fc882e7fdbff.html"
-  },
-  {
     "id": "31ca13dadbb9",
     "chapter_id": "ch_02",
-    "chapter_title": "Chapter II — Mustard Walls & Slow Mornings",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "Boat House",
+    "caption": "Orange vests & quiet backwaters",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/31ca13dadbb9.mp4",
@@ -887,8 +482,8 @@
   {
     "id": "c9eaad76ba8a",
     "chapter_id": "ch_02",
-    "chapter_title": "Chapter II — Mustard Walls & Slow Mornings",
-    "caption": "Selvi smiles with a cheesy pizza feast at the Boat House!",
+    "chapter_title": "Pondicherry",
+    "caption": "Yellow lanes & rock beach dusk",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/c9eaad76ba8a.mp4",
@@ -900,25 +495,10 @@
     "url": "v/c9eaad76ba8a.html"
   },
   {
-    "id": "7be0c02c6fa7",
-    "chapter_id": "ch_02",
-    "chapter_title": "Chapter II — Mustard Walls & Slow Mornings",
-    "caption": "A candid moment caught in motion.",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/7be0c02c6fa7.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/7be0c02c6fa7.html"
-  },
-  {
     "id": "5edb2c1fe67a",
     "chapter_id": "ch_02",
-    "chapter_title": "Chapter II — Mustard Walls & Slow Mornings",
-    "caption": "A candid moment caught in motion.",
+    "chapter_title": "Pondicherry",
+    "caption": "Yellow lanes & rock beach dusk",
     "is_360": false,
     "video_360_path": null,
     "video_flat_path": "clips/5edb2c1fe67a.mp4",
@@ -928,20 +508,5 @@
     "highlights": [],
     "duration_sec": 12.0,
     "url": "v/5edb2c1fe67a.html"
-  },
-  {
-    "id": "7ddf5c430193",
-    "chapter_id": "ch_02",
-    "chapter_title": "Chapter II — Mustard Walls & Slow Mornings",
-    "caption": "A candid moment caught in motion.",
-    "is_360": false,
-    "video_360_path": null,
-    "video_flat_path": "clips/7ddf5c430193.mp4",
-    "aspect_ratio": 0.5625,
-    "best_yaw": 0.0,
-    "best_pitch": 0.0,
-    "highlights": [],
-    "duration_sec": 12.0,
-    "url": "v/7ddf5c430193.html"
   }
 ]

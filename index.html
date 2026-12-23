@@ -5,124 +5,331 @@
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Chennai &amp; Pondicherry — Living Photo Book</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { --sand:#FBF6EE; --teal:#186F7E; --mustard:#E8B03B; --coral:#D45B56; --navy:#13293D; --muted:#5E656B; }
+    :root { --sand: #FBF6EE; --navy: #13293D; --teal: #186F7E; --mustard: #E8B03B; --coral: #D45B56; }
     * { box-sizing: border-box; }
-    body { margin:0; font-family:'Plus Jakarta Sans',system-ui,sans-serif; background:var(--sand); color:var(--navy); }
-    .hero { background:linear-gradient(135deg,var(--navy) 0%,var(--teal) 100%); color:#FBF6EE; padding:38px 20px 34px; text-align:center; }
-    .eyebrow { display:inline-block; background:var(--mustard); color:var(--navy); font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; padding:5px 12px; border-radius:99px; margin-bottom:12px; }
-    .hero h1 { margin:0; font-family:'Playfair Display',Georgia,serif; font-style:italic; font-size:clamp(2rem,6vw,3.1rem); line-height:1.05; }
-    .hero p { max-width:520px; margin:12px auto 22px; color:rgba(251,246,238,.88); font-size:.94rem; }
-    .cta { display:inline-flex; align-items:center; gap:8px; background:var(--coral); color:#fff; text-decoration:none; font-weight:700; font-size:.95rem; padding:13px 24px; border-radius:99px; box-shadow:0 8px 24px rgba(0,0,0,.28); }
-    .filters { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; padding:18px 16px 10px; max-width:1120px; margin:0 auto; }
-    .chip { border:1.5px solid rgba(24,111,126,.25); background:#fff; color:var(--navy); border-radius:99px; padding:7px 14px; font:inherit; font-size:.82rem; font-weight:600; cursor:pointer; }
-    .chip.active { background:var(--teal); color:#fff; border-color:var(--teal); }
-    main { max-width:1120px; margin:8px auto 56px; padding:0 16px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(265px,1fr)); gap:18px; }
-    .card { background:#fff; border-radius:14px; overflow:hidden; box-shadow:0 6px 20px rgba(19,41,61,.08); border:1px solid rgba(19,41,61,.06); display:flex; flex-direction:column; }
-    .thumb-wrap { position:relative; aspect-ratio:3/2; background:var(--navy); cursor:pointer; overflow:hidden; }
-    .inline-vid { width:100%; height:100%; object-fit:cover; display:block; }
-    .play-overlay { position:absolute; inset:0; margin:auto; width:48px; height:48px; border-radius:50%; border:2px solid #fff; background:rgba(19,41,61,.62); color:#fff; font-size:1.1rem; cursor:pointer; transition:opacity .18s; }
-    .thumb-wrap.playing .play-overlay { opacity:0; pointer-events:none; }
-    .badge { position:absolute; top:10px; left:10px; padding:4px 10px; border-radius:99px; font-size:.68rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
-    .badge-360 { background:var(--mustard); color:var(--navy); }
-    .badge-hd { background:rgba(19,41,61,.82); color:#fff; }
-    .expand-btn { position:absolute; bottom:8px; right:8px; background:rgba(19,41,61,.82); color:#FDE7B4; text-decoration:none; font-size:.7rem; font-weight:700; padding:5px 10px; border-radius:99px; border:1px solid rgba(251,246,238,.25); }
-    .card-body { padding:11px 13px 13px; }
-    .cap { margin:0; font-size:.88rem; font-weight:500; }
-    footer { text-align:center; padding:24px 16px 36px; font-size:.8rem; color:var(--muted); }
+    body { margin: 0; background: var(--sand); color: var(--navy); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    header {
+      background: linear-gradient(135deg, var(--navy), var(--teal)); color: var(--sand);
+      padding: 36px 20px 28px; text-align: center;
+    }
+    header h1 { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(2rem, 5vw, 3rem); margin: 0 0 8px; color: var(--mustard); }
+    header p { margin: 0 auto 20px; max-width: 520px; opacity: 0.9; font-size: 0.95rem; line-height: 1.5; }
+    .cta {
+      display: inline-block; background: var(--coral); color: #fff; text-decoration: none;
+      padding: 13px 26px; border-radius: 99px; font-weight: 700; font-size: 0.95rem;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.28);
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; padding: 18px 16px 8px; }
+    .tab {
+      border: 1px solid rgba(19,41,61,0.18); background: #fff; color: var(--navy);
+      padding: 7px 14px; border-radius: 99px; font: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+    }
+    .tab.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+    main {
+      max-width: 1120px; margin: 0 auto; padding: 14px 16px 48px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px;
+    }
+    .card { background: #fff; border-radius: 14px; overflow: hidden; box-shadow: 0 4px 14px rgba(19,41,61,0.08); }
+    .media-wrap { position: relative; aspect-ratio: 4 / 3; background: #0d1e2e; }
+    .media-wrap video { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+    .badge {
+      position: absolute; top: 10px; right: 10px; background: rgba(19,41,61,0.82); color: #fff;
+      padding: 3px 9px; border-radius: 99px; font-size: 0.72rem; font-weight: 700;
+    }
+    .badge.b360 { background: var(--coral); }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; font-size: 0.82rem; }
+    .ch-name { font-weight: 700; color: var(--navy); }
+    .open-link { color: var(--teal); text-decoration: none; font-weight: 700; }
+    footer { text-align: center; padding: 16px; font-size: 0.78rem; opacity: 0.65; }
   </style>
 </head>
 <body>
-  <header class="hero">
-    <span class="eyebrow">December 25–28, 2025 &bull; 48 Living Moments</span>
+  <header>
     <h1>Chennai &amp; Pondicherry</h1>
-    <p>Tap any photo below to play it right inside its frame, or launch the AR Book Scanner to bring your printed pages to life.</p>
-    <a class="cta" href="ar.html">&#128247; Launch AR Book Scanner</a>
+    <p>December 2025 &mdash; Tap any photo to play it right inside its frame, or launch the AR scanner to bring your printed book to life.</p>
+    <a class="cta" href="ar.html">Launch AR Book Scanner</a>
   </header>
-  <div class="filters"><button class="chip active" data-ch="all">All Living Moments</button><button class="chip" data-ch="__360">360° Interactive</button><button class="chip" data-ch="ch_01">Marina, Magic &amp; Snow</button><button class="chip" data-ch="ch_02">Backwaters &amp; White Town</button><button class="chip" data-ch="ch_03">One Last Glimpse of the Coast</button></div>
-  <main><div class="grid"><article class="card" data-ch="ch_01" data-360="1"><div class="thumb-wrap" data-cid="f85c0708770c"><video class="inline-vid" src="clips/f85c0708770c_flat.mp4" poster="targets/f85c0708770c.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-360">360°</span><a class="expand-btn" href="v/f85c0708770c.html" title="Open 360° &#8594;">Open 360° &#8594;</a></div><div class="card-body"><p class="cap">360° perspective from our December trip.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="1"><div class="thumb-wrap" data-cid="b51f68fd15b9"><video class="inline-vid" src="clips/b51f68fd15b9_flat.mp4" poster="targets/b51f68fd15b9.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-360">360°</span><a class="expand-btn" href="v/b51f68fd15b9.html" title="Open 360° &#8594;">Open 360° &#8594;</a></div><div class="card-body"><p class="cap">360° perspective from our December trip.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="1"><div class="thumb-wrap" data-cid="1bd997cc0ea6"><video class="inline-vid" src="clips/1bd997cc0ea6_flat.mp4" poster="targets/1bd997cc0ea6.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-360">360°</span><a class="expand-btn" href="v/1bd997cc0ea6.html" title="Open 360° &#8594;">Open 360° &#8594;</a></div><div class="card-body"><p class="cap">360° perspective from our December trip.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="bce5cce9baf7"><video class="inline-vid" src="clips/bce5cce9baf7.mp4" poster="targets/bce5cce9baf7.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/bce5cce9baf7.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">The Alagarsamy crew swings and laughs at Marina Beach!</p></div></article>
-<article class="card" data-ch="ch_01" data-360="1"><div class="thumb-wrap" data-cid="aa2b09b2ccb5"><video class="inline-vid" src="clips/aa2b09b2ccb5_flat.mp4" poster="targets/aa2b09b2ccb5.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-360">360°</span><a class="expand-btn" href="v/aa2b09b2ccb5.html" title="Open 360° &#8594;">Open 360° &#8594;</a></div><div class="card-body"><p class="cap">The Alagarsamy crew chilling under the bamboo arch.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="1"><div class="thumb-wrap" data-cid="92f996884199"><video class="inline-vid" src="clips/92f996884199_flat.mp4" poster="targets/92f996884199.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-360">360°</span><a class="expand-btn" href="v/92f996884199.html" title="Open 360° &#8594;">Open 360° &#8594;</a></div><div class="card-body"><p class="cap">Scenes from the road between Chennai and Pondy.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="5552e13567db"><video class="inline-vid" src="clips/5552e13567db.mp4" poster="targets/5552e13567db.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/5552e13567db.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="1"><div class="thumb-wrap" data-cid="37755cad45ec"><video class="inline-vid" src="clips/37755cad45ec_flat.mp4" poster="targets/37755cad45ec.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-360">360°</span><a class="expand-btn" href="v/37755cad45ec.html" title="Open 360° &#8594;">Open 360° &#8594;</a></div><div class="card-body"><p class="cap">Scenes from the road between Chennai and Pondy.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="1"><div class="thumb-wrap" data-cid="55f87bb77b25"><video class="inline-vid" src="clips/55f87bb77b25_flat.mp4" poster="targets/55f87bb77b25.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-360">360°</span><a class="expand-btn" href="v/55f87bb77b25.html" title="Open 360° &#8594;">Open 360° &#8594;</a></div><div class="card-body"><p class="cap">Scenes from the road between Chennai and Pondy.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="2864a556a7f3"><video class="inline-vid" src="clips/2864a556a7f3.mp4" poster="targets/2864a556a7f3.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/2864a556a7f3.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">The Alagarsamy crew relaxes inside a giant bamboo arch on the beach.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="3d0703a077f6"><video class="inline-vid" src="clips/3d0703a077f6.mp4" poster="targets/3d0703a077f6.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/3d0703a077f6.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">The Alagarsamy crew savoring street food delights!</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="1e2e8233181a"><video class="inline-vid" src="clips/1e2e8233181a.mp4" poster="targets/1e2e8233181a.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/1e2e8233181a.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">Family feast at Marina Beach! Dad &amp; Mom savoring snacks with the boys.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="e74542fb99d6"><video class="inline-vid" src="clips/e74542fb99d6.mp4" poster="targets/e74542fb99d6.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/e74542fb99d6.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">The Alagarsamy crew enjoys a sunny beachside feast!</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="bfa859a63f66"><video class="inline-vid" src="clips/bfa859a63f66.mp4" poster="targets/bfa859a63f66.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/bfa859a63f66.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">Selvi &amp; Alagarsamy enjoy a breezy morning ride on Marina Beach!</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="082c76157be9"><video class="inline-vid" src="clips/082c76157be9.mp4" poster="targets/082c76157be9.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/082c76157be9.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">The Alagarsamy crew sips snacks together by Marina Beach.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="d53047f4c7c2"><video class="inline-vid" src="clips/d53047f4c7c2.mp4" poster="targets/d53047f4c7c2.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/d53047f4c7c2.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">The Alagarsamy crew splashes and plays in Marina Beach waves!</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="fc8f5ffb9bcb"><video class="inline-vid" src="clips/fc8f5ffb9bcb.mp4" poster="targets/fc8f5ffb9bcb.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/fc8f5ffb9bcb.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">The Alagarsamy crew poses on a heart-shaped bench in the dunes.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="a6cc8efb42f1"><video class="inline-vid" src="clips/a6cc8efb42f1.mp4" poster="targets/a6cc8efb42f1.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/a6cc8efb42f1.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">Alagarsamy crew wades through waves at VGP Marine Kingdom!</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="fa17c976626f"><video class="inline-vid" src="clips/fa17c976626f.mp4" poster="targets/fa17c976626f.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/fa17c976626f.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">Vishnu &amp; Vignesh relax under the canopy with Mom &amp; Dad.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="6101a2ea9401"><video class="inline-vid" src="clips/6101a2ea9401.mp4" poster="targets/6101a2ea9401.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/6101a2ea9401.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="076534930b6c"><video class="inline-vid" src="clips/076534930b6c.mp4" poster="targets/076534930b6c.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/076534930b6c.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="ab2809bb3abc"><video class="inline-vid" src="clips/ab2809bb3abc.mp4" poster="targets/ab2809bb3abc.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/ab2809bb3abc.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="9cf847a0b88b"><video class="inline-vid" src="clips/9cf847a0b88b.mp4" poster="targets/9cf847a0b88b.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/9cf847a0b88b.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">The Alagarsamy crew marvels at the aquatic wonders!</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="817bd3f22826"><video class="inline-vid" src="clips/817bd3f22826.mp4" poster="targets/817bd3f22826.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/817bd3f22826.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">Santa and Dad dive together as Mom &amp; brothers watch!</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="d66a262a856e"><video class="inline-vid" src="clips/d66a262a856e.mp4" poster="targets/d66a262a856e.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/d66a262a856e.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">Families exploring the VGP Marine Kingdom’s glowing underwater tunnel.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="c904b6a9a240"><video class="inline-vid" src="clips/c904b6a9a240.mp4" poster="targets/c904b6a9a240.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/c904b6a9a240.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="5eb57d88903e"><video class="inline-vid" src="clips/5eb57d88903e.mp4" poster="targets/5eb57d88903e.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/5eb57d88903e.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="ef2fb97d03db"><video class="inline-vid" src="clips/ef2fb97d03db.mp4" poster="targets/ef2fb97d03db.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/ef2fb97d03db.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="da2a8efb0480"><video class="inline-vid" src="clips/da2a8efb0480.mp4" poster="targets/da2a8efb0480.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/da2a8efb0480.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="6dc9868945d0"><video class="inline-vid" src="clips/6dc9868945d0.mp4" poster="targets/6dc9868945d0.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/6dc9868945d0.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="9853a757b2e4"><video class="inline-vid" src="clips/9853a757b2e4.mp4" poster="targets/9853a757b2e4.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/9853a757b2e4.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="3426092814cc"><video class="inline-vid" src="clips/3426092814cc.mp4" poster="targets/3426092814cc.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/3426092814cc.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="6e2328b25f22"><video class="inline-vid" src="clips/6e2328b25f22.mp4" poster="targets/6e2328b25f22.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/6e2328b25f22.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="d0132e1f96d3"><video class="inline-vid" src="clips/d0132e1f96d3.mp4" poster="targets/d0132e1f96d3.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/d0132e1f96d3.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="617c4754eae7"><video class="inline-vid" src="clips/617c4754eae7.mp4" poster="targets/617c4754eae7.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/617c4754eae7.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="e83ac6d2b226"><video class="inline-vid" src="clips/e83ac6d2b226.mp4" poster="targets/e83ac6d2b226.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/e83ac6d2b226.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="f5f0dc1b7633"><video class="inline-vid" src="clips/f5f0dc1b7633.mp4" poster="targets/f5f0dc1b7633.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/f5f0dc1b7633.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="d58f40f3c444"><video class="inline-vid" src="clips/d58f40f3c444.mp4" poster="targets/d58f40f3c444.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/d58f40f3c444.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_01" data-360="0"><div class="thumb-wrap" data-cid="d4893693edbe"><video class="inline-vid" src="clips/d4893693edbe.mp4" poster="targets/d4893693edbe.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/d4893693edbe.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_02" data-360="1"><div class="thumb-wrap" data-cid="81d4e341dfd7"><video class="inline-vid" src="clips/81d4e341dfd7_flat.mp4" poster="targets/81d4e341dfd7.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-360">360°</span><a class="expand-btn" href="v/81d4e341dfd7.html" title="Open 360° &#8594;">Open 360° &#8594;</a></div><div class="card-body"><p class="cap">Scenes from the road between Chennai and Pondy.</p></div></article>
-<article class="card" data-ch="ch_02" data-360="1"><div class="thumb-wrap" data-cid="3e1b718b49f8"><video class="inline-vid" src="clips/3e1b718b49f8_flat.mp4" poster="targets/3e1b718b49f8.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-360">360°</span><a class="expand-btn" href="v/3e1b718b49f8.html" title="Open 360° &#8594;">Open 360° &#8594;</a></div><div class="card-body"><p class="cap">Scenes from the road between Chennai and Pondy.</p></div></article>
-<article class="card" data-ch="ch_02" data-360="0"><div class="thumb-wrap" data-cid="df82449ea041"><video class="inline-vid" src="clips/df82449ea041.mp4" poster="targets/df82449ea041.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/df82449ea041.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">Mom &amp; Dad paddle yellow kayak on green waters with the brothers!</p></div></article>
-<article class="card" data-ch="ch_02" data-360="0"><div class="thumb-wrap" data-cid="fc882e7fdbff"><video class="inline-vid" src="clips/fc882e7fdbff.mp4" poster="targets/fc882e7fdbff.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/fc882e7fdbff.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_02" data-360="0"><div class="thumb-wrap" data-cid="31ca13dadbb9"><video class="inline-vid" src="clips/31ca13dadbb9.mp4" poster="targets/31ca13dadbb9.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/31ca13dadbb9.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_02" data-360="0"><div class="thumb-wrap" data-cid="c9eaad76ba8a"><video class="inline-vid" src="clips/c9eaad76ba8a.mp4" poster="targets/c9eaad76ba8a.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/c9eaad76ba8a.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">Selvi smiles with a cheesy pizza feast at the Boat House!</p></div></article>
-<article class="card" data-ch="ch_02" data-360="0"><div class="thumb-wrap" data-cid="7be0c02c6fa7"><video class="inline-vid" src="clips/7be0c02c6fa7.mp4" poster="targets/7be0c02c6fa7.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/7be0c02c6fa7.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_02" data-360="0"><div class="thumb-wrap" data-cid="5edb2c1fe67a"><video class="inline-vid" src="clips/5edb2c1fe67a.mp4" poster="targets/5edb2c1fe67a.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/5edb2c1fe67a.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article>
-<article class="card" data-ch="ch_02" data-360="0"><div class="thumb-wrap" data-cid="7ddf5c430193"><video class="inline-vid" src="clips/7ddf5c430193.mp4" poster="targets/7ddf5c430193.jpg" playsinline webkit-playsinline loop muted preload="metadata"></video><button class="play-overlay" type="button" aria-label="Play in frame">&#9654;</button><span class="badge badge-hd">▶ Clip</span><a class="expand-btn" href="v/7ddf5c430193.html" title="Expand &#8594;">Expand &#8594;</a></div><div class="card-body"><p class="cap">A candid moment caught in motion.</p></div></article></div></main>
-  <footer>Private living travel companion &bull; Chennai &amp; Pondicherry</footer>
+  <nav class="tabs"><button class="tab active" data-ch="All">All</button>
+<button class="tab" data-ch="Marina Coast">Marina Coast</button>
+<button class="tab" data-ch="VGP &amp; Snow">VGP &amp; Snow</button>
+<button class="tab" data-ch="Boat House">Boat House</button>
+<button class="tab" data-ch="Pondicherry">Pondicherry</button></nav>
+  <main id="gallery">
+    <article class="card" data-ch="Marina Coast">
+  <div class="media-wrap">
+    <video src="clips/bce5cce9baf7.mp4" poster="targets/bce5cce9baf7.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina Coast</div>
+    <a class="open-link" href="v/bce5cce9baf7.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="Marina Coast">
+  <div class="media-wrap">
+    <video src="clips/aa2b09b2ccb5_flat.mp4" poster="targets/aa2b09b2ccb5.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge b360">360°</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina Coast</div>
+    <a class="open-link" href="v/aa2b09b2ccb5.html">Open 360° →</a>
+  </div>
+</article><article class="card" data-ch="Marina Coast">
+  <div class="media-wrap">
+    <video src="clips/5552e13567db.mp4" poster="targets/5552e13567db.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina Coast</div>
+    <a class="open-link" href="v/5552e13567db.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="Marina Coast">
+  <div class="media-wrap">
+    <video src="clips/55f87bb77b25_flat.mp4" poster="targets/55f87bb77b25.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge b360">360°</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina Coast</div>
+    <a class="open-link" href="v/55f87bb77b25.html">Open 360° →</a>
+  </div>
+</article><article class="card" data-ch="Marina Coast">
+  <div class="media-wrap">
+    <video src="clips/2864a556a7f3.mp4" poster="targets/2864a556a7f3.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina Coast</div>
+    <a class="open-link" href="v/2864a556a7f3.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="Marina Coast">
+  <div class="media-wrap">
+    <video src="clips/1e2e8233181a.mp4" poster="targets/1e2e8233181a.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina Coast</div>
+    <a class="open-link" href="v/1e2e8233181a.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="Marina Coast">
+  <div class="media-wrap">
+    <video src="clips/d53047f4c7c2.mp4" poster="targets/d53047f4c7c2.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina Coast</div>
+    <a class="open-link" href="v/d53047f4c7c2.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="Marina Coast">
+  <div class="media-wrap">
+    <video src="clips/fc8f5ffb9bcb.mp4" poster="targets/fc8f5ffb9bcb.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina Coast</div>
+    <a class="open-link" href="v/fc8f5ffb9bcb.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="Marina Coast">
+  <div class="media-wrap">
+    <video src="clips/a6cc8efb42f1.mp4" poster="targets/a6cc8efb42f1.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Marina Coast</div>
+    <a class="open-link" href="v/a6cc8efb42f1.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/6101a2ea9401.mp4" poster="targets/6101a2ea9401.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/6101a2ea9401.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/9cf847a0b88b.mp4" poster="targets/9cf847a0b88b.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/9cf847a0b88b.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/817bd3f22826.mp4" poster="targets/817bd3f22826.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/817bd3f22826.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/d66a262a856e.mp4" poster="targets/d66a262a856e.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/d66a262a856e.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/5eb57d88903e.mp4" poster="targets/5eb57d88903e.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/5eb57d88903e.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/ef2fb97d03db.mp4" poster="targets/ef2fb97d03db.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/ef2fb97d03db.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/da2a8efb0480.mp4" poster="targets/da2a8efb0480.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/da2a8efb0480.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/6dc9868945d0.mp4" poster="targets/6dc9868945d0.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/6dc9868945d0.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/9853a757b2e4.mp4" poster="targets/9853a757b2e4.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/9853a757b2e4.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/3426092814cc.mp4" poster="targets/3426092814cc.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/3426092814cc.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/6e2328b25f22.mp4" poster="targets/6e2328b25f22.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/6e2328b25f22.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/d0132e1f96d3.mp4" poster="targets/d0132e1f96d3.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/d0132e1f96d3.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/617c4754eae7.mp4" poster="targets/617c4754eae7.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/617c4754eae7.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/d58f40f3c444.mp4" poster="targets/d58f40f3c444.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/d58f40f3c444.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="VGP &amp; Snow">
+  <div class="media-wrap">
+    <video src="clips/d4893693edbe.mp4" poster="targets/d4893693edbe.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">VGP &amp; Snow</div>
+    <a class="open-link" href="v/d4893693edbe.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="Boat House">
+  <div class="media-wrap">
+    <video src="clips/81d4e341dfd7_flat.mp4" poster="targets/81d4e341dfd7.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge b360">360°</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Boat House</div>
+    <a class="open-link" href="v/81d4e341dfd7.html">Open 360° →</a>
+  </div>
+</article><article class="card" data-ch="Boat House">
+  <div class="media-wrap">
+    <video src="clips/df82449ea041.mp4" poster="targets/df82449ea041.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Boat House</div>
+    <a class="open-link" href="v/df82449ea041.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="Boat House">
+  <div class="media-wrap">
+    <video src="clips/31ca13dadbb9.mp4" poster="targets/31ca13dadbb9.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Boat House</div>
+    <a class="open-link" href="v/31ca13dadbb9.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="Pondicherry">
+  <div class="media-wrap">
+    <video src="clips/c9eaad76ba8a.mp4" poster="targets/c9eaad76ba8a.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Pondicherry</div>
+    <a class="open-link" href="v/c9eaad76ba8a.html">Fullscreen →</a>
+  </div>
+</article><article class="card" data-ch="Pondicherry">
+  <div class="media-wrap">
+    <video src="clips/5edb2c1fe67a.mp4" poster="targets/5edb2c1fe67a.jpg" playsinline webkit-playsinline muted loop preload="none" onclick="this.paused ? this.play() : this.pause()"></video>
+    <span class="badge">HD Clip</span>
+  </div>
+  <div class="card-foot">
+    <div class="ch-name">Pondicherry</div>
+    <a class="open-link" href="v/5edb2c1fe67a.html">Fullscreen →</a>
+  </div>
+</article>
+  </main>
+  <footer>Living Companion &bull; 29 curated clips &bull; Dec 2025</footer>
   <script>
-    // In-frame living photo playback by default
-    document.querySelectorAll('.thumb-wrap').forEach(wrap => {
-      const vid = wrap.querySelector('.inline-vid');
-      wrap.addEventListener('click', e => {
-        if (e.target.closest('.expand-btn')) return;
-        if (vid.paused) {
-          document.querySelectorAll('.inline-vid').forEach(v => {
-            if (v !== vid) { v.pause(); v.closest('.thumb-wrap').classList.remove('playing'); }
-          });
-          vid.muted = false;
-          vid.play().then(() => wrap.classList.add('playing')).catch(() => {
-            vid.muted = true;
-            vid.play().then(() => wrap.classList.add('playing')).catch(() => {});
-          });
-        } else {
-          vid.pause();
-          wrap.classList.remove('playing');
-        }
-      });
-    });
-    const chips = document.querySelectorAll('.chip');
+    const tabs = document.querySelectorAll('.tab');
     const cards = document.querySelectorAll('.card');
-    chips.forEach(chip => chip.addEventListener('click', () => {
-      chips.forEach(c => c.classList.remove('active'));
-      chip.classList.add('active');
-      const f = chip.dataset.ch;
-      cards.forEach(card => {
-        const show = f === 'all' || (f === '__360' && card.dataset['360'] === '1') || card.dataset.ch === f;
-        card.style.display = show ? 'flex' : 'none';
+    tabs.forEach(btn => btn.addEventListener('click', () => {
+      tabs.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const ch = btn.dataset.ch;
+      cards.forEach(c => {
+        c.style.display = (ch === 'All' || c.dataset.ch === ch) ? '' : 'none';
       });
     }));
   </script>
