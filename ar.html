@@ -107,7 +107,39 @@
 
     #action-row {
       display: flex;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    #open-btn {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    #debug-line {
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 46px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: none;
+      max-width: 96vw;
+      background: rgba(0, 0, 0, 0.8);
+      color: #6cff8d;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      line-height: 1.3;
+      padding: 5px 10px;
+      border-radius: 8px;
+      pointer-events: none;
+      white-space: pre-wrap;
+      text-align: center;
+    }
+
+    #debug-line.show {
+      display: block;
     }
   </style>
 </head>
@@ -115,11 +147,13 @@
   <canvas id="canvas"></canvas>
   <a id="back-btn" href="index.html">&#8592; Book</a>
   <div id="status">Starting AR...</div>
+  <div id="debug-line"></div>
   <div id="controls">
     <div id="chips"></div>
     <div id="action-row">
       <button id="mute-btn" class="ar-btn active" type="button">Unmute</button>
       <button id="pause-btn" class="ar-btn" type="button">Pause</button>
+      <a id="open-btn" class="ar-btn" href="#">Fullscreen &#8594;</a>
     </div>
   </div>
 
