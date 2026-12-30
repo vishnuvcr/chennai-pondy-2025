@@ -37,7 +37,42 @@
     }
     #ar-video { display: none; }
 
-    /* HUD Shell — safe-area aware */
+    /* Upright 2D screen-space tap badges layer */
+    #badge-layer { position: fixed; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
+    .ar-badge-btn {
+      position: absolute; transform: translate(-50%, -50%); pointer-events: auto;
+      display: flex; align-items: center; gap: 6px; padding: 9px 14px;
+      border-radius: 99px; border: 2px solid #E8B03B;
+      background: rgba(19, 41, 61, 0.88); backdrop-filter: blur(8px);
+      color: #FFFFFF; font: inherit; font-size: 0.82rem; font-weight: 800;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); cursor: pointer;
+    }
+    .ar-badge-btn .tri { color: #E8B03B; font-size: 0.9rem; }
+
+    /* Loading spinner shown while switching/buffering a clip */
+    #clip-spinner {
+      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      z-index: 14; pointer-events: none; display: none;
+      width: 44px; height: 44px; border-radius: 50%;
+      border: 4px solid rgba(251, 246, 238, 0.25); border-top-color: #E8B03B;
+      animation: spin 0.75s linear infinite;
+    }
+    #clip-spinner.show { display: block; }
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    /* Center play/pause feedback toast */
+    #tap-toast {
+      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.9);
+      z-index: 15; pointer-events: none; opacity: 0;
+      width: 60px; height: 60px; border-radius: 50%;
+      background: rgba(19, 41, 61, 0.82); border: 2px solid #4AD3DC;
+      color: #FFFFFF; font-size: 1.45rem; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.16s ease, transform 0.16s ease;
+    }
+    #tap-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+
+    /* HUD — zero chapter switcher bar! */
     #hud {
       position: fixed; inset: 0; z-index: 10; pointer-events: none;
       display: flex; flex-direction: column; justify-content: space-between;
@@ -47,44 +82,20 @@
         max(10px, env(safe-area-inset-bottom))
         max(10px, env(safe-area-inset-left));
     }
-    #top-chrome {
-      display: flex; flex-direction: column; gap: 6px;
-      transition: opacity 0.35s ease;
-    }
+    #top-chrome { transition: opacity 0.35s ease; }
     #top-chrome.dimmed { opacity: 0.35; }
-    .top-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 6px; flex-wrap: nowrap; min-width: 0;
-    }
-    .right-chips { display: flex; gap: 5px; align-items: center; flex-shrink: 0; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .right-chips { display: flex; gap: 5px; align-items: center; }
     .pill {
-      pointer-events: auto; background: rgba(19, 41, 61, 0.84); backdrop-filter: blur(8px);
+      pointer-events: auto; background: rgba(19, 41, 61, 0.82); backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
       color: #FBF6EE; text-decoration: none; border: 1px solid rgba(251, 246, 238, 0.24);
-      border-radius: 99px; padding: 5px 10px; font-size: 0.72rem; font-weight: 700;
+      border-radius: 99px; padding: 5px 11px; font-size: 0.72rem; font-weight: 700;
       cursor: pointer; white-space: nowrap; font-family: inherit; line-height: 1.2;
-      flex-shrink: 0;
     }
     .pill.hd-on { background: #E8B03B; color: #13293D; border-color: #E8B03B; }
-    #pack-bar {
-      pointer-events: auto; display: flex; gap: 5px; overflow-x: auto;
-      padding: 1px 0; -webkit-overflow-scrolling: touch; scrollbar-width: none;
-      min-width: 0;
-    }
-    #pack-bar::-webkit-scrollbar { display: none; }
-    .pack-pill {
-      flex-shrink: 0; text-decoration: none; padding: 4px 10px; border-radius: 99px;
-      background: rgba(19, 41, 61, 0.78); border: 1px solid rgba(251, 246, 238, 0.22);
-      color: rgba(251, 246, 238, 0.92); font-size: 0.7rem; font-weight: 700;
-      white-space: nowrap; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-      line-height: 1.2;
-    }
-    .pack-pill.active {
-      background: #D45B56; border-color: #D45B56; color: #FFFFFF;
-      box-shadow: 0 2px 10px rgba(212, 91, 86, 0.45);
-    }
     #debug-log {
-      pointer-events: auto; display: none; margin-top: 4px; max-height: 26vh; overflow-y: auto;
+      pointer-events: auto; display: none; margin-top: 6px; max-height: 26vh; overflow-y: auto;
       background: rgba(8, 18, 28, 0.92); border: 1px solid rgba(232, 176, 59, 0.55);
       border-radius: 10px; padding: 8px 10px; font-family: ui-monospace, monospace;
       font-size: 0.68rem; line-height: 1.38; color: #FDE7B4; white-space: pre-wrap;
@@ -92,24 +103,17 @@
     #debug-log.open { display: block; }
 
     /* Bottom controls & multi-target chips */
-    #bottom-chrome {
-      display: flex; flex-direction: column; align-items: stretch; gap: 6px;
-      transition: opacity 0.35s ease;
-    }
-    #tracked-chips {
-      display: none; flex-wrap: nowrap; gap: 6px; overflow-x: auto;
-      pointer-events: auto; scrollbar-width: none;
-    }
+    #bottom-chrome { display: flex; flex-direction: column; gap: 6px; }
+    #tracked-chips { display: none; gap: 6px; overflow-x: auto; pointer-events: auto; scrollbar-width: none; }
     #tracked-chips::-webkit-scrollbar { display: none; }
     #tracked-chips.visible { display: flex; }
     .t-chip {
       flex-shrink: 0; border: 1px solid rgba(232, 176, 59, 0.65);
       background: rgba(19, 41, 61, 0.86); backdrop-filter: blur(8px);
       color: #FDE7B4; border-radius: 99px; padding: 5px 11px; font: inherit;
-      font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+      font-size: 0.73rem; font-weight: 800; cursor: pointer; white-space: nowrap;
     }
     .t-chip.playing { background: #186F7E; color: #FFFFFF; border-color: #4AD3DC; }
-
     #controls-hud {
       pointer-events: auto; background: rgba(19, 41, 61, 0.86); backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
@@ -117,33 +121,17 @@
       display: none; flex-direction: column; gap: 6px;
     }
     #controls-hud.visible { display: flex; }
-    #hud-title {
-      font-size: 0.8rem; font-weight: 600; white-space: nowrap;
-      overflow: hidden; text-overflow: ellipsis;
-    }
-    .hud-row { display: flex; flex-wrap: nowrap; gap: 6px; align-items: center; }
+    #hud-title { font-size: 0.8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .hud-row { display: flex; gap: 6px; align-items: center; }
     .hud-btn {
       border: none; border-radius: 99px; padding: 6px 12px; font: inherit;
-      font-size: 0.74rem; font-weight: 700; cursor: pointer; text-decoration: none;
-      white-space: nowrap; flex-shrink: 0;
+      font-size: 0.74rem; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap;
     }
     #mute-btn { background: #E8B03B; color: #13293D; }
     #pause-btn { background: rgba(251, 246, 238, 0.2); color: #fff; }
     #expand-btn { background: #186F7E; color: #fff; }
 
-    /* Center play/pause feedback toast */
-    #tap-toast {
-      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.9);
-      z-index: 15; pointer-events: none; opacity: 0;
-      width: 64px; height: 64px; border-radius: 50%;
-      background: rgba(19, 41, 61, 0.82); border: 2px solid #4AD3DC;
-      color: #FFFFFF; font-size: 1.55rem; font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
-      transition: opacity 0.16s ease, transform 0.16s ease;
-    }
-    #tap-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-
-    /* Dedicated Start Overlay */
+    /* Start Overlay + Stream Download Progress Bar */
     #start-overlay {
       pointer-events: auto; position: fixed; inset: 0; z-index: 20;
       background: linear-gradient(155deg, rgba(19, 41, 61, 0.96), rgba(24, 111, 126, 0.94));
@@ -155,26 +143,24 @@
         max(18px, env(safe-area-inset-bottom))
         max(22px, env(safe-area-inset-left));
     }
-    #start-overlay h1 {
-      font-family: 'Playfair Display', serif; font-style: italic;
-      font-size: clamp(1.5rem, 5vw, 2rem); margin: 0 0 8px; color: #E8B03B;
+    #start-overlay h1 { font-family: 'Playfair Display', serif; font-style: italic; font-size: clamp(1.55rem, 5vw, 2.1rem); margin: 0 0 8px; color: #E8B03B; }
+    #start-overlay .book-pill {
+      display: inline-block; background: rgba(232, 176, 59, 0.18); border: 1px solid #E8B03B;
+      color: #FDE7B4; border-radius: 99px; padding: 4px 13px; font-size: 0.76rem; font-weight: 700; margin-bottom: 12px;
     }
-    #start-overlay .pack-badge {
-      display: inline-block; background: rgba(232, 176, 59, 0.2); border: 1px solid #E8B03B;
-      color: #FDE7B4; border-radius: 99px; padding: 4px 12px; font-size: 0.76rem;
-      font-weight: 700; margin-bottom: 12px;
-    }
-    #start-overlay p {
-      max-width: 400px; font-size: 0.86rem; line-height: 1.45;
-      color: rgba(251, 246, 238, 0.92); margin: 0 0 18px;
-    }
+    #start-overlay p { max-width: 390px; font-size: 0.87rem; line-height: 1.48; color: rgba(251, 246, 238, 0.92); margin: 0 0 18px; }
     #start-btn {
-      border: none; border-radius: 99px; padding: 13px 26px; cursor: pointer;
-      background: #D45B56; color: #fff; font: inherit; font-weight: 800; font-size: 0.95rem;
+      border: none; border-radius: 99px; padding: 14px 28px; cursor: pointer;
+      background: #D45B56; color: #fff; font: inherit; font-weight: 800; font-size: 0.96rem;
       box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
     }
+    #load-wrap { display: none; width: min(300px, 80vw); flex-direction: column; gap: 7px; align-items: center; margin-top: 10px; }
+    #load-wrap.show { display: flex; }
+    #load-track { width: 100%; height: 8px; border-radius: 99px; background: rgba(251, 246, 238, 0.18); overflow: hidden; }
+    #load-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #E8B03B, #4AD3DC); transition: width 0.12s linear; }
+    #load-text { font-size: 0.78rem; color: #FDE7B4; font-weight: 600; }
 
-    /* Dedicated Landscape Cinema HUD (A4 Landscape Book!) */
+    /* Dedicated Landscape Cinema HUD */
     @media (orientation: landscape) {
       #hud {
         padding:
@@ -183,48 +169,31 @@
           max(6px, env(safe-area-inset-bottom))
           max(10px, env(safe-area-inset-left));
       }
-      #top-chrome {
-        flex-direction: row; align-items: center; gap: 6px;
-        height: 30px; flex-wrap: nowrap;
-      }
-      .top-bar {
-        width: 100%; height: 30px; padding: 0 3px;
-        background: rgba(11, 24, 36, 0.42); backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        border: 1px solid rgba(251, 246, 238, 0.14); border-radius: 99px;
-      }
-      .pill { padding: 3px 9px; font-size: 0.68rem; }
-      .pack-pill { padding: 3px 9px; font-size: 0.67rem; }
-      #pack-bar { flex: 1; margin: 0 4px; }
+      .top-bar { height: 30px; }
+      .pill { padding: 4px 10px; font-size: 0.69rem; }
       #status-pill { display: none; }
       #debug-log { position: fixed; top: 42px; right: 12px; width: min(360px, 46vw); max-height: 55dvh; }
-      #bottom-chrome {
-        flex-direction: row; justify-content: flex-end; align-items: center;
-        gap: 6px;
-      }
-      #controls-hud {
-        flex-direction: row; align-items: center; padding: 3px 6px;
-        border-radius: 99px; gap: 5px; max-width: 72vw;
-      }
+      #bottom-chrome { flex-direction: row; justify-content: flex-end; align-items: center; gap: 6px; }
+      #controls-hud { flex-direction: row; align-items: center; padding: 3px 6px; border-radius: 99px; gap: 5px; }
       #hud-title { display: none; }
-      .hud-btn { padding: 4px 9px; font-size: 0.68rem; }
-      .t-chip { padding: 4px 9px; font-size: 0.68rem; }
-      #start-overlay p { margin-bottom: 12px; }
+      .hud-btn { padding: 4px 10px; font-size: 0.69rem; }
+      .t-chip { padding: 4px 9px; font-size: 0.69rem; }
     }
   </style>
 </head>
 <body>
   <div id="ar-container"></div>
   <video id="ar-video" playsinline webkit-playsinline muted loop crossorigin="anonymous" preload="none"></video>
+  <div id="badge-layer"></div>
+  <div id="clip-spinner"></div>
   <div id="tap-toast" aria-hidden="true">❚❚</div>
 
   <div id="hud">
     <div id="top-chrome">
-      <div class="top-bar" id="top-bar-inner">
+      <div class="top-bar">
         <a class="pill" href="index.html">&#8592; Book</a>
-        <nav id="pack-bar" aria-label="Chapter AR Packs"></nav>
         <div class="right-chips">
-          <span class="pill" id="status-pill">Ready</span>
+          <span class="pill" id="status-pill">Ready • 46 Videos</span>
           <a class="pill" id="hd-toggle" href="#">720p</a>
           <button class="pill" id="log-toggle" type="button">Log</button>
         </div>
@@ -247,28 +216,26 @@
 
   <div id="start-overlay">
     <h1>Chennai &amp; Pondicherry</h1>
-    <div class="pack-badge" id="overlay-pack-badge">Top 16 Pack</div>
-    <p>Switch chapters anytime from the top pill bar. Best in landscape for the A4 spread — tap any detected photo on screen to play or pause.</p>
+    <div class="book-pill">All 46 Living Photos &bull; One Scanner (9.56 MB)</div>
+    <p>Point your camera at any tagged photo anywhere in the book — no chapter switching needed. Cached on-device after the first visit for instant startup.</p>
     <button id="start-btn" type="button">Launch AR Camera</button>
+    <div id="load-wrap">
+      <div id="load-track"><div id="load-fill"></div></div>
+      <div id="load-text">Loading living book... 0%</div>
+    </div>
   </div>
 
   <script type="module">
     import * as THREE from 'three';
     import { MindARThree } from 'mindar-image-three';
 
-    const PACKS = {"top": {"label": "Top 16", "mind_file": "targets/targets.mind", "count": 16, "size_mb": 4.11, "clip_ids": ["aa2b09b2ccb5", "255a661e6dd9", "929550d6eed8", "df82449ea041", "bb36abc362b0", "e74542fb99d6", "137ea5ab8ad5", "c9eaad76ba8a", "617c4754eae7", "2864a556a7f3", "31ca13dadbb9", "a6cc8efb42f1", "1e2e8233181a", "d0132e1f96d3", "6101a2ea9401", "817bd3f22826"], "clips": [{"id": "aa2b09b2ccb5", "chapter_title": "Marina Coast", "caption": "Salt air and quiet coastal light.", "is_360": true, "is_ar": true, "video_360_path": "clips/aa2b09b2ccb5_360.mp4", "video_flat_path": "clips/aa2b09b2ccb5_flat.mp4", "aspect_ratio": 0.6667, "target_aspect_ratio": 0.6667, "youtube_url": "https://youtu.be/K6qqDkyBHrQ", "url": "https://youtu.be/K6qqDkyBHrQ", "best_yaw": 0.0, "best_pitch": -8.0, "highlights": [{"label": "Main Moment", "yaw": 0.0, "pitch": -8.0, "time": 2, "score": 102.03, "faces": 0}, {"label": "Side View", "yaw": 90.0, "pitch": 0, "time": 2, "score": 102.03, "faces": 0}, {"label": "Horizon View", "yaw": 180.0, "pitch": 0, "time": 2, "score": 102.03, "faces": 0}], "pack": "marina", "targetIndex": 0}, {"id": "255a661e6dd9", "chapter_title": "Marina Coast", "caption": "Waves rolling in, zero hurry.", "is_360": true, "is_ar": true, "video_360_path": "clips/255a661e6dd9_360.mp4", "video_flat_path": "clips/255a661e6dd9_flat.mp4", "aspect_ratio": 0.6667, "target_aspect_ratio": 0.6667, "youtube_url": "https://youtu.be/S0hwZOCetJM", "url": "https://youtu.be/S0hwZOCetJM", "best_yaw": 0.0, "best_pitch": -8.0, "highlights": [{"label": "Main Moment", "yaw": 0.0, "pitch": -8.0, "time": 2, "score": 72.53, "faces": 0}, {"label": "Side View", "yaw": 90.0, "pitch": 0, "time": 2, "score": 72.53, "faces": 0}, {"label": "Horizon View", "yaw": 180.0, "pitch": 0, "time": 2, "score": 72.53, "faces": 0}], "pack": "marina", "targetIndex": 1}, {"id": "929550d6eed8", "chapter_title": "Marina Coast", "caption": "Morning breeze along the shoreline.", "is_360": true, "is_ar": true, "video_360_path": "clips/929550d6eed8_360.mp4", "video_flat_path": "clips/929550d6eed8_flat.mp4", "aspect_ratio": 0.6667, "target_aspect_ratio": 0.6667, "youtube_url": "https://youtu.be/wcEyyhslFDI", "url": "https://youtu.be/wcEyyhslFDI", "best_yaw": 90.0, "best_pitch": -8.0, "highlights": [{"label": "Main Moment", "yaw": 90.0, "pitch": -8.0, "time": 2, "score": 97.21, "faces": 0}, {"label": "Side View", "yaw": 180.0, "pitch": 0, "time": 2, "score": 97.21, "faces": 0}, {"label": "Horizon View", "yaw": 270.0, "pitch": 0, "time": 2, "score": 97.21, "faces": 0}], "pack": "marina", "targetIndex": 2}, {"id": "df82449ea041", "chapter_title": "Boat House", "caption": "Wide horizons and bright skies.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/df82449ea041.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "https://youtu.be/2z_oIFvur54", "url": "https://youtu.be/2z_oIFvur54", "pack": "boat", "targetIndex": 3}, {"id": "bb36abc362b0", "chapter_title": "Marina Coast", "caption": "Sunlight softening every corner.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/bb36abc362b0.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/bb36abc362b0.html", "pack": "marina", "targetIndex": 4}, {"id": "e74542fb99d6", "chapter_title": "Marina Coast", "caption": "Easy steps toward the water.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/e74542fb99d6.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/e74542fb99d6.html", "pack": "marina", "targetIndex": 5}, {"id": "137ea5ab8ad5", "chapter_title": "VGP & Snow", "caption": "Cool shade and ocean whispers.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/137ea5ab8ad5.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/137ea5ab8ad5.html", "pack": "snow", "targetIndex": 6}, {"id": "c9eaad76ba8a", "chapter_title": "Pondicherry", "caption": "Ripples answering the oar.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/c9eaad76ba8a.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/c9eaad76ba8a.html", "pack": "pondy", "targetIndex": 7}, {"id": "617c4754eae7", "chapter_title": "VGP & Snow", "caption": "Golden moments by the bay.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/617c4754eae7.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/617c4754eae7.html", "pack": "vgp", "targetIndex": 8}, {"id": "2864a556a7f3", "chapter_title": "Marina Coast", "caption": "Every turn brought open sky.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/2864a556a7f3.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/2864a556a7f3.html", "pack": "marina", "targetIndex": 9}, {"id": "31ca13dadbb9", "chapter_title": "Boat House", "caption": "Slow afternoons worth keeping.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/31ca13dadbb9.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/31ca13dadbb9.html", "pack": "boat", "targetIndex": 10}, {"id": "a6cc8efb42f1", "chapter_title": "Marina Coast", "caption": "Footprints faded, laughter stayed.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/a6cc8efb42f1.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/a6cc8efb42f1.html", "pack": "marina", "targetIndex": 11}, {"id": "1e2e8233181a", "chapter_title": "Marina Coast", "caption": "Salt air and quiet coastal light.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/1e2e8233181a.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/1e2e8233181a.html", "pack": "marina", "targetIndex": 12}, {"id": "d0132e1f96d3", "chapter_title": "VGP & Snow", "caption": "Waves rolling in, zero hurry.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/d0132e1f96d3.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/d0132e1f96d3.html", "pack": "snow", "targetIndex": 13}, {"id": "6101a2ea9401", "chapter_title": "VGP & Snow", "caption": "Morning breeze along the shoreline.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/6101a2ea9401.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/6101a2ea9401.html", "pack": "vgp", "targetIndex": 14}, {"id": "817bd3f22826", "chapter_title": "VGP & Snow", "caption": "Wide horizons and bright skies.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/817bd3f22826.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/817bd3f22826.html", "pack": "vgp", "targetIndex": 15}]}, "marina": {"label": "Marina", "mind_file": "targets/marina.mind", "count": 16, "size_mb": 4.1, "clip_ids": ["aa2b09b2ccb5", "255a661e6dd9", "929550d6eed8", "bb36abc362b0", "e74542fb99d6", "2864a556a7f3", "a6cc8efb42f1", "1e2e8233181a", "d53047f4c7c2", "bce5cce9baf7", "5552e13567db", "fc8f5ffb9bcb", "082c76157be9", "fa17c976626f", "f11e84089777", "bfa859a63f66"], "clips": [{"id": "aa2b09b2ccb5", "chapter_title": "Marina Coast", "caption": "Salt air and quiet coastal light.", "is_360": true, "is_ar": true, "video_360_path": "clips/aa2b09b2ccb5_360.mp4", "video_flat_path": "clips/aa2b09b2ccb5_flat.mp4", "aspect_ratio": 0.6667, "target_aspect_ratio": 0.6667, "youtube_url": "https://youtu.be/K6qqDkyBHrQ", "url": "https://youtu.be/K6qqDkyBHrQ", "best_yaw": 0.0, "best_pitch": -8.0, "highlights": [{"label": "Main Moment", "yaw": 0.0, "pitch": -8.0, "time": 2, "score": 102.03, "faces": 0}, {"label": "Side View", "yaw": 90.0, "pitch": 0, "time": 2, "score": 102.03, "faces": 0}, {"label": "Horizon View", "yaw": 180.0, "pitch": 0, "time": 2, "score": 102.03, "faces": 0}], "pack": "marina", "targetIndex": 0}, {"id": "255a661e6dd9", "chapter_title": "Marina Coast", "caption": "Waves rolling in, zero hurry.", "is_360": true, "is_ar": true, "video_360_path": "clips/255a661e6dd9_360.mp4", "video_flat_path": "clips/255a661e6dd9_flat.mp4", "aspect_ratio": 0.6667, "target_aspect_ratio": 0.6667, "youtube_url": "https://youtu.be/S0hwZOCetJM", "url": "https://youtu.be/S0hwZOCetJM", "best_yaw": 0.0, "best_pitch": -8.0, "highlights": [{"label": "Main Moment", "yaw": 0.0, "pitch": -8.0, "time": 2, "score": 72.53, "faces": 0}, {"label": "Side View", "yaw": 90.0, "pitch": 0, "time": 2, "score": 72.53, "faces": 0}, {"label": "Horizon View", "yaw": 180.0, "pitch": 0, "time": 2, "score": 72.53, "faces": 0}], "pack": "marina", "targetIndex": 1}, {"id": "929550d6eed8", "chapter_title": "Marina Coast", "caption": "Morning breeze along the shoreline.", "is_360": true, "is_ar": true, "video_360_path": "clips/929550d6eed8_360.mp4", "video_flat_path": "clips/929550d6eed8_flat.mp4", "aspect_ratio": 0.6667, "target_aspect_ratio": 0.6667, "youtube_url": "https://youtu.be/wcEyyhslFDI", "url": "https://youtu.be/wcEyyhslFDI", "best_yaw": 90.0, "best_pitch": -8.0, "highlights": [{"label": "Main Moment", "yaw": 90.0, "pitch": -8.0, "time": 2, "score": 97.21, "faces": 0}, {"label": "Side View", "yaw": 180.0, "pitch": 0, "time": 2, "score": 97.21, "faces": 0}, {"label": "Horizon View", "yaw": 270.0, "pitch": 0, "time": 2, "score": 97.21, "faces": 0}], "pack": "marina", "targetIndex": 2}, {"id": "bb36abc362b0", "chapter_title": "Marina Coast", "caption": "Sunlight softening every corner.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/bb36abc362b0.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/bb36abc362b0.html", "pack": "marina", "targetIndex": 3}, {"id": "e74542fb99d6", "chapter_title": "Marina Coast", "caption": "Easy steps toward the water.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/e74542fb99d6.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/e74542fb99d6.html", "pack": "marina", "targetIndex": 4}, {"id": "2864a556a7f3", "chapter_title": "Marina Coast", "caption": "Every turn brought open sky.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/2864a556a7f3.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/2864a556a7f3.html", "pack": "marina", "targetIndex": 5}, {"id": "a6cc8efb42f1", "chapter_title": "Marina Coast", "caption": "Footprints faded, laughter stayed.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/a6cc8efb42f1.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/a6cc8efb42f1.html", "pack": "marina", "targetIndex": 6}, {"id": "1e2e8233181a", "chapter_title": "Marina Coast", "caption": "Salt air and quiet coastal light.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/1e2e8233181a.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/1e2e8233181a.html", "pack": "marina", "targetIndex": 7}, {"id": "d53047f4c7c2", "chapter_title": "Marina Coast", "caption": "Sunlight softening every corner.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/d53047f4c7c2.mp4", "aspect_ratio": 1.0, "target_aspect_ratio": 1.0, "youtube_url": "", "url": "v/d53047f4c7c2.html", "pack": "marina", "targetIndex": 8}, {"id": "bce5cce9baf7", "chapter_title": "Marina Coast", "caption": "Easy steps toward the water.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/bce5cce9baf7.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/bce5cce9baf7.html", "pack": "marina", "targetIndex": 9}, {"id": "5552e13567db", "chapter_title": "Marina Coast", "caption": "Slow afternoons worth keeping.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/5552e13567db.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/5552e13567db.html", "pack": "marina", "targetIndex": 10}, {"id": "fc8f5ffb9bcb", "chapter_title": "Marina Coast", "caption": "Slow afternoons worth keeping.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/fc8f5ffb9bcb.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/fc8f5ffb9bcb.html", "pack": "marina", "targetIndex": 11}, {"id": "082c76157be9", "chapter_title": "Marina Coast", "caption": "Waves rolling in, zero hurry.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/082c76157be9.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/082c76157be9.html", "pack": "marina", "targetIndex": 12}, {"id": "fa17c976626f", "chapter_title": "Marina Coast", "caption": "Morning breeze along the shoreline.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/fa17c976626f.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/fa17c976626f.html", "pack": "marina", "targetIndex": 13}, {"id": "f11e84089777", "chapter_title": "Marina Coast", "caption": "Wide horizons and bright skies.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/f11e84089777.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/f11e84089777.html", "pack": "marina", "targetIndex": 14}, {"id": "bfa859a63f66", "chapter_title": "Marina Coast", "caption": "Sunlight softening every corner.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/bfa859a63f66.mp4", "aspect_ratio": 1.3333, "target_aspect_ratio": 1.3333, "youtube_url": "", "url": "v/bfa859a63f66.html", "pack": "marina", "targetIndex": 15}]}, "vgp": {"label": "VGP", "mind_file": "targets/vgp.mind", "count": 8, "size_mb": 2.18, "clip_ids": ["617c4754eae7", "6101a2ea9401", "817bd3f22826", "d58f40f3c444", "d66a262a856e", "9cf847a0b88b", "d4893693edbe", "c904b6a9a240"], "clips": [{"id": "617c4754eae7", "chapter_title": "VGP & Snow", "caption": "Golden moments by the bay.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/617c4754eae7.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/617c4754eae7.html", "pack": "vgp", "targetIndex": 0}, {"id": "6101a2ea9401", "chapter_title": "VGP & Snow", "caption": "Morning breeze along the shoreline.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/6101a2ea9401.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/6101a2ea9401.html", "pack": "vgp", "targetIndex": 1}, {"id": "817bd3f22826", "chapter_title": "VGP & Snow", "caption": "Wide horizons and bright skies.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/817bd3f22826.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/817bd3f22826.html", "pack": "vgp", "targetIndex": 2}, {"id": "d58f40f3c444", "chapter_title": "VGP & Snow", "caption": "Golden moments by the bay.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/d58f40f3c444.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/d58f40f3c444.html", "pack": "vgp", "targetIndex": 3}, {"id": "d66a262a856e", "chapter_title": "VGP & Snow", "caption": "Sunlight softening every corner.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/d66a262a856e.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/d66a262a856e.html", "pack": "vgp", "targetIndex": 4}, {"id": "9cf847a0b88b", "chapter_title": "VGP & Snow", "caption": "Easy steps toward the water.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/9cf847a0b88b.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/9cf847a0b88b.html", "pack": "vgp", "targetIndex": 5}, {"id": "d4893693edbe", "chapter_title": "VGP & Snow", "caption": "Ripples answering the oar.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/d4893693edbe.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/d4893693edbe.html", "pack": "vgp", "targetIndex": 6}, {"id": "c904b6a9a240", "chapter_title": "VGP & Snow", "caption": "Easy steps toward the water.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/c904b6a9a240.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/c904b6a9a240.html", "pack": "vgp", "targetIndex": 7}]}, "snow": {"label": "Snow", "mind_file": "targets/snow.mind", "count": 16, "size_mb": 4.13, "clip_ids": ["137ea5ab8ad5", "d0132e1f96d3", "14f832c02543", "5eb57d88903e", "8243691b69a0", "199421276f54", "ef2fb97d03db", "6e2328b25f22", "da2a8efb0480", "5da801e1296a", "9853a757b2e4", "6dc9868945d0", "a055e8883996", "3426092814cc", "8975533ae9fb", "68cb05538538"], "clips": [{"id": "137ea5ab8ad5", "chapter_title": "VGP & Snow", "caption": "Cool shade and ocean whispers.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/137ea5ab8ad5.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/137ea5ab8ad5.html", "pack": "snow", "targetIndex": 0}, {"id": "d0132e1f96d3", "chapter_title": "VGP & Snow", "caption": "Waves rolling in, zero hurry.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/d0132e1f96d3.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/d0132e1f96d3.html", "pack": "snow", "targetIndex": 1}, {"id": "14f832c02543", "chapter_title": "VGP & Snow", "caption": "Cool shade and ocean whispers.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/14f832c02543.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/14f832c02543.html", "pack": "snow", "targetIndex": 2}, {"id": "5eb57d88903e", "chapter_title": "VGP & Snow", "caption": "Ripples answering the oar.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/5eb57d88903e.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/5eb57d88903e.html", "pack": "snow", "targetIndex": 3}, {"id": "8243691b69a0", "chapter_title": "VGP & Snow", "caption": "Footprints faded, laughter stayed.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/8243691b69a0.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/8243691b69a0.html", "pack": "snow", "targetIndex": 4}, {"id": "199421276f54", "chapter_title": "VGP & Snow", "caption": "Salt air and quiet coastal light.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/199421276f54.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/199421276f54.html", "pack": "snow", "targetIndex": 5}, {"id": "ef2fb97d03db", "chapter_title": "VGP & Snow", "caption": "Waves rolling in, zero hurry.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/ef2fb97d03db.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/ef2fb97d03db.html", "pack": "snow", "targetIndex": 6}, {"id": "6e2328b25f22", "chapter_title": "VGP & Snow", "caption": "Morning breeze along the shoreline.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/6e2328b25f22.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/6e2328b25f22.html", "pack": "snow", "targetIndex": 7}, {"id": "da2a8efb0480", "chapter_title": "VGP & Snow", "caption": "Wide horizons and bright skies.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/da2a8efb0480.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/da2a8efb0480.html", "pack": "snow", "targetIndex": 8}, {"id": "5da801e1296a", "chapter_title": "VGP & Snow", "caption": "Cool shade and ocean whispers.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/5da801e1296a.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/5da801e1296a.html", "pack": "snow", "targetIndex": 9}, {"id": "9853a757b2e4", "chapter_title": "VGP & Snow", "caption": "Golden moments by the bay.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/9853a757b2e4.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/9853a757b2e4.html", "pack": "snow", "targetIndex": 10}, {"id": "6dc9868945d0", "chapter_title": "VGP & Snow", "caption": "Every turn brought open sky.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/6dc9868945d0.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/6dc9868945d0.html", "pack": "snow", "targetIndex": 11}, {"id": "a055e8883996", "chapter_title": "VGP & Snow", "caption": "Footprints faded, laughter stayed.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/a055e8883996.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/a055e8883996.html", "pack": "snow", "targetIndex": 12}, {"id": "3426092814cc", "chapter_title": "VGP & Snow", "caption": "Salt air and quiet coastal light.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/3426092814cc.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/3426092814cc.html", "pack": "snow", "targetIndex": 13}, {"id": "8975533ae9fb", "chapter_title": "VGP & Snow", "caption": "Cool shade and ocean whispers.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/8975533ae9fb.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/8975533ae9fb.html", "pack": "snow", "targetIndex": 14}, {"id": "68cb05538538", "chapter_title": "VGP & Snow", "caption": "Ripples answering the oar.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/68cb05538538.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/68cb05538538.html", "pack": "snow", "targetIndex": 15}]}, "boat": {"label": "Boat", "mind_file": "targets/boat.mind", "count": 3, "size_mb": 0.67, "clip_ids": ["df82449ea041", "31ca13dadbb9", "fc882e7fdbff"], "clips": [{"id": "df82449ea041", "chapter_title": "Boat House", "caption": "Wide horizons and bright skies.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/df82449ea041.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "https://youtu.be/2z_oIFvur54", "url": "https://youtu.be/2z_oIFvur54", "pack": "boat", "targetIndex": 0}, {"id": "31ca13dadbb9", "chapter_title": "Boat House", "caption": "Slow afternoons worth keeping.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/31ca13dadbb9.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/31ca13dadbb9.html", "pack": "boat", "targetIndex": 1}, {"id": "fc882e7fdbff", "chapter_title": "Boat House", "caption": "Golden moments by the bay.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/fc882e7fdbff.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/fc882e7fdbff.html", "pack": "boat", "targetIndex": 2}]}, "pondy": {"label": "Pondy", "mind_file": "targets/pondy.mind", "count": 3, "size_mb": 0.72, "clip_ids": ["c9eaad76ba8a", "5edb2c1fe67a", "7be0c02c6fa7"], "clips": [{"id": "c9eaad76ba8a", "chapter_title": "Pondicherry", "caption": "Ripples answering the oar.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/c9eaad76ba8a.mp4", "aspect_ratio": 1.7822, "target_aspect_ratio": 1.7822, "youtube_url": "", "url": "v/c9eaad76ba8a.html", "pack": "pondy", "targetIndex": 0}, {"id": "5edb2c1fe67a", "chapter_title": "Pondicherry", "caption": "Every turn brought open sky.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/5edb2c1fe67a.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/5edb2c1fe67a.html", "pack": "pondy", "targetIndex": 1}, {"id": "7be0c02c6fa7", "chapter_title": "Pondicherry", "caption": "Every turn brought open sky.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/7be0c02c6fa7.mp4", "aspect_ratio": 0.5639, "target_aspect_ratio": 0.5639, "youtube_url": "", "url": "v/7be0c02c6fa7.html", "pack": "pondy", "targetIndex": 2}]}};
-    const PACK_ORDER = ['top', 'marina', 'vgp', 'snow', 'boat', 'pondy'];
+    const CLIPS = [{"id": "aa2b09b2ccb5", "chapter_title": "Marina Coast", "caption": "Salt air and quiet coastal light.", "is_360": true, "is_ar": true, "video_360_path": "clips/aa2b09b2ccb5_360.mp4", "video_flat_path": "clips/aa2b09b2ccb5_flat.mp4", "aspect_ratio": 0.6667, "target_aspect_ratio": 0.6667, "youtube_url": "https://youtu.be/K6qqDkyBHrQ", "url": "https://youtu.be/K6qqDkyBHrQ", "best_yaw": 0.0, "best_pitch": -8.0, "highlights": [{"label": "Main Moment", "yaw": 0.0, "pitch": -8.0, "time": 2, "score": 102.03, "faces": 0}, {"label": "Side View", "yaw": 90.0, "pitch": 0, "time": 2, "score": 102.03, "faces": 0}, {"label": "Horizon View", "yaw": 180.0, "pitch": 0, "time": 2, "score": 102.03, "faces": 0}], "pack": "marina", "targetIndex": 0, "allTargetIndex": 0}, {"id": "255a661e6dd9", "chapter_title": "Marina Coast", "caption": "Waves rolling in, zero hurry.", "is_360": true, "is_ar": true, "video_360_path": "clips/255a661e6dd9_360.mp4", "video_flat_path": "clips/255a661e6dd9_flat.mp4", "aspect_ratio": 0.6667, "target_aspect_ratio": 0.6667, "youtube_url": "https://youtu.be/S0hwZOCetJM", "url": "https://youtu.be/S0hwZOCetJM", "best_yaw": 0.0, "best_pitch": -8.0, "highlights": [{"label": "Main Moment", "yaw": 0.0, "pitch": -8.0, "time": 2, "score": 72.53, "faces": 0}, {"label": "Side View", "yaw": 90.0, "pitch": 0, "time": 2, "score": 72.53, "faces": 0}, {"label": "Horizon View", "yaw": 180.0, "pitch": 0, "time": 2, "score": 72.53, "faces": 0}], "pack": "marina", "targetIndex": 1, "allTargetIndex": 1}, {"id": "929550d6eed8", "chapter_title": "Marina Coast", "caption": "Morning breeze along the shoreline.", "is_360": true, "is_ar": true, "video_360_path": "clips/929550d6eed8_360.mp4", "video_flat_path": "clips/929550d6eed8_flat.mp4", "aspect_ratio": 0.6667, "target_aspect_ratio": 0.6667, "youtube_url": "https://youtu.be/wcEyyhslFDI", "url": "https://youtu.be/wcEyyhslFDI", "best_yaw": 90.0, "best_pitch": -8.0, "highlights": [{"label": "Main Moment", "yaw": 90.0, "pitch": -8.0, "time": 2, "score": 97.21, "faces": 0}, {"label": "Side View", "yaw": 180.0, "pitch": 0, "time": 2, "score": 97.21, "faces": 0}, {"label": "Horizon View", "yaw": 270.0, "pitch": 0, "time": 2, "score": 97.21, "faces": 0}], "pack": "marina", "targetIndex": 2, "allTargetIndex": 2}, {"id": "df82449ea041", "chapter_title": "Boat House", "caption": "Wide horizons and bright skies.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/df82449ea041.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "https://youtu.be/2z_oIFvur54", "url": "https://youtu.be/2z_oIFvur54", "pack": "boat", "targetIndex": 3, "allTargetIndex": 3}, {"id": "bb36abc362b0", "chapter_title": "Marina Coast", "caption": "Sunlight softening every corner.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/bb36abc362b0.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/bb36abc362b0.html", "pack": "marina", "targetIndex": 4, "allTargetIndex": 4}, {"id": "e74542fb99d6", "chapter_title": "Marina Coast", "caption": "Easy steps toward the water.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/e74542fb99d6.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/e74542fb99d6.html", "pack": "marina", "targetIndex": 5, "allTargetIndex": 5}, {"id": "137ea5ab8ad5", "chapter_title": "VGP & Snow", "caption": "Cool shade and ocean whispers.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/137ea5ab8ad5.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/137ea5ab8ad5.html", "pack": "snow", "targetIndex": 6, "allTargetIndex": 6}, {"id": "c9eaad76ba8a", "chapter_title": "Pondicherry", "caption": "Ripples answering the oar.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/c9eaad76ba8a.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/c9eaad76ba8a.html", "pack": "pondy", "targetIndex": 7, "allTargetIndex": 7}, {"id": "617c4754eae7", "chapter_title": "VGP & Snow", "caption": "Golden moments by the bay.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/617c4754eae7.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/617c4754eae7.html", "pack": "vgp", "targetIndex": 8, "allTargetIndex": 8}, {"id": "2864a556a7f3", "chapter_title": "Marina Coast", "caption": "Every turn brought open sky.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/2864a556a7f3.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/2864a556a7f3.html", "pack": "marina", "targetIndex": 9, "allTargetIndex": 9}, {"id": "31ca13dadbb9", "chapter_title": "Boat House", "caption": "Slow afternoons worth keeping.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/31ca13dadbb9.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/31ca13dadbb9.html", "pack": "boat", "targetIndex": 10, "allTargetIndex": 10}, {"id": "a6cc8efb42f1", "chapter_title": "Marina Coast", "caption": "Footprints faded, laughter stayed.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/a6cc8efb42f1.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/a6cc8efb42f1.html", "pack": "marina", "targetIndex": 11, "allTargetIndex": 11}, {"id": "1e2e8233181a", "chapter_title": "Marina Coast", "caption": "Salt air and quiet coastal light.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/1e2e8233181a.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/1e2e8233181a.html", "pack": "marina", "targetIndex": 12, "allTargetIndex": 12}, {"id": "d0132e1f96d3", "chapter_title": "VGP & Snow", "caption": "Waves rolling in, zero hurry.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/d0132e1f96d3.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/d0132e1f96d3.html", "pack": "snow", "targetIndex": 13, "allTargetIndex": 13}, {"id": "6101a2ea9401", "chapter_title": "VGP & Snow", "caption": "Morning breeze along the shoreline.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/6101a2ea9401.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/6101a2ea9401.html", "pack": "vgp", "targetIndex": 14, "allTargetIndex": 14}, {"id": "817bd3f22826", "chapter_title": "VGP & Snow", "caption": "Wide horizons and bright skies.", "is_360": false, "is_ar": true, "video_360_path": "", "video_flat_path": "clips/817bd3f22826.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/817bd3f22826.html", "pack": "vgp", "targetIndex": 15, "allTargetIndex": 15}, {"id": "d53047f4c7c2", "chapter_title": "Marina Coast", "caption": "Sunlight softening every corner.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/d53047f4c7c2.mp4", "aspect_ratio": 1.0, "target_aspect_ratio": 1.0, "youtube_url": "", "url": "v/d53047f4c7c2.html", "pack": "marina", "targetIndex": 16, "allTargetIndex": 16}, {"id": "bce5cce9baf7", "chapter_title": "Marina Coast", "caption": "Easy steps toward the water.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/bce5cce9baf7.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/bce5cce9baf7.html", "pack": "marina", "targetIndex": 17, "allTargetIndex": 17}, {"id": "14f832c02543", "chapter_title": "VGP & Snow", "caption": "Cool shade and ocean whispers.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/14f832c02543.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/14f832c02543.html", "pack": "snow", "targetIndex": 18, "allTargetIndex": 18}, {"id": "5eb57d88903e", "chapter_title": "VGP & Snow", "caption": "Ripples answering the oar.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/5eb57d88903e.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/5eb57d88903e.html", "pack": "snow", "targetIndex": 19, "allTargetIndex": 19}, {"id": "d58f40f3c444", "chapter_title": "VGP & Snow", "caption": "Golden moments by the bay.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/d58f40f3c444.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/d58f40f3c444.html", "pack": "vgp", "targetIndex": 20, "allTargetIndex": 20}, {"id": "5edb2c1fe67a", "chapter_title": "Pondicherry", "caption": "Every turn brought open sky.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/5edb2c1fe67a.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/5edb2c1fe67a.html", "pack": "pondy", "targetIndex": 21, "allTargetIndex": 21}, {"id": "5552e13567db", "chapter_title": "Marina Coast", "caption": "Slow afternoons worth keeping.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/5552e13567db.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/5552e13567db.html", "pack": "marina", "targetIndex": 22, "allTargetIndex": 22}, {"id": "8243691b69a0", "chapter_title": "VGP & Snow", "caption": "Footprints faded, laughter stayed.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/8243691b69a0.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/8243691b69a0.html", "pack": "snow", "targetIndex": 23, "allTargetIndex": 23}, {"id": "199421276f54", "chapter_title": "VGP & Snow", "caption": "Salt air and quiet coastal light.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/199421276f54.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/199421276f54.html", "pack": "snow", "targetIndex": 24, "allTargetIndex": 24}, {"id": "ef2fb97d03db", "chapter_title": "VGP & Snow", "caption": "Waves rolling in, zero hurry.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/ef2fb97d03db.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/ef2fb97d03db.html", "pack": "snow", "targetIndex": 25, "allTargetIndex": 25}, {"id": "6e2328b25f22", "chapter_title": "VGP & Snow", "caption": "Morning breeze along the shoreline.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/6e2328b25f22.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/6e2328b25f22.html", "pack": "snow", "targetIndex": 26, "allTargetIndex": 26}, {"id": "da2a8efb0480", "chapter_title": "VGP & Snow", "caption": "Wide horizons and bright skies.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/da2a8efb0480.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/da2a8efb0480.html", "pack": "snow", "targetIndex": 27, "allTargetIndex": 27}, {"id": "d66a262a856e", "chapter_title": "VGP & Snow", "caption": "Sunlight softening every corner.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/d66a262a856e.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/d66a262a856e.html", "pack": "vgp", "targetIndex": 28, "allTargetIndex": 28}, {"id": "9cf847a0b88b", "chapter_title": "VGP & Snow", "caption": "Easy steps toward the water.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/9cf847a0b88b.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/9cf847a0b88b.html", "pack": "vgp", "targetIndex": 29, "allTargetIndex": 29}, {"id": "5da801e1296a", "chapter_title": "VGP & Snow", "caption": "Cool shade and ocean whispers.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/5da801e1296a.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/5da801e1296a.html", "pack": "snow", "targetIndex": 30, "allTargetIndex": 30}, {"id": "d4893693edbe", "chapter_title": "VGP & Snow", "caption": "Ripples answering the oar.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/d4893693edbe.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/d4893693edbe.html", "pack": "vgp", "targetIndex": 31, "allTargetIndex": 31}, {"id": "9853a757b2e4", "chapter_title": "VGP & Snow", "caption": "Golden moments by the bay.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/9853a757b2e4.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/9853a757b2e4.html", "pack": "snow", "targetIndex": 32, "allTargetIndex": 32}, {"id": "6dc9868945d0", "chapter_title": "VGP & Snow", "caption": "Every turn brought open sky.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/6dc9868945d0.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/6dc9868945d0.html", "pack": "snow", "targetIndex": 33, "allTargetIndex": 33}, {"id": "fc8f5ffb9bcb", "chapter_title": "Marina Coast", "caption": "Slow afternoons worth keeping.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/fc8f5ffb9bcb.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/fc8f5ffb9bcb.html", "pack": "marina", "targetIndex": 34, "allTargetIndex": 34}, {"id": "a055e8883996", "chapter_title": "VGP & Snow", "caption": "Footprints faded, laughter stayed.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/a055e8883996.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/a055e8883996.html", "pack": "snow", "targetIndex": 35, "allTargetIndex": 35}, {"id": "3426092814cc", "chapter_title": "VGP & Snow", "caption": "Salt air and quiet coastal light.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/3426092814cc.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/3426092814cc.html", "pack": "snow", "targetIndex": 36, "allTargetIndex": 36}, {"id": "082c76157be9", "chapter_title": "Marina Coast", "caption": "Waves rolling in, zero hurry.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/082c76157be9.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/082c76157be9.html", "pack": "marina", "targetIndex": 37, "allTargetIndex": 37}, {"id": "fa17c976626f", "chapter_title": "Marina Coast", "caption": "Morning breeze along the shoreline.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/fa17c976626f.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/fa17c976626f.html", "pack": "marina", "targetIndex": 38, "allTargetIndex": 38}, {"id": "f11e84089777", "chapter_title": "Marina Coast", "caption": "Wide horizons and bright skies.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/f11e84089777.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/f11e84089777.html", "pack": "marina", "targetIndex": 39, "allTargetIndex": 39}, {"id": "bfa859a63f66", "chapter_title": "Marina Coast", "caption": "Sunlight softening every corner.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/bfa859a63f66.mp4", "aspect_ratio": 1.3333, "target_aspect_ratio": 1.3333, "youtube_url": "", "url": "v/bfa859a63f66.html", "pack": "marina", "targetIndex": 40, "allTargetIndex": 40}, {"id": "c904b6a9a240", "chapter_title": "VGP & Snow", "caption": "Easy steps toward the water.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/c904b6a9a240.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/c904b6a9a240.html", "pack": "vgp", "targetIndex": 41, "allTargetIndex": 41}, {"id": "8975533ae9fb", "chapter_title": "VGP & Snow", "caption": "Cool shade and ocean whispers.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/8975533ae9fb.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/8975533ae9fb.html", "pack": "snow", "targetIndex": 42, "allTargetIndex": 42}, {"id": "68cb05538538", "chapter_title": "VGP & Snow", "caption": "Ripples answering the oar.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/68cb05538538.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/68cb05538538.html", "pack": "snow", "targetIndex": 43, "allTargetIndex": 43}, {"id": "fc882e7fdbff", "chapter_title": "Boat House", "caption": "Golden moments by the bay.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/fc882e7fdbff.mp4", "aspect_ratio": 1.7778, "target_aspect_ratio": 1.7778, "youtube_url": "", "url": "v/fc882e7fdbff.html", "pack": "boat", "targetIndex": 44, "allTargetIndex": 44}, {"id": "7be0c02c6fa7", "chapter_title": "Pondicherry", "caption": "Every turn brought open sky.", "is_360": false, "is_ar": false, "video_360_path": "", "video_flat_path": "clips/7be0c02c6fa7.mp4", "aspect_ratio": 0.5625, "target_aspect_ratio": 0.5625, "youtube_url": "", "url": "v/7be0c02c6fa7.html", "pack": "pondy", "targetIndex": 45, "allTargetIndex": 45}];
+    const MIND_URL = './targets/all_46.mind?v=baa6ad8cb1';
+    const CACHE_NAME = 'webar-targets-v1';
     const CIRCLED = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨', '⑩', '⑪', '⑫', '⑬', '⑭', '⑮', '⑯'];
-    const params = new URLSearchParams(window.location.search);
-    const savedPack = (() => { try { return sessionStorage.getItem('ar_last_pack'); } catch { return null; } })();
-    let activePackKey = params.get('ch') || savedPack || 'top';
-    if (!PACKS[activePackKey]) activePackKey = 'top';
-    try { sessionStorage.setItem('ar_last_pack', activePackKey); } catch {}
-
-    const useFhd = params.get('hd') === '1080';
-    const activePack = PACKS[activePackKey];
-    const CLIPS = activePack.clips || [];
     const IS_ANDROID = /Android/i.test(navigator.userAgent);
+    const params = new URLSearchParams(window.location.search);
+    const useFhd = params.get('hd') === '1080';
 
     const arVideo = document.getElementById('ar-video');
     const statusPill = document.getElementById('status-pill');
@@ -276,9 +243,15 @@
     const topChrome = document.getElementById('top-chrome');
     const controlsHud = document.getElementById('controls-hud');
     const startOverlay = document.getElementById('start-overlay');
-    const hdToggle = document.getElementById('hd-toggle');
+    const startBtn = document.getElementById('start-btn');
+    const loadWrap = document.getElementById('load-wrap');
+    const loadFill = document.getElementById('load-fill');
+    const loadText = document.getElementById('load-text');
+    const badgeLayer = document.getElementById('badge-layer');
+    const clipSpinner = document.getElementById('clip-spinner');
     const tapToast = document.getElementById('tap-toast');
     const chipsBox = document.getElementById('tracked-chips');
+    const hdToggle = document.getElementById('hd-toggle');
     const muteBtn = document.getElementById('mute-btn');
     const pauseBtn = document.getElementById('pause-btn');
     const expandBtn = document.getElementById('expand-btn');
@@ -287,45 +260,15 @@
     let isStarted = false;
     let fadeTimer = null;
     let toastTimer = null;
+    const arBlobCache = new Map();
+    const prefetching = new Set();
 
-    // Move pack-bar into portrait row below top-bar if in portrait, inside top-bar if in landscape
-    const topBarInner = document.getElementById('top-bar-inner');
-    const packBar = document.getElementById('pack-bar');
-    function placePackBar() {
-      const isLand = window.matchMedia('(orientation: landscape)').matches;
-      if (isLand) {
-        if (packBar.parentElement !== topBarInner) {
-          topBarInner.insertBefore(packBar, topBarInner.querySelector('.right-chips'));
-        }
-      } else {
-        if (packBar.parentElement !== topChrome) {
-          topChrome.insertBefore(packBar, document.getElementById('debug-log'));
-        }
-      }
-    }
-    placePackBar();
-
-    // HD toggle link
     hdToggle.textContent = useFhd ? '1080p' : '720p';
     if (useFhd) hdToggle.classList.add('hd-on');
-    hdToggle.href = `ar.html?ch=${encodeURIComponent(activePackKey)}${useFhd ? '' : '&hd=1080'}`;
-
-    // Chapter switcher pill bar
-    document.getElementById('overlay-pack-badge').textContent = `${activePack.label} Pack • ${CLIPS.length} targets (${activePack.size_mb} MB)`;
-    statusPill.textContent = `${activePack.label} (${CLIPS.length})`;
-    PACK_ORDER.forEach(k => {
-      const pk = PACKS[k];
-      if (!pk) return;
-      const a = document.createElement('a');
-      a.className = 'pack-pill' + (k === activePackKey ? ' active' : '');
-      a.href = `ar.html?ch=${encodeURIComponent(k)}${useFhd ? '&hd=1080' : ''}`;
-      a.textContent = `${pk.label} (${pk.count})`;
-      packBar.appendChild(a);
-    });
+    hdToggle.href = useFhd ? 'ar.html' : 'ar.html?hd=1080';
 
     function logStep(msg) {
-      const ts = new Date().toLocaleTimeString();
-      const line = `[${ts}] ${msg}`;
+      const line = `[${new Date().toLocaleTimeString()}] ${msg}`;
       console.log(line);
       logBox.textContent += (logBox.textContent ? '\n' : '') + line;
       logBox.scrollTop = logBox.scrollHeight;
@@ -335,15 +278,14 @@
       if (!rawUrl) return '';
       const m = rawUrl.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/) || rawUrl.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
       if (m && IS_ANDROID) {
-        const vid = m[1];
-        const fb = encodeURIComponent(`https://youtu.be/${vid}`);
-        return `intent://youtu.be/${vid}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${fb};end`;
+        const fb = encodeURIComponent(`https://youtu.be/${m[1]}`);
+        return `intent://youtu.be/${m[1]}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${fb};end`;
       }
       return rawUrl;
     }
 
-    function showToast(symbol) {
-      tapToast.textContent = symbol;
+    function showToast(sym) {
+      tapToast.textContent = sym;
       tapToast.classList.add('show');
       if (toastTimer) clearTimeout(toastTimer);
       toastTimer = setTimeout(() => tapToast.classList.remove('show'), 460);
@@ -356,7 +298,10 @@
         fadeTimer = setTimeout(() => topChrome.classList.add('dimmed'), 3000);
       }
     }
-    topChrome.addEventListener('pointerdown', () => scheduleChromeFade());
+    topChrome.addEventListener('pointerdown', scheduleChromeFade);
+    window.addEventListener('resize', () => {
+      if (!window.matchMedia('(orientation: landscape)').matches) topChrome.classList.remove('dimmed');
+    });
 
     window.onerror = (msg, src, line) => {
       logStep(`ERROR: ${msg} (${src}:${line})`);
@@ -365,8 +310,6 @@
     };
     window.onunhandledrejection = (ev) => {
       logStep(`REJECT: ${ev.reason && ev.reason.message ? ev.reason.message : ev.reason}`);
-      statusPill.textContent = 'Error (tap Log)';
-      logBox.classList.add('open');
     };
 
     document.getElementById('log-toggle').addEventListener('click', () => logBox.classList.toggle('open'));
@@ -376,119 +319,99 @@
       muteBtn.textContent = soundOn ? 'Mute' : 'Unmute';
     });
     pauseBtn.addEventListener('click', () => {
-      if (arVideo.paused) {
-        arVideo.play().catch(err => logStep(`Resume err: ${err.message}`));
-        pauseBtn.textContent = 'Pause';
-        showToast('▶');
-      } else {
-        arVideo.pause();
-        pauseBtn.textContent = 'Play';
-        showToast('❚❚');
+      if (arVideo.paused) { arVideo.play().catch(() => {}); pauseBtn.textContent = 'Pause'; showToast('▶'); }
+      else { arVideo.pause(); pauseBtn.textContent = 'Play'; showToast('❚❚'); }
+    });
+
+    // Fast Cache API + ReadableStream loader for targets/all_46.mind
+    async function loadMindBlobUrl() {
+      const hasCaches = typeof window.caches !== 'undefined';
+      if (hasCaches) {
+        try {
+          const cache = await caches.open(CACHE_NAME);
+          const hit = await cache.match(MIND_URL);
+          if (hit) {
+            const b = await hit.blob();
+            logStep(`Cache HIT: all_46.mind (${(b.size / 1048576).toFixed(2)} MB)`);
+            loadFill.style.width = '100%';
+            loadText.textContent = 'Ready from cache!';
+            return URL.createObjectURL(b);
+          }
+        } catch (err) {
+          logStep(`Cache read skip: ${err.message}`);
+        }
       }
-    });
 
-    // Global resize listener keeps pack-bar positioned cleanly even before Start
-    window.addEventListener('resize', () => {
-      placePackBar();
-      if (!window.matchMedia('(orientation: landscape)').matches) topChrome.classList.remove('dimmed');
-    });
+      loadText.textContent = 'Loading living book... 0%';
+      const res = await fetch(MIND_URL);
+      if (!res.ok) throw new Error(`HTTP ${res.status} fetching all_46.mind`);
+      const total = Number(res.headers.get('Content-Length') || 0);
+      let blob;
+      if (res.body && res.body.getReader) {
+        const reader = res.body.getReader();
+        const chunks = [];
+        let got = 0;
+        while (true) {
+          const { done, value } = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          got += value.byteLength;
+          if (total > 0) {
+            const pct = Math.min(99, Math.round((got / total) * 100));
+            loadFill.style.width = `${pct}%`;
+            loadText.textContent = `Loading living book... ${pct}%`;
+          } else {
+            loadText.textContent = `Loading living book... ${(got / 1048576).toFixed(1)} MB`;
+          }
+        }
+        blob = new Blob(chunks, { type: 'application/octet-stream' });
+      } else {
+        blob = await res.blob();
+      }
+      loadFill.style.width = '100%';
+      loadText.textContent = 'Loading living book... 100%';
 
-    // --- Pre-baked Canvas Texture Builders (run ONCE at startup, NEVER inside render loop) ---
+      if (hasCaches) {
+        try {
+          const cache = await caches.open(CACHE_NAME);
+          await cache.put(MIND_URL, new Response(blob, { headers: { 'Content-Type': 'application/octet-stream' } }));
+          logStep(`Cached all_46.mind (${(blob.size / 1048576).toFixed(2)} MB)`);
+        } catch {}
+      }
+      return URL.createObjectURL(blob);
+    }
+
+    function clipSrcFor(clip) {
+      return clip.ar_clip_path || clip.video_flat_path || (clip.is_360 ? `clips/${clip.id}_flat.mp4` : `clips/${clip.id}.mp4`);
+    }
+
+    async function prefetchClip(url) {
+      if (!url || arBlobCache.has(url) || prefetching.has(url)) return;
+      prefetching.add(url);
+      try {
+        const r = await fetch(url);
+        if (r.ok) arBlobCache.set(url, URL.createObjectURL(await r.blob()));
+      } catch {}
+      prefetching.delete(url);
+    }
+
     function makeRoundedAlphaMap() {
-      const s = 256;
-      const r = Math.round(s * 0.035);
-      const cv = document.createElement('canvas');
-      cv.width = s; cv.height = s;
+      const s = 256, r = Math.round(s * 0.035);
+      const cv = document.createElement('canvas'); cv.width = s; cv.height = s;
       const ctx = cv.getContext('2d');
-      ctx.fillStyle = '#000000';
-      ctx.fillRect(0, 0, s, s);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.moveTo(r, 0);
-      ctx.arcTo(s, 0, s, s, r);
-      ctx.arcTo(s, s, 0, s, r);
-      ctx.arcTo(0, s, 0, 0, r);
-      ctx.arcTo(0, 0, s, 0, r);
-      ctx.closePath();
-      ctx.fill();
-      const tex = new THREE.CanvasTexture(cv);
-      tex.generateMipmaps = false;
-      tex.minFilter = THREE.LinearFilter;
-      tex.magFilter = THREE.LinearFilter;
-      return tex;
+      ctx.fillStyle = '#000'; ctx.fillRect(0, 0, s, s);
+      ctx.fillStyle = '#FFF';
+      ctx.beginPath(); ctx.moveTo(r, 0);
+      ctx.arcTo(s, 0, s, s, r); ctx.arcTo(s, s, 0, s, r);
+      ctx.arcTo(0, s, 0, 0, r); ctx.arcTo(0, 0, s, 0, r);
+      ctx.closePath(); ctx.fill();
+      const t = new THREE.CanvasTexture(cv);
+      t.generateMipmaps = false; t.minFilter = THREE.LinearFilter; t.magFilter = THREE.LinearFilter;
+      return t;
     }
 
-    function makeActiveBorderTexture() {
-      const s = 256;
-      const r = Math.round(s * 0.035);
-      const bw = Math.max(3, Math.round(s * 0.012));
-      const cv = document.createElement('canvas');
-      cv.width = s; cv.height = s;
-      const ctx = cv.getContext('2d');
-      ctx.clearRect(0, 0, s, s);
-      ctx.strokeStyle = 'rgba(74, 211, 220, 0.92)';
-      ctx.lineWidth = bw;
-      ctx.shadowColor = 'rgba(24, 111, 126, 0.85)';
-      ctx.shadowBlur = 10;
-      const pad = bw / 2 + 2;
-      ctx.beginPath();
-      ctx.moveTo(pad + r, pad);
-      ctx.arcTo(s - pad, pad, s - pad, s - pad, r);
-      ctx.arcTo(s - pad, s - pad, pad, s - pad, r);
-      ctx.arcTo(pad, s - pad, pad, pad, r);
-      ctx.arcTo(pad, pad, s - pad, pad, r);
-      ctx.closePath();
-      ctx.stroke();
-      const tex = new THREE.CanvasTexture(cv);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.generateMipmaps = false;
-      tex.minFilter = THREE.LinearFilter;
-      return tex;
-    }
-
-    function makePlayBadgeTexture(labelNum) {
-      const cv = document.createElement('canvas');
-      cv.width = 256; cv.height = 256;
-      const ctx = cv.getContext('2d');
-      // Subtle translucent dark-glass tint over paused target
-      ctx.fillStyle = 'rgba(8, 18, 28, 0.32)';
-      ctx.fillRect(0, 0, 256, 256);
-      // Soft thin border
-      ctx.strokeStyle = 'rgba(232, 176, 59, 0.82)';
-      ctx.lineWidth = 6;
-      ctx.strokeRect(4, 4, 248, 248);
-      // Center Play circle
-      ctx.beginPath();
-      ctx.arc(128, 128, 42, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(19, 41, 61, 0.84)';
-      ctx.fill();
-      ctx.lineWidth = 4;
-      ctx.strokeStyle = '#E8B03B';
-      ctx.stroke();
-      ctx.beginPath();
-      ctx.moveTo(116, 106);
-      ctx.lineTo(150, 128);
-      ctx.lineTo(116, 150);
-      ctx.closePath();
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fill();
-      // Badge number top-right
-      ctx.fillStyle = '#E8B03B';
-      ctx.beginPath(); ctx.arc(220, 34, 20, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#13293D';
-      ctx.font = 'bold 21px sans-serif';
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillText(String(labelNum), 220, 35);
-      const tex = new THREE.CanvasTexture(cv);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      tex.generateMipmaps = false;
-      tex.minFilter = THREE.LinearFilter;
-      return tex;
-    }
-
-    document.getElementById('start-btn').addEventListener('click', async () => {
+    startBtn.addEventListener('click', async () => {
       if (isStarted) return;
-      logStep(`Pack=${activePackKey} (${CLIPS.length} targets, ${activePack.size_mb} MB) | Mode=${useFhd ? '1080p' : '720p'}`);
       if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
         statusPill.textContent = 'Open in Chrome/Safari (HTTPS)';
         logStep('ERROR: Camera API unavailable — check HTTPS or exit in-app browser.');
@@ -496,14 +419,23 @@
         return;
       }
 
-      // Unlock single recycled video decoder inside user gesture
+      startBtn.style.display = 'none';
+      loadWrap.classList.add('show');
+
+      // Unlock single recycled <video> decoder inside user tap gesture
       arVideo.muted = true;
       arVideo.play().then(() => arVideo.pause()).catch(() => {});
 
-      startOverlay.style.display = 'none';
-      statusPill.textContent = `Loading ${activePack.label}…`;
+      let mindSrc = './targets/all_46.mind';
+      try {
+        mindSrc = await loadMindBlobUrl();
+      } catch (err) {
+        logStep(`Mind stream fallback: ${err.message}`);
+      }
 
-      // Wrap getUserMedia for ideal 720p/1080p while preserving facingMode/deviceId
+      startOverlay.style.display = 'none';
+      statusPill.textContent = 'Starting camera…';
+
       const origGUM = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
       let activeStream = null;
       navigator.mediaDevices.getUserMedia = async (constraints) => {
@@ -521,416 +453,269 @@
 
       const mindarThree = new MindARThree({
         container: document.getElementById('ar-container'),
-        imageTargetSrc: `./${activePack.mind_file}`,
-        filterMinCF: 0.002,
-        filterBeta: 25,
-        warmupTolerance: 3,
-        missTolerance: 6,
-        maxTrack: 3,
+        imageTargetSrc: mindSrc,
+        filterMinCF: 0.001,
+        filterBeta: 1.5,
+        warmupTolerance: 4,
+        missTolerance: 2,
+        maxTrack: 2,
         uiLoading: 'no',
         uiScanning: 'yes',
       });
       const { renderer, scene, camera } = mindarThree;
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
 
-      // ONE shared VideoTexture (never recreated on clip switch) + NO mipmaps for max mobile FPS
+      // ONE shared VideoTexture + ONE shared active video plane (ZERO draw calls on inactive anchors!)
       const videoTexture = new THREE.VideoTexture(arVideo);
       videoTexture.colorSpace = THREE.SRGBColorSpace;
       videoTexture.generateMipmaps = false;
       videoTexture.minFilter = THREE.LinearFilter;
       videoTexture.magFilter = THREE.LinearFilter;
-      const roundedAlphaMap = makeRoundedAlphaMap();
-      const activeBorderTex = makeActiveBorderTexture();
 
       const videoMat = new THREE.MeshBasicMaterial({
         map: videoTexture,
-        alphaMap: roundedAlphaMap,
+        alphaMap: makeRoundedAlphaMap(),
         transparent: true,
         opacity: 0,
         toneMapped: false,
         depthWrite: false,
       });
-      const borderMat = new THREE.MeshBasicMaterial({
-        map: activeBorderTex,
-        transparent: true,
-        opacity: 0.92,
-        toneMapped: false,
-        depthWrite: false,
-      });
+      const sharedPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.015, 1.015), videoMat);
+      sharedPlane.position.set(0, 0, 0.002);
+      sharedPlane.visible = false;
 
-      const entries = [];
+      const anchors = [];
       const visibleTargets = new Set();
-      let activeTargetIdx = null;
-      let lostGraceTimer = null;
+      const badgeEls = new Map();
+      let activeIdx = null;
       let fadeRaf = null;
-      let targetOpacity = 0;
+      let activeHW = 0.6667;
 
-      function updateVideoUVCrop(targetHW) {
-        const vw = arVideo.videoWidth;
-        const vh = arVideo.videoHeight;
-        if (!vw || !vh || !targetHW) return;
-        const videoAspect = vw / vh;
-        const targetAspect = 1.0 / targetHW; // width / height
-        let rx = 1, ry = 1;
-        if (videoAspect > targetAspect) {
-          rx = targetAspect / videoAspect;
-        } else {
-          ry = videoAspect / targetAspect;
-        }
+      function updateUVCrop(hw) {
+        const vw = arVideo.videoWidth, vh = arVideo.videoHeight;
+        if (!vw || !vh || !hw) return;
+        const va = vw / vh, ta = 1.0 / hw;
+        const rx = va > ta ? ta / va : 1, ry = va > ta ? 1 : va / ta;
         videoTexture.repeat.set(rx, ry);
         videoTexture.offset.set((1 - rx) / 2, (1 - ry) / 2);
         videoTexture.needsUpdate = true;
       }
+      arVideo.addEventListener('loadedmetadata', () => updateUVCrop(activeHW));
 
-      arVideo.addEventListener('loadedmetadata', () => {
-        if (activeTargetIdx !== null && entries[activeTargetIdx]) {
-          updateVideoUVCrop(entries[activeTargetIdx].hw);
-        }
-      });
-
-      function animateVideoOpacity(toVal, durationMs = 180) {
+      function fadeOpacity(toVal, ms = 180) {
         if (fadeRaf) cancelAnimationFrame(fadeRaf);
-        targetOpacity = toVal;
-        if (durationMs <= 0) {
-          videoMat.opacity = toVal;
-          return;
-        }
-        const fromVal = videoMat.opacity;
-        const t0 = performance.now();
+        if (ms <= 0) { videoMat.opacity = toVal; return; }
+        const fromVal = videoMat.opacity, t0 = performance.now();
         function step(now) {
-          const p = Math.min(1, (now - t0) / durationMs);
+          const p = Math.min(1, (now - t0) / ms);
           videoMat.opacity = fromVal + (toVal - fromVal) * p;
-          if (p < 1 && targetOpacity === toVal) {
-            fadeRaf = requestAnimationFrame(step);
-          } else {
-            fadeRaf = null;
-          }
+          if (p < 1) fadeRaf = requestAnimationFrame(step); else fadeRaf = null;
         }
         fadeRaf = requestAnimationFrame(step);
       }
 
-      function refreshOverlayStates() {
-        // Bottom chips only shown when >= 2 targets visible (shake-proof fallback)
+      // Per-frame 3D homography sanity guard (prevents wildly skewed overlays)
+      const _c0 = new THREE.Vector3(), _c1 = new THREE.Vector3(), _c2 = new THREE.Vector3(), _c3 = new THREE.Vector3();
+      function isAnchorSane(anchorGroup) {
+        _c0.set(-0.5, -0.5 * activeHW, 0); anchorGroup.localToWorld(_c0); _c0.project(camera);
+        _c1.set(0.5, -0.5 * activeHW, 0); anchorGroup.localToWorld(_c1); _c1.project(camera);
+        _c2.set(0.5, 0.5 * activeHW, 0); anchorGroup.localToWorld(_c2); _c2.project(camera);
+        _c3.set(-0.5, 0.5 * activeHW, 0); anchorGroup.localToWorld(_c3); _c3.project(camera);
+        const xs = [_c0.x, _c1.x, _c2.x, _c3.x];
+        const ys = [_c0.y, _c1.y, _c2.y, _c3.y];
+        const w = Math.max(...xs) - Math.min(...xs);
+        const h = Math.max(...ys) - Math.min(...ys);
+        return Number.isFinite(w) && Number.isFinite(h) && w > 0.03 && h > 0.03 && w < 3.6 && h < 3.6;
+      }
+
+      function refreshChips() {
         chipsBox.innerHTML = '';
-        const visList = Array.from(visibleTargets).sort((a, b) => a - b);
-        if (visList.length >= 2) {
+        const list = Array.from(visibleTargets).sort((a, b) => a - b);
+        if (list.length >= 2) {
           chipsBox.classList.add('visible');
-          visList.forEach(i => {
-            const e = entries[i];
+          list.forEach((i, k) => {
+            const c = CLIPS[i];
             const b = document.createElement('button');
             b.type = 'button';
-            const sym = CIRCLED[i] || `#${i + 1}`;
-            b.className = 't-chip' + (activeTargetIdx === i ? ' playing' : '');
-            b.textContent = `${activeTargetIdx === i ? '❚❚\u00A0\u00A0' : '▶\u00A0'}${sym}${e.clip.is_360 ? ' 360°' : ''}`;
+            b.className = 't-chip' + (activeIdx === i ? ' playing' : '');
+            const lbl = CIRCLED[k] || `#${k + 1}`;
+            b.textContent = `${activeIdx === i ? '❚❚\u00A0' : '▶\u00A0'}${lbl}${c.is_360 ? ' 360°' : ''}`;
             b.addEventListener('click', (ev) => {
               ev.stopPropagation();
-              if (activeTargetIdx === i) togglePlayPause();
-              else activateClip(i, true);
+              if (activeIdx === i) togglePlayPause(); else activateClip(i, true);
             });
             chipsBox.appendChild(b);
           });
         } else {
           chipsBox.classList.remove('visible');
         }
-
-        entries.forEach((e, i) => {
-          const isVis = visibleTargets.has(i);
-          const isActive = (activeTargetIdx === i);
-          e.badgePlane.visible = isVis && !isActive;
-          e.videoPlane.visible = isVis && isActive;
-          e.borderPlane.visible = isVis && isActive;
-        });
       }
 
       function togglePlayPause() {
-        if (!soundOn) {
-          soundOn = true;
-          arVideo.muted = false;
-          muteBtn.textContent = 'Mute';
-        }
-        if (arVideo.paused) {
-          arVideo.play().catch(err => logStep(`Play err: ${err.message}`));
-          pauseBtn.textContent = 'Pause';
-          showToast('▶');
-        } else {
-          arVideo.pause();
-          pauseBtn.textContent = 'Play';
-          showToast('❚❚');
-        }
+        if (!soundOn) { soundOn = true; arVideo.muted = false; muteBtn.textContent = 'Mute'; }
+        if (arVideo.paused) { arVideo.play().catch(() => {}); pauseBtn.textContent = 'Pause'; showToast('▶'); }
+        else { arVideo.pause(); pauseBtn.textContent = 'Play'; showToast('❚❚'); }
         scheduleChromeFade();
       }
 
-      function activateClip(idx, unmuteOnTap) {
-        const e = entries[idx];
-        if (!e) return;
-        if (lostGraceTimer) { clearTimeout(lostGraceTimer); lostGraceTimer = null; }
-        activeTargetIdx = idx;
-        const clip = e.clip;
-        const src = clip.video_flat_path || (clip.is_360 ? `clips/${clip.id}_flat.mp4` : `clips/${clip.id}.mp4`);
+      async function activateClip(idx, unmuteOnTap) {
+        const clip = CLIPS[idx];
+        const anchor = anchors[idx];
+        if (!clip || !anchor) return;
+        activeIdx = idx;
+        activeHW = Math.max(0.35, Math.min(2.0, Number(clip.target_aspect_ratio || clip.aspect_ratio) || 0.6667));
 
-        // Immediate hide before swap so stale frame NEVER flashes
-        animateVideoOpacity(0, 0);
-        if (arVideo.getAttribute('src') !== src) {
+        // Reparent the ONE shared video plane exclusively to the active anchor!
+        sharedPlane.scale.set(1, activeHW, 1);
+        anchor.group.add(sharedPlane);
+        fadeOpacity(0, 0);
+        sharedPlane.visible = true;
+        clipSpinner.classList.add('show');
+
+        const rawUrl = clipSrcFor(clip);
+        const playUrl = arBlobCache.get(rawUrl) || rawUrl;
+        if (arVideo.getAttribute('src') !== playUrl) {
           arVideo.pause();
-          arVideo.setAttribute('src', src);
+          arVideo.setAttribute('src', playUrl);
           arVideo.load();
         } else if (arVideo.readyState >= 1) {
-          updateVideoUVCrop(e.hw);
+          updateUVCrop(activeHW);
         }
 
-        if (unmuteOnTap) {
-          soundOn = true;
-          muteBtn.textContent = 'Mute';
-        }
+        if (unmuteOnTap) { soundOn = true; muteBtn.textContent = 'Mute'; }
         arVideo.muted = !soundOn;
         pauseBtn.textContent = 'Pause';
-        arVideo.play().catch(err => logStep(`Play blocked: ${err.message}`));
+        arVideo.play().catch(err => logStep(`Play err: ${err.message}`));
 
-        const badge = CIRCLED[idx] || `#${idx + 1}`;
-        document.getElementById('hud-title').textContent = `${badge} ${clip.caption || 'Living Photo'}`;
-        const ytRaw = clip.youtube_url || '';
-        if (ytRaw) {
-          expandBtn.href = ytUrlForDevice(ytRaw);
+        document.getElementById('hud-title').textContent = clip.caption || 'Living Photo';
+        if (clip.youtube_url) {
+          expandBtn.href = ytUrlForDevice(clip.youtube_url);
           expandBtn.target = IS_ANDROID ? '_self' : '_blank';
           expandBtn.rel = 'noopener';
           expandBtn.textContent = clip.is_360 ? 'YouTube 360° →' : 'Full Video →';
         } else {
-          expandBtn.href = 'v/' + clip.id + '.html';
+          expandBtn.href = `v/${clip.id}.html`;
           expandBtn.removeAttribute('target');
           expandBtn.textContent = clip.is_360 ? 'Open 360° →' : 'Fullscreen →';
         }
         controlsHud.classList.add('visible');
-        refreshOverlayStates();
+        refreshChips();
         scheduleChromeFade();
-        logStep(`PLAY ${badge}: ${clip.id}`);
+        logStep(`PLAY #${idx}: ${clip.id}`);
       }
 
       arVideo.addEventListener('playing', () => {
-        if (activeTargetIdx !== null && entries[activeTargetIdx]) {
-          updateVideoUVCrop(entries[activeTargetIdx].hw);
-          animateVideoOpacity(1, 180);
-        }
+        clipSpinner.classList.remove('show');
+        if (activeIdx !== null) { updateUVCrop(activeHW); fadeOpacity(1, 180); }
       });
       arVideo.addEventListener('canplay', () => {
-        if (activeTargetIdx !== null && !arVideo.paused && videoMat.opacity < 0.99) {
-          animateVideoOpacity(1, 180);
-        }
+        if (activeIdx !== null && !arVideo.paused) { clipSpinner.classList.remove('show'); fadeOpacity(1, 180); }
       });
 
-      function pickClosestToCenter() {
-        const w = renderer.domElement.clientWidth || window.innerWidth;
-        const h = renderer.domElement.clientHeight || window.innerHeight;
-        const cx = w / 2, cy = h / 2;
-        const p = new THREE.Vector3();
-        let bestIdx = null, bestD = Infinity;
-        visibleTargets.forEach(i => {
-          entries[i].videoPlane.getWorldPosition(p);
-          p.project(camera);
-          const sx = (p.x * 0.5 + 0.5) * w;
-          const sy = (-p.y * 0.5 + 0.5) * h;
-          const d = Math.hypot(sx - cx, sy - cy);
-          if (d < bestD) { bestD = d; bestIdx = i; }
-        });
-        return bestIdx;
+      function removeBadge(idx) {
+        const el = badgeEls.get(idx);
+        if (el) { el.remove(); badgeEls.delete(idx); }
+      }
+      function ensureBadge(idx) {
+        if (badgeEls.has(idx)) return badgeEls.get(idx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ar-badge-btn';
+        btn.innerHTML = `<span class="tri">&#9654;</span><span>${CLIPS[idx].is_360 ? '360°' : 'Play'}</span>`;
+        btn.addEventListener('click', (ev) => { ev.stopPropagation(); activateClip(idx, true); });
+        badgeLayer.appendChild(btn);
+        badgeEls.set(idx, btn);
+        return btn;
       }
 
-      // Build anchors ONCE (1.5% micro-overscan so tracking jitter never exposes static photo edge)
       CLIPS.forEach((clip, idx) => {
         const anchor = mindarThree.addAnchor(idx);
-        const hw = Math.max(0.35, Math.min(2.0, Number(clip.target_aspect_ratio || clip.aspect_ratio) || 0.6667));
-        const pw = 1.015;
-        const ph = hw * 1.015;
-
-        const videoPlane = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), videoMat);
-        videoPlane.position.set(0, 0, 0.002);
-        videoPlane.userData = { clipIdx: idx };
-        videoPlane.visible = false;
-        anchor.group.add(videoPlane);
-
-        const borderPlane = new THREE.Mesh(new THREE.PlaneGeometry(pw * 1.008, ph * 1.008), borderMat);
-        borderPlane.position.set(0, 0, 0.004);
-        borderPlane.visible = false;
-        anchor.group.add(borderPlane);
-
-        const badgeMat = new THREE.MeshBasicMaterial({
-          map: makePlayBadgeTexture(idx + 1),
-          alphaMap: roundedAlphaMap,
-          transparent: true,
-          toneMapped: false,
-          depthWrite: false,
-        });
-        const badgePlane = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), badgeMat);
-        badgePlane.position.set(0, 0, 0.005);
-        badgePlane.userData = { clipIdx: idx };
-        badgePlane.visible = false;
-        anchor.group.add(badgePlane);
-
-        entries.push({ clip, hw, pw, ph, videoPlane, borderPlane, badgePlane });
-
+        anchors.push(anchor);
         anchor.onTargetFound = () => {
           visibleTargets.add(idx);
-          if (idx === activeTargetIdx && lostGraceTimer) {
-            clearTimeout(lostGraceTimer);
-            lostGraceTimer = null;
-          }
-          // NO auto-hijacking! Only auto-start when nothing is active yet.
-          if (activeTargetIdx === null) {
-            const pick = pickClosestToCenter();
-            if (pick !== null) activateClip(pick, false);
-          } else {
-            refreshOverlayStates();
-          }
-          logStep(`FOUND ${CIRCLED[idx] || idx + 1}: ${clip.id} (${visibleTargets.size} visible)`);
+          prefetchClip(clipSrcFor(clip)); // Background prefetch immediately!
+          if (activeIdx === null) activateClip(idx, false);
+          refreshChips();
         };
         anchor.onTargetLost = () => {
           visibleTargets.delete(idx);
-          if (activeTargetIdx === idx) {
-            animateVideoOpacity(0, 0);
-            if (lostGraceTimer) clearTimeout(lostGraceTimer);
-            // 1.5s grace window before dropping active clip on tracking flicker
-            lostGraceTimer = setTimeout(() => {
-              lostGraceTimer = null;
-              if (!visibleTargets.has(idx) && activeTargetIdx === idx) {
-                activeTargetIdx = null;
-                arVideo.pause();
-                controlsHud.classList.remove('visible');
-                const next = pickClosestToCenter();
-                if (next !== null) activateClip(next, false);
-                else refreshOverlayStates();
-              }
-            }, 1500);
+          removeBadge(idx);
+          if (activeIdx === idx) {
+            // Immediate hide — zero stale frame ghosting!
+            fadeOpacity(0, 0);
+            sharedPlane.visible = false;
+            clipSpinner.classList.remove('show');
+            arVideo.pause();
+            activeIdx = null;
+            const next = visibleTargets.values().next().value;
+            if (next !== undefined) activateClip(next, false);
+            else controlsHud.classList.remove('visible');
           }
-          refreshOverlayStates();
+          refreshChips();
         };
       });
 
-      // Forgiving pointerup selection: 2D projected bounding boxes (+18px touch padding) + Raycaster fallback
-      const raycaster = new THREE.Raycaster();
-      const pointerNDC = new THREE.Vector2();
-      const cornerLocal = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
-      let downX = 0, downY = 0;
-
-      renderer.domElement.addEventListener('pointerdown', (ev) => {
-        downX = ev.clientX;
-        downY = ev.clientY;
-      });
-      renderer.domElement.addEventListener('pointerup', (ev) => {
-        // Ignore drags > 12px
-        if (Math.hypot(ev.clientX - downX, ev.clientY - downY) > 12) return;
+      // Tapping active playing video toggles Pause/Play
+      renderer.domElement.addEventListener('click', () => {
         scheduleChromeFade();
-        if (visibleTargets.size === 0) return;
-
-        const rect = renderer.domElement.getBoundingClientRect();
-        const tx = ev.clientX - rect.left;
-        const ty = ev.clientY - rect.top;
-        const PAD = 18;
-
-        // 1. Project 4 corners of every visible target plane to 2D screen box (+18px padding)
-        let bestIdx = null;
-        let bestDist = Infinity;
-        visibleTargets.forEach(i => {
-          const e = entries[i];
-          const hw = e.pw / 2, hh = e.ph / 2;
-          cornerLocal[0].set(-hw, -hh, 0.002);
-          cornerLocal[1].set(hw, -hh, 0.002);
-          cornerLocal[2].set(hw, hh, 0.002);
-          cornerLocal[3].set(-hw, hh, 0.002);
-          let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
-          let sumX = 0, sumY = 0;
-          cornerLocal.forEach(v => {
-            e.videoPlane.localToWorld(v);
-            v.project(camera);
-            const sx = (v.x * 0.5 + 0.5) * rect.width;
-            const sy = (-v.y * 0.5 + 0.5) * rect.height;
-            minX = Math.min(minX, sx); maxX = Math.max(maxX, sx);
-            minY = Math.min(minY, sy); maxY = Math.max(maxY, sy);
-            sumX += sx; sumY += sy;
-          });
-          if (tx >= minX - PAD && tx <= maxX + PAD && ty >= minY - PAD && ty <= maxY + PAD) {
-            const d = Math.hypot(tx - sumX / 4, ty - sumY / 4);
-            if (d < bestDist) { bestDist = d; bestIdx = i; }
-          }
-        });
-
-        // 2. Fallback to Three.js Raycaster if projection missed
-        if (bestIdx === null) {
-          pointerNDC.x = (tx / rect.width) * 2 - 1;
-          pointerNDC.y = -(ty / rect.height) * 2 + 1;
-          raycaster.setFromCamera(pointerNDC, camera);
-          const hitObjs = [];
-          visibleTargets.forEach(i => hitObjs.push(entries[i].badgePlane, entries[i].videoPlane));
-          const hits = raycaster.intersectObjects(hitObjs, false);
-          if (hits.length > 0 && hits[0].object.userData.clipIdx !== undefined) {
-            bestIdx = hits[0].object.userData.clipIdx;
-          }
-        }
-
-        if (bestIdx !== null) {
-          if (bestIdx === activeTargetIdx) togglePlayPause();
-          else activateClip(bestIdx, true);
-        }
+        if (activeIdx !== null) togglePlayPause();
       });
 
-      // Debounced 2-step orientation & resize handler (150ms + 450ms settle)
-      let resizeT1 = null, resizeT2 = null;
+      // Debounced 2-step orientation & resize handler
+      let r1 = null, r2 = null;
       function settleResize(reason) {
-        placePackBar();
         try {
           if (typeof mindarThree.resize === 'function') mindarThree.resize();
-          const w = window.innerWidth;
-          const h = window.innerHeight;
+          const w = window.innerWidth, h = window.innerHeight;
           renderer.setSize(w, h, false);
-          if (camera && camera.isPerspectiveCamera) {
-            camera.aspect = w / Math.max(1, h);
-            camera.updateProjectionMatrix();
-          }
-          const vEl = mindarThree.video;
-          if (vEl && vEl.videoWidth && vEl.videoHeight) {
-            const vpLand = w >= h;
-            const vidLand = vEl.videoWidth >= vEl.videoHeight;
-            if (vpLand !== vidLand) {
-              vEl.style.objectFit = 'cover';
-            }
-            logStep(`Resize (${reason}): vp=${w}x${h} vid=${vEl.videoWidth}x${vEl.videoHeight}`);
-          }
-        } catch (err) {
-          logStep(`Resize err: ${err.message}`);
-        }
+          if (camera && camera.isPerspectiveCamera) { camera.aspect = w / Math.max(1, h); camera.updateProjectionMatrix(); }
+          logStep(`Resize (${reason}): ${w}x${h}`);
+        } catch {}
         scheduleChromeFade();
       }
-      function onViewportChange(reason) {
-        if (resizeT1) clearTimeout(resizeT1);
-        if (resizeT2) clearTimeout(resizeT2);
-        resizeT1 = setTimeout(() => settleResize(`${reason}@150ms`), 150);
-        resizeT2 = setTimeout(() => settleResize(`${reason}@450ms`), 450);
+      function onResize(reason) {
+        if (r1) clearTimeout(r1);
+        if (r2) clearTimeout(r2);
+        r1 = setTimeout(() => settleResize(`${reason}@150ms`), 150);
+        r2 = setTimeout(() => settleResize(`${reason}@450ms`), 450);
       }
-      window.addEventListener('resize', () => onViewportChange('resize'));
+      window.addEventListener('resize', () => onResize('resize'));
       if (screen.orientation && screen.orientation.addEventListener) {
-        screen.orientation.addEventListener('change', () => onViewportChange('orientation'));
-      } else {
-        window.addEventListener('orientationchange', () => onViewportChange('orientationchange'));
+        screen.orientation.addEventListener('change', () => onResize('orientation'));
       }
 
       try {
         await mindarThree.start();
         navigator.mediaDevices.getUserMedia = origGUM;
         isStarted = true;
-
-        const vEl = mindarThree.video;
         const track = activeStream && activeStream.getVideoTracks ? activeStream.getVideoTracks()[0] : null;
         if (track) {
           const caps = track.getCapabilities ? track.getCapabilities() : {};
           if (caps.focusMode && caps.focusMode.includes('continuous')) {
             track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
-            logStep('Autofocus: continuous enabled');
           }
-          logStep(`Camera: ${vEl ? vEl.videoWidth : '?'}×${vEl ? vEl.videoHeight : '?'} | ${track.label || 'default'}`);
+          logStep(`Camera ready | ${track.label || 'default'}`);
         }
-
-        statusPill.textContent = `${activePack.label} Active`;
-        logStep(`Tracking active (${CLIPS.length} targets, maxTrack=3, minCF=0.002, beta=25)`);
-        scheduleChromeFade();
-        renderer.setAnimationLoop(() => { renderer.render(scene, camera); });
+        statusPill.textContent = `Scanning ${CLIPS.length} Videos`;
+        const _p = new THREE.Vector3();
+        renderer.setAnimationLoop(() => {
+          // Homography sanity guard on active plane
+          if (activeIdx !== null && anchors[activeIdx]) {
+            sharedPlane.visible = isAnchorSane(anchors[activeIdx].group);
+          }
+          // Update upright 2D Play badges ONLY for non-playing visible targets
+          const vw = window.innerWidth, vh = window.innerHeight;
+          visibleTargets.forEach(i => {
+            if (i === activeIdx) { removeBadge(i); return; }
+            const el = ensureBadge(i);
+            _p.set(0, 0, 0);
+            anchors[i].group.localToWorld(_p);
+            _p.project(camera);
+            el.style.left = `${(_p.x * 0.5 + 0.5) * vw}px`;
+            el.style.top = `${(-_p.y * 0.5 + 0.5) * vh}px`;
+          });
+          renderer.render(scene, camera);
+        });
       } catch (err) {
         navigator.mediaDevices.getUserMedia = origGUM;
         statusPill.textContent = 'Camera error (tap Log)';
