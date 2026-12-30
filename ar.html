@@ -1,857 +1,132 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=no">
-  <title>Chennai &amp; Pondicherry — Whole-Page Living Photo Book AR</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <!-- Three.js UMD (proven compatibility with 8th Wall XR8.Threejs.pipelineModule) -->
-  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" crossorigin="anonymous"></script>
-  <!-- Self-hosted 8th Wall Engine Binary (SLAM + Image Targets fusion) -->
-  <script src="external/xr/xr.js" async data-preload-chunks="slam"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Chennai &amp; Pondicherry — WebAR</title>
   <style>
-    *, *::before, *::after { box-sizing: border-box; }
-    html, body {
-      margin: 0; padding: 0; width: 100vw; height: 100dvh;
-      overflow: hidden; background: #0B1824;
-      font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #FBF6EE;
-      touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+    * {
+      box-sizing: border-box;
     }
-    #camerafeed {
-      position: fixed; inset: 0; width: 100vw; height: 100dvh;
-      display: block; z-index: 1; touch-action: none;
-    }
-    #ar-video { display: none; }
 
-    /* Upright 2D screen-space tap pills projected from each inactive slot */
-    #badge-layer { position: fixed; inset: 0; z-index: 8; pointer-events: none; overflow: hidden; }
-    .ar-badge-btn {
-      position: absolute; transform: translate(-50%, -50%); pointer-events: auto;
-      display: flex; align-items: center; gap: 5px; padding: 7px 13px;
-      border-radius: 99px; border: 2px solid #E8B03B;
-      background: rgba(19, 41, 61, 0.9); backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #FFFFFF; font: inherit; font-size: 0.8rem; font-weight: 800;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45); cursor: pointer;
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #000;
     }
-    .ar-badge-btn .tri { color: #E8B03B; font-size: 0.88rem; }
 
-    /* Clip buffering spinner */
-    #clip-spinner {
-      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
-      z-index: 14; pointer-events: none; display: none;
-      width: 44px; height: 44px; border-radius: 50%;
-      border: 4px solid rgba(251, 246, 238, 0.25); border-top-color: #E8B03B;
-      animation: spin 0.75s linear infinite;
+    #canvas {
+      position: fixed;
+      inset: 0;
+      display: block;
+      width: 100vw;
+      height: 100dvh;
     }
-    #clip-spinner.show { display: block; }
-    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
 
-    /* Play / pause center feedback toast */
-    #tap-toast {
-      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%) scale(0.9);
-      z-index: 15; pointer-events: none; opacity: 0;
-      width: 60px; height: 60px; border-radius: 50%;
-      background: rgba(19, 41, 61, 0.85); border: 2px solid #4AD3DC;
-      color: #FFFFFF; font-size: 1.4rem; font-weight: 800;
-      display: flex; align-items: center; justify-content: center;
-      transition: opacity 0.16s ease, transform 0.16s ease;
-    }
-    #tap-toast.show { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-
-    /* HUD */
-    #hud {
-      position: fixed; inset: 0; z-index: 10; pointer-events: none;
-      display: flex; flex-direction: column; justify-content: space-between;
-      padding:
-        max(8px, env(safe-area-inset-top))
-        max(10px, env(safe-area-inset-right))
-        max(10px, env(safe-area-inset-bottom))
-        max(10px, env(safe-area-inset-left));
-    }
-    #top-chrome { transition: opacity 0.35s ease; }
-    #top-chrome.dimmed { opacity: 0.4; }
-    .top-bar { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .right-chips { display: flex; gap: 5px; align-items: center; }
-    .pill {
-      pointer-events: auto; background: rgba(19, 41, 61, 0.82); backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #FBF6EE; text-decoration: none; border: 1px solid rgba(251, 246, 238, 0.24);
-      border-radius: 99px; padding: 5px 11px; font-size: 0.72rem; font-weight: 700;
-      cursor: pointer; white-space: nowrap; font-family: inherit; line-height: 1.2;
-    }
-    #debug-log {
-      pointer-events: auto; display: none; margin-top: 6px; max-height: 28vh; overflow-y: auto;
-      background: rgba(8, 18, 28, 0.92); border: 1px solid rgba(232, 176, 59, 0.55);
-      border-radius: 10px; padding: 8px 10px; font-family: ui-monospace, monospace;
-      font-size: 0.67rem; line-height: 1.38; color: #FDE7B4; white-space: pre-wrap;
-    }
-    #debug-log.open { display: block; }
-
-    /* Bottom controls & multi-slot chips */
-    #bottom-chrome { display: flex; flex-direction: column; gap: 6px; }
-    #tracked-chips { display: none; gap: 6px; overflow-x: auto; pointer-events: auto; scrollbar-width: none; }
-    #tracked-chips::-webkit-scrollbar { display: none; }
-    #tracked-chips.visible { display: flex; }
-    .t-chip {
-      flex-shrink: 0; border: 1px solid rgba(232, 176, 59, 0.7);
-      background: rgba(19, 41, 61, 0.88); backdrop-filter: blur(8px);
-      color: #FDE7B4; border-radius: 99px; padding: 6px 12px; font: inherit;
-      font-size: 0.74rem; font-weight: 800; cursor: pointer; white-space: nowrap;
-    }
-    .t-chip.playing { background: #186F7E; color: #FFFFFF; border-color: #4AD3DC; }
-    #controls-hud {
-      pointer-events: auto; background: rgba(19, 41, 61, 0.88); backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border: 1px solid rgba(232, 176, 59, 0.5); border-radius: 14px; padding: 8px 11px;
-      display: none; flex-direction: column; gap: 6px;
-    }
-    #controls-hud.visible { display: flex; }
-    #hud-title { font-size: 0.8rem; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .hud-row { display: flex; gap: 6px; align-items: center; flex-wrap: nowrap; }
-    .hud-btn {
-      border: none; border-radius: 99px; padding: 6px 12px; font: inherit;
-      font-size: 0.74rem; font-weight: 700; cursor: pointer; text-decoration: none; white-space: nowrap;
-    }
-    #mute-btn { background: #E8B03B; color: #13293D; }
-    #pause-btn { background: rgba(251, 246, 238, 0.22); color: #fff; }
-    #expand-btn { background: #186F7E; color: #fff; }
-
-    /* Subtle scan guide hint when no page is locked */
-    #scan-hint {
-      position: fixed; bottom: max(18px, env(safe-area-inset-bottom)); left: 50%;
-      transform: translateX(-50%); z-index: 9; pointer-events: none;
-      background: rgba(19, 41, 61, 0.74); backdrop-filter: blur(6px);
-      border: 1px solid rgba(251, 246, 238, 0.2); border-radius: 99px;
-      padding: 6px 14px; font-size: 0.74rem; font-weight: 600; color: #FDE7B4;
-      white-space: nowrap; display: none;
-    }
-    #scan-hint.show { display: block; }
-
-    /* Start Overlay */
-    #start-overlay {
-      pointer-events: auto; position: fixed; inset: 0; z-index: 20;
-      background: linear-gradient(155deg, rgba(19, 41, 61, 0.97), rgba(24, 111, 126, 0.95));
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center;
-      padding:
-        max(18px, env(safe-area-inset-top))
-        max(22px, env(safe-area-inset-right))
-        max(18px, env(safe-area-inset-bottom))
-        max(22px, env(safe-area-inset-left));
-    }
-    #start-overlay h1 {
-      font-family: 'Playfair Display', serif; font-style: italic;
-      font-size: clamp(1.55rem, 5vw, 2.15rem); margin: 0 0 8px; color: #E8B03B;
-    }
-    .book-pill {
-      display: inline-block; background: rgba(232, 176, 59, 0.18); border: 1px solid #E8B03B;
-      color: #FDE7B4; border-radius: 99px; padding: 4px 13px; font-size: 0.75rem; font-weight: 700; margin-bottom: 12px;
-    }
-    #start-overlay p {
-      max-width: 400px; font-size: 0.86rem; line-height: 1.48;
-      color: rgba(251, 246, 238, 0.92); margin: 0 0 18px;
-    }
-    #start-btn {
-      border: none; border-radius: 99px; padding: 14px 28px; cursor: pointer;
-      background: #D45B56; color: #fff; font: inherit; font-weight: 800; font-size: 0.96rem;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
-    }
-    #start-btn:disabled { opacity: 0.6; cursor: wait; }
-    #start-status { font-size: 0.78rem; color: #FDE7B4; font-weight: 600; margin-top: 12px; min-height: 1.2em; }
-    .attr-footer {
-      position: fixed; bottom: max(10px, env(safe-area-inset-bottom)); left: 50%;
-      transform: translateX(-50%); font-size: 0.66rem; color: rgba(251, 246, 238, 0.68);
+    #status {
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      background: rgba(0, 0, 0, 0.62);
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      pointer-events: none;
       white-space: nowrap;
     }
-    .attr-footer a { color: #FDE7B4; text-decoration: underline; }
 
-    /* Dedicated Landscape Cinema HUD */
-    @media (orientation: landscape) {
-      #hud {
-        padding:
-          max(6px, env(safe-area-inset-top))
-          max(10px, env(safe-area-inset-right))
-          max(6px, env(safe-area-inset-bottom))
-          max(10px, env(safe-area-inset-left));
-      }
-      .top-bar { height: 30px; }
-      .pill { padding: 4px 10px; font-size: 0.69rem; }
-      #status-pill { display: none; }
-      #debug-log { position: fixed; top: 42px; right: 12px; width: min(360px, 46vw); max-height: 55dvh; }
-      #bottom-chrome { flex-direction: row; justify-content: flex-end; align-items: center; gap: 6px; }
-      #controls-hud { flex-direction: row; align-items: center; padding: 3px 6px; border-radius: 99px; gap: 5px; }
-      #hud-title { display: none; }
-      .hud-btn { padding: 4px 10px; font-size: 0.69rem; }
-      .t-chip { padding: 4px 9px; font-size: 0.69rem; }
+    #back-btn {
+      position: fixed;
+      top: calc(env(safe-area-inset-top) + 12px);
+      left: calc(env(safe-area-inset-left) + 12px);
+      z-index: 3;
+      background: rgba(0, 0, 0, 0.62);
+      color: #fff;
+      text-decoration: none;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 20px;
+    }
+
+    #controls {
+      position: fixed;
+      bottom: calc(env(safe-area-inset-bottom) + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      max-width: 96vw;
+    }
+
+    #controls.show {
+      display: flex;
+    }
+
+    #chips {
+      display: none;
+      gap: 6px;
+      overflow-x: auto;
+      max-width: 96vw;
+    }
+
+    #chips.show {
+      display: flex;
+    }
+
+    .ar-btn {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.68);
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 20px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ar-btn.active {
+      background: #e8b03b;
+      color: #13293d;
+      border-color: #e8b03b;
+    }
+
+    #action-row {
+      display: flex;
+      gap: 8px;
     }
   </style>
 </head>
 <body>
-  <canvas id="camerafeed"></canvas>
-  <video id="ar-video" playsinline webkit-playsinline muted loop crossorigin="anonymous" preload="none"></video>
-  <div id="badge-layer"></div>
-  <div id="clip-spinner"></div>
-  <div id="tap-toast" aria-hidden="true">❚❚</div>
-  <div id="scan-hint">Point camera at any full printed page</div>
-
-  <div id="hud">
-    <div id="top-chrome">
-      <div class="top-bar">
-        <a class="pill" href="index.html">&#8592; Book</a>
-        <div class="right-chips">
-          <span class="pill" id="status-pill">22 Pages • 46 Videos</span>
-          <button class="pill" id="log-toggle" type="button">Log</button>
-        </div>
-      </div>
-      <div id="debug-log"></div>
-    </div>
-
-    <div id="bottom-chrome">
-      <div id="tracked-chips"></div>
-      <div id="controls-hud">
-        <div id="hud-title"></div>
-        <div class="hud-row">
-          <button class="hud-btn" id="mute-btn" type="button">Unmute</button>
-          <button class="hud-btn" id="pause-btn" type="button">Pause</button>
-          <a class="hud-btn" id="expand-btn" href="#">Open Full &#8594;</a>
-        </div>
-      </div>
+  <canvas id="canvas"></canvas>
+  <a id="back-btn" href="index.html">&#8592; Book</a>
+  <div id="status">Starting AR...</div>
+  <div id="controls">
+    <div id="chips"></div>
+    <div id="action-row">
+      <button id="mute-btn" class="ar-btn active" type="button">Unmute</button>
+      <button id="pause-btn" class="ar-btn" type="button">Pause</button>
     </div>
   </div>
 
-  <div id="start-overlay">
-    <h1>Chennai &amp; Pondicherry</h1>
-    <div class="book-pill">22 Full Pages &bull; 46 Living Videos &bull; 8th Wall SLAM</div>
-    <p>Frame any printed book page to bring every tagged photo alive automatically — zoom in on a single shot and SLAM keeps it locked smoothly.</p>
-    <button id="start-btn" type="button">Launch AR Camera</button>
-    <div id="start-status"></div>
-    <div class="attr-footer">Powered by 8th Wall Engine (Niantic Spatial, Inc.) &middot; <a href="NOTICE.txt">License Notice</a></div>
-  </div>
-
-  <script>
-    (() => {
-      const IS_ANDROID = /Android/i.test(navigator.userAgent);
-      const canvas = document.getElementById('camerafeed');
-      const arVideo = document.getElementById('ar-video');
-      const statusPill = document.getElementById('status-pill');
-      const startOverlay = document.getElementById('start-overlay');
-      const startBtn = document.getElementById('start-btn');
-      const startStatus = document.getElementById('start-status');
-      const logBox = document.getElementById('debug-log');
-      const topChrome = document.getElementById('top-chrome');
-      const controlsHud = document.getElementById('controls-hud');
-      const badgeLayer = document.getElementById('badge-layer');
-      const clipSpinner = document.getElementById('clip-spinner');
-      const tapToast = document.getElementById('tap-toast');
-      const chipsBox = document.getElementById('tracked-chips');
-      const scanHint = document.getElementById('scan-hint');
-      const muteBtn = document.getElementById('mute-btn');
-      const pauseBtn = document.getElementById('pause-btn');
-      const expandBtn = document.getElementById('expand-btn');
-      const hudTitle = document.getElementById('hud-title');
-
-      let started = false;
-      let soundOn = false;
-      let activePageName = null;
-      let activeClipId = null;
-      let activeSlotObj = null;
-      let fadeTimer = null;
-      let toastTimer = null;
-      let fadeRaf = null;
-      let rvfcHandle = null;
-
-      const arBlobCache = new Map();
-      const prefetching = new Set();
-      const pageMap = new Map();        // target_name -> { page, group, slots: [] }
-      const visiblePages = new Set();   // target_name
-      const badgeEls = new Map();       // clip_id -> HTMLButtonElement
-
-      function logStep(msg) {
-        const line = `[${new Date().toLocaleTimeString()}] ${msg}`;
-        console.log(line);
-        logBox.textContent += (logBox.textContent ? '\n' : '') + line;
-        logBox.scrollTop = logBox.scrollHeight;
-      }
-
-      window.onerror = (msg, src, line) => {
-        logStep(`ERROR: ${msg} (${src}:${line})`);
-        statusPill.textContent = 'Error (tap Log)';
-        logBox.classList.add('open');
-      };
-      window.addEventListener('unhandledrejection', (ev) => {
-        const reason = ev.reason && ev.reason.message ? ev.reason.message : ev.reason;
-        logStep(`REJECT: ${reason}`);
-      });
-
-      function ytUrlForDevice(rawUrl) {
-        if (!rawUrl) return '';
-        const m = rawUrl.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/) || rawUrl.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
-        if (m && IS_ANDROID) {
-          const fb = encodeURIComponent(`https://youtu.be/${m[1]}`);
-          return `intent://youtu.be/${m[1]}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${fb};end`;
-        }
-        return rawUrl;
-      }
-
-      function showToast(sym) {
-        tapToast.textContent = sym;
-        tapToast.classList.add('show');
-        if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => tapToast.classList.remove('show'), 460);
-      }
-
-      function scheduleChromeFade() {
-        topChrome.classList.remove('dimmed');
-        if (fadeTimer) clearTimeout(fadeTimer);
-        if (window.matchMedia('(orientation: landscape)').matches && started) {
-          fadeTimer = setTimeout(() => topChrome.classList.add('dimmed'), 3200);
-        }
-      }
-
-      document.getElementById('log-toggle').addEventListener('click', () => logBox.classList.toggle('open'));
-      muteBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        soundOn = !soundOn;
-        arVideo.muted = !soundOn;
-        muteBtn.textContent = soundOn ? 'Mute' : 'Unmute';
-      });
-      pauseBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        togglePlayPause();
-      });
-
-      function togglePlayPause() {
-        if (!soundOn) {
-          soundOn = true;
-          arVideo.muted = false;
-          muteBtn.textContent = 'Mute';
-        }
-        if (arVideo.paused) {
-          arVideo.play().catch(() => {});
-          pauseBtn.textContent = 'Pause';
-          showToast('▶');
-        } else {
-          arVideo.pause();
-          pauseBtn.textContent = 'Play';
-          showToast('❚❚');
-        }
-        scheduleChromeFade();
-      }
-
-      function prefetchClip(url) {
-        if (!url || arBlobCache.has(url) || prefetching.has(url)) return;
-        prefetching.add(url);
-        fetch(url)
-          .then(r => (r.ok ? r.blob() : null))
-          .then(b => { if (b) arBlobCache.set(url, URL.createObjectURL(b)); })
-          .catch(() => {})
-          .finally(() => prefetching.delete(url));
-      }
-
-      function makeRoundedAlphaMap() {
-        const s = 256, r = Math.round(s * 0.03);
-        const cv = document.createElement('canvas');
-        cv.width = s; cv.height = s;
-        const ctx = cv.getContext('2d');
-        ctx.fillStyle = '#000'; ctx.fillRect(0, 0, s, s);
-        ctx.fillStyle = '#FFF';
-        ctx.beginPath();
-        ctx.moveTo(r, 0);
-        ctx.arcTo(s, 0, s, s, r); ctx.arcTo(s, s, 0, s, r);
-        ctx.arcTo(0, s, 0, 0, r); ctx.arcTo(0, 0, s, 0, r);
-        ctx.closePath(); ctx.fill();
-        const t = new THREE.CanvasTexture(cv);
-        t.generateMipmaps = false;
-        t.minFilter = THREE.LinearFilter;
-        t.magFilter = THREE.LinearFilter;
-        return t;
-      }
-
-      function waitForXR8(timeoutMs = 15000) {
-        if (window.XR8) return Promise.resolve(window.XR8);
-        return new Promise((resolve, reject) => {
-          const t = setTimeout(() => reject(new Error('8th Wall xr.js load timed out')), timeoutMs);
-          window.addEventListener('xrloaded', () => {
-            clearTimeout(t);
-            resolve(window.XR8);
-          }, { once: true });
-        });
-      }
-
-      function buildPageTrackerModule(pagesData) {
-        let videoTexture = null;
-        let videoMat = null;
-        let sharedPlane = null;
-        let cameraRef = null;
-        let raycaster = null;
-        const tmpVec = new THREE.Vector3();
-        const ndc = new THREE.Vector2();
-
-        function fadeOpacity(toVal, ms = 160) {
-          if (fadeRaf) cancelAnimationFrame(fadeRaf);
-          if (!videoMat) return;
-          if (ms <= 0) { videoMat.opacity = toVal; return; }
-          const fromVal = videoMat.opacity, t0 = performance.now();
-          const tick = (now) => {
-            const p = Math.min(1, (now - t0) / ms);
-            videoMat.opacity = fromVal + (toVal - fromVal) * p;
-            if (p < 1) fadeRaf = requestAnimationFrame(tick);
-            else fadeRaf = null;
-          };
-          fadeRaf = requestAnimationFrame(tick);
-        }
-
-        function updateUVCrop(slotAspect) {
-          if (!videoTexture) return;
-          const vw = arVideo.videoWidth, vh = arVideo.videoHeight;
-          if (!vw || !vh || !slotAspect) return;
-          const va = vw / vh;
-          const rx = va > slotAspect ? slotAspect / va : 1;
-          const ry = va > slotAspect ? 1 : va / slotAspect;
-          videoTexture.repeat.set(rx, ry);
-          videoTexture.offset.set((1 - rx) / 2, (1 - ry) / 2);
-          videoTexture.needsUpdate = true;
-        }
-
-        function revealWhenFrameReady() {
-          if (rvfcHandle && typeof arVideo.cancelVideoFrameCallback === 'function') {
-            arVideo.cancelVideoFrameCallback(rvfcHandle);
-            rvfcHandle = null;
-          }
-          const reveal = () => {
-            if (!activeSlotObj) return;
-            clipSpinner.classList.remove('show');
-            updateUVCrop(activeSlotObj.aspect);
-            if (sharedPlane) sharedPlane.visible = true;
-            fadeOpacity(1, 160);
-          };
-          if (arVideo.readyState >= 3 && !arVideo.paused) {
-            reveal();
-          } else if (typeof arVideo.requestVideoFrameCallback === 'function') {
-            rvfcHandle = arVideo.requestVideoFrameCallback(() => {
-              rvfcHandle = null;
-              reveal();
-            });
-          } else {
-            arVideo.addEventListener('playing', reveal, { once: true });
-          }
-        }
-
-        arVideo.addEventListener('loadedmetadata', () => {
-          if (activeSlotObj) updateUVCrop(activeSlotObj.aspect);
-        });
-        arVideo.addEventListener('playing', () => {
-          if (activeSlotObj) {
-            clipSpinner.classList.remove('show');
-            updateUVCrop(activeSlotObj.aspect);
-            if (sharedPlane) sharedPlane.visible = true;
-            fadeOpacity(1, 160);
-          }
-        });
-
-        function clearBadgesForPage(exceptPageName = null) {
-          for (const [cid, el] of badgeEls.entries()) {
-            if (exceptPageName && el.dataset.page === exceptPageName) continue;
-            el.remove();
-            badgeEls.delete(cid);
-          }
-        }
-
-        function ensureBadge(pageEntry, slot) {
-          const cid = slot.tile.clip_id;
-          if (badgeEls.has(cid)) return badgeEls.get(cid);
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'ar-badge-btn';
-          btn.dataset.page = pageEntry.page.target_name;
-          btn.innerHTML = `<span class="tri">&#9654;</span><span>${slot.tile.badge_char || slot.tile.badge_num}${slot.tile.is_360 ? ' 360°' : ''}</span>`;
-          btn.addEventListener('click', (ev) => {
-            ev.stopPropagation();
-            activateSlot(pageEntry, slot, true);
-          });
-          badgeLayer.appendChild(btn);
-          badgeEls.set(cid, btn);
-          return btn;
-        }
-
-        function refreshChips() {
-          chipsBox.innerHTML = '';
-          const entry = activePageName ? pageMap.get(activePageName) : null;
-          if (!entry || entry.slots.length < 2) {
-            chipsBox.classList.remove('visible');
-            return;
-          }
-          chipsBox.classList.add('visible');
-          entry.slots.forEach((slot) => {
-            const t = slot.tile;
-            const isAct = activeClipId === t.clip_id;
-            const b = document.createElement('button');
-            b.type = 'button';
-            b.className = 't-chip' + (isAct ? ' playing' : '');
-            b.textContent = `${isAct ? '❚❚\u00A0' : '▶\u00A0'}${t.badge_char || t.badge_num}${t.is_360 ? ' 360°' : ''}`;
-            b.addEventListener('click', (ev) => {
-              ev.stopPropagation();
-              if (isAct) togglePlayPause();
-              else activateSlot(entry, slot, true);
-            });
-            chipsBox.appendChild(b);
-          });
-        }
-
-        function activateSlot(pageEntry, slot, unmuteOnTap) {
-          const t = slot.tile;
-          activePageName = pageEntry.page.target_name;
-          activeClipId = t.clip_id;
-          activeSlotObj = slot;
-
-          // Reparent the ONE shared video plane cleanly into this slot's exact transform
-          fadeOpacity(0, 0);
-          sharedPlane.visible = true;
-          slot.holder.add(sharedPlane);
-          sharedPlane.position.set(0, 0, 0.002);
-          clipSpinner.classList.add('show');
-
-          const rawUrl = t.ar_video_url;
-          const playUrl = arBlobCache.get(rawUrl) || rawUrl;
-          if (arVideo.getAttribute('src') !== playUrl) {
-            arVideo.pause();
-            arVideo.setAttribute('src', playUrl);
-            arVideo.load();
-          } else if (arVideo.readyState >= 1) {
-            updateUVCrop(slot.aspect);
-          }
-
-          if (unmuteOnTap) {
-            soundOn = true;
-            muteBtn.textContent = 'Mute';
-          }
-          arVideo.muted = !soundOn;
-          pauseBtn.textContent = 'Pause';
-          arVideo.play().catch(err => logStep(`Play err: ${err.message}`));
-          revealWhenFrameReady();
-
-          hudTitle.textContent = `p.${pageEntry.page.page_num} ${t.badge_char || ''} ${t.caption || 'Living Photo'}`;
-          if (t.youtube_url) {
-            expandBtn.href = ytUrlForDevice(t.youtube_url);
-            expandBtn.target = IS_ANDROID ? '_self' : '_blank';
-            expandBtn.rel = 'noopener';
-            expandBtn.textContent = t.is_360 ? 'YouTube 360° →' : 'Full Video →';
-          } else {
-            expandBtn.href = t.full_page_url;
-            expandBtn.removeAttribute('target');
-            expandBtn.textContent = t.is_360 ? 'Open 360° →' : 'Fullscreen →';
-          }
-
-          controlsHud.classList.add('visible');
-          scanHint.classList.remove('show');
-          refreshChips();
-          scheduleChromeFade();
-          logStep(`PLAY p.${pageEntry.page.page_num} ${t.badge_char || t.badge_num} ${t.clip_id}`);
-        }
-
-        function layoutPageSlots(entry, sw, sh) {
-          entry.sw = sw;
-          entry.sh = sh;
-          entry.slots.forEach((slot) => {
-            const t = slot.tile;
-            const lx = ((t.tx + t.tw / 2) - 0.5) * sw;
-            const ly = (0.5 - (t.ty + t.th / 2)) * sh;
-            const lw = t.tw * sw;
-            const lh = t.th * sh;
-            slot.aspect = lw / Math.max(1e-5, lh);
-            slot.holder.position.set(lx, ly, 0.001);
-            slot.holder.scale.set(lw, lh, 1);
-            slot.border.visible = (activeClipId !== t.clip_id);
-          });
-        }
-
-        function onTargetPose(detail, isFound) {
-          const entry = pageMap.get(detail.name);
-          if (!entry) return;
-          const sw = detail.scaledWidth || 1.0;
-          const sh = detail.scaledHeight || (1.0 / (entry.page.tracked_aspect || 1.3333));
-
-          entry.group.position.copy(detail.position);
-          entry.group.quaternion.copy(detail.rotation);
-          entry.group.scale.set(detail.scale, detail.scale, detail.scale);
-          entry.group.visible = true;
-          layoutPageSlots(entry, sw, sh);
-
-          if (isFound) {
-            visiblePages.add(detail.name);
-            statusPill.textContent = `Page ${entry.page.page_num} Locked`;
-            logStep(`FOUND ${detail.name} (${entry.slots.length} clips, ${sw.toFixed(2)}x${sh.toFixed(2)})`);
-            // Gently prefetch all sibling clips on this page
-            entry.slots.forEach((s) => prefetchClip(s.tile.ar_video_url));
-            // Auto-play slot 1 muted if nothing is playing on a visible page
-            if (!activePageName || !visiblePages.has(activePageName)) {
-              activateSlot(entry, entry.slots[0], false);
-            }
-          }
-        }
-
-        function onTargetLost(detail) {
-          const entry = pageMap.get(detail.name);
-          if (!entry) return;
-          entry.group.visible = false;
-          visiblePages.delete(detail.name);
-          entry.slots.forEach((s) => {
-            const b = badgeEls.get(s.tile.clip_id);
-            if (b) { b.remove(); badgeEls.delete(s.tile.clip_id); }
-          });
-          logStep(`LOST ${detail.name}`);
-
-          if (activePageName === detail.name) {
-            fadeOpacity(0, 0);
-            if (sharedPlane) sharedPlane.visible = false;
-            clipSpinner.classList.remove('show');
-            arVideo.pause();
-            activePageName = null;
-            activeClipId = null;
-            activeSlotObj = null;
-
-            const nextName = visiblePages.values().next().value;
-            if (nextName && pageMap.has(nextName)) {
-              const nextEntry = pageMap.get(nextName);
-              activateSlot(nextEntry, nextEntry.slots[0], false);
-            } else {
-              controlsHud.classList.remove('visible');
-              chipsBox.classList.remove('visible');
-              scanHint.classList.add('show');
-              statusPill.textContent = 'Scanning 22 Pages';
-            }
-          }
-        }
-
-        function handleCanvasTap(ev) {
-          if (!cameraRef || visiblePages.size === 0) return;
-          const rect = canvas.getBoundingClientRect();
-          const cx = ev.clientX - rect.left;
-          const cy = ev.clientY - rect.top;
-          ndc.x = (cx / rect.width) * 2 - 1;
-          ndc.y = -(cy / rect.height) * 2 + 1;
-
-          // 1. Check Three.js raycaster against visible slot hit planes
-          const hitMeshes = [];
-          const meshToTarget = new Map();
-          visiblePages.forEach((pname) => {
-            const entry = pageMap.get(pname);
-            if (!entry || !entry.group.visible) return;
-            entry.slots.forEach((slot) => {
-              hitMeshes.push(slot.hitPlane);
-              meshToTarget.set(slot.hitPlane, { entry, slot });
-            });
-          });
-          raycaster.setFromCamera(ndc, cameraRef);
-          const hits = raycaster.intersectObjects(hitMeshes, false);
-          if (hits.length > 0) {
-            const hit = meshToTarget.get(hits[0].object);
-            if (hit) {
-              if (activeClipId === hit.slot.tile.clip_id) togglePlayPause();
-              else activateSlot(hit.entry, hit.slot, true);
-              return;
-            }
-          }
-
-          // 2. Fallback: 2D projected bounding box check for generous mobile tap target
-          let hitFallback = null;
-          visiblePages.forEach((pname) => {
-            if (hitFallback) return;
-            const entry = pageMap.get(pname);
-            if (!entry || !entry.group.visible) return;
-            entry.slots.forEach((slot) => {
-              if (hitFallback) return;
-              const corners = [[-0.5,-0.5],[0.5,-0.5],[0.5,0.5],[-0.5,0.5]].map(([x, y]) => {
-                tmpVec.set(x, y, 0);
-                slot.holder.localToWorld(tmpVec);
-                tmpVec.project(cameraRef);
-                return [(tmpVec.x * 0.5 + 0.5) * rect.width, (-tmpVec.y * 0.5 + 0.5) * rect.height];
-              });
-              const xs = corners.map(p => p[0]), ys = corners.map(p => p[1]);
-              if (cx >= Math.min(...xs) - 10 && cx <= Math.max(...xs) + 10 && cy >= Math.min(...ys) - 10 && cy <= Math.max(...ys) + 10) {
-                hitFallback = { entry, slot };
-              }
-            });
-          });
-          if (hitFallback) {
-            if (activeClipId === hitFallback.slot.tile.clip_id) togglePlayPause();
-            else activateSlot(hitFallback.entry, hitFallback.slot, true);
-          } else {
-            scheduleChromeFade();
-          }
-        }
-
-        return {
-          name: 'photobook-whole-page-tracker',
-          onStart: ({ canvasWidth, canvasHeight }) => {
-            const { scene, camera, renderer } = XR8.Threejs.xrScene();
-            cameraRef = camera;
-            raycaster = new THREE.Raycaster();
-
-            // Keep renderer crisp & fast on high-DPI mobile screens
-            if (renderer) {
-              renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
-              if ('outputColorSpace' in renderer) renderer.outputColorSpace = THREE.SRGBColorSpace;
-              else renderer.outputEncoding = THREE.sRGBEncoding;
-            }
-
-            // Single shared VideoTexture & single shared video plane (1.01x subtle overscan + rounded alpha)
-            videoTexture = new THREE.VideoTexture(arVideo);
-            if ('colorSpace' in videoTexture) videoTexture.colorSpace = THREE.SRGBColorSpace;
-            else videoTexture.encoding = THREE.sRGBEncoding;
-            videoTexture.generateMipmaps = false;
-            videoTexture.minFilter = THREE.LinearFilter;
-            videoTexture.magFilter = THREE.LinearFilter;
-
-            videoMat = new THREE.MeshBasicMaterial({
-              map: videoTexture,
-              alphaMap: makeRoundedAlphaMap(),
-              transparent: true,
-              opacity: 0,
-              toneMapped: false,
-              depthWrite: false,
-            });
-            sharedPlane = new THREE.Mesh(new THREE.PlaneGeometry(1.01, 1.01), videoMat);
-            sharedPlane.visible = false;
-
-            const borderPts = [
-              new THREE.Vector3(-0.5, -0.5, 0.003),
-              new THREE.Vector3( 0.5, -0.5, 0.003),
-              new THREE.Vector3( 0.5,  0.5, 0.003),
-              new THREE.Vector3(-0.5,  0.5, 0.003),
-            ];
-            const borderGeom = new THREE.BufferGeometry().setFromPoints(borderPts);
-            const borderMat = new THREE.LineBasicMaterial({ color: 0xE8B03B, transparent: true, opacity: 0.72 });
-            const hitMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
-            const hitGeom = new THREE.PlaneGeometry(1, 1);
-
-            // Build one rigid THREE.Group per tracked A4 page with exact child video slots
-            pagesData.forEach((page) => {
-              const group = new THREE.Group();
-              group.visible = false;
-              scene.add(group);
-              const slots = page.tiles.map((tile) => {
-                const holder = new THREE.Group();
-                const hitPlane = new THREE.Mesh(hitGeom, hitMat);
-                const border = new THREE.LineLoop(borderGeom, borderMat);
-                holder.add(hitPlane);
-                holder.add(border);
-                group.add(holder);
-                return { tile, holder, hitPlane, border, aspect: 1.5 };
-              });
-              pageMap.set(page.target_name, { page, group, slots, sw: 1, sh: 0.75 });
-            });
-
-            // Sync camera pose before first frame
-            XR8.XrController.updateCameraProjectionMatrix({
-              origin: camera.position,
-              facing: camera.quaternion,
-            });
-            canvas.addEventListener('click', handleCanvasTap);
-            scanHint.classList.add('show');
-            statusPill.textContent = `Scanning ${pagesData.length} Pages`;
-            logStep(`Started 8th Wall SLAM + ${pagesData.length} pages (${canvasWidth}x${canvasHeight})`);
-          },
-          onUpdate: () => {
-            if (!cameraRef) return;
-            const vw = window.innerWidth, vh = window.innerHeight;
-            const activeIds = new Set();
-
-            visiblePages.forEach((pname) => {
-              const entry = pageMap.get(pname);
-              if (!entry || !entry.group.visible) return;
-              entry.slots.forEach((slot) => {
-                const cid = slot.tile.clip_id;
-                const isAct = (cid === activeClipId);
-                slot.border.visible = !isAct;
-                if (isAct) return;
-                activeIds.add(cid);
-                const el = ensureBadge(entry, slot);
-                tmpVec.set(0, 0, 0);
-                slot.holder.localToWorld(tmpVec);
-                tmpVec.project(cameraRef);
-                if (tmpVec.z > 1) { el.style.display = 'none'; return; }
-                el.style.display = 'flex';
-                el.style.left = `${(tmpVec.x * 0.5 + 0.5) * vw}px`;
-                el.style.top = `${(-tmpVec.y * 0.5 + 0.5) * vh}px`;
-              });
-            });
-
-            // Prune badges no longer visible
-            for (const [cid, el] of badgeEls.entries()) {
-              if (!activeIds.has(cid)) {
-                el.remove();
-                badgeEls.delete(cid);
-              }
-            }
-          },
-          listeners: [
-            { event: 'reality.imagefound', process: ({ detail }) => onTargetPose(detail, true) },
-            { event: 'reality.imageupdated', process: ({ detail }) => onTargetPose(detail, false) },
-            { event: 'reality.imagelost', process: ({ detail }) => onTargetLost(detail) },
-          ],
-        };
-      }
-
-      startBtn.addEventListener('click', async () => {
-        if (started) return;
-        if (!window.isSecureContext) {
-          startStatus.textContent = 'Camera requires HTTPS (open in Chrome / Safari).';
-          logStep('ERROR: Not a secure context (HTTPS required).');
-          logBox.classList.add('open');
-          return;
-        }
-        startBtn.disabled = true;
-        startStatus.textContent = 'Loading 22 page targets…';
-
-        // Unlock single recycled <video> inside the tap gesture
-        arVideo.muted = true;
-        arVideo.play().then(() => arVideo.pause()).catch(() => {});
-
-        try {
-          const [res, XR8] = await Promise.all([
-            fetch('data/page_targets.json'),
-            waitForXR8(15000),
-          ]);
-          if (!res.ok) throw new Error(`HTTP ${res.status} loading data/page_targets.json`);
-          const pageData = await res.json();
-          logStep(`Loaded ${pageData.imageTargetData.length} PLANAR targets & ${pageData.pages.reduce((a, p) => a + p.tiles.length, 0)} video slots`);
-
-          XR8.XrController.configure({
-            disableWorldTracking: false,
-            imageTargetData: pageData.imageTargetData,
-          });
-
-          XR8.addCameraPipelineModules([
-            XR8.GlTextureRenderer.pipelineModule(),
-            XR8.Threejs.pipelineModule(),
-            XR8.XrController.pipelineModule(),
-            XR8.FullWindowCanvas.pipelineModule(),
-            buildPageTrackerModule(pageData.pages),
-          ]);
-
-          startStatus.textContent = 'Starting camera & SLAM…';
-          XR8.run({
-            canvas,
-            allowedDevices: XR8.XrConfig.device().ANY,
-          });
-          started = true;
-          startOverlay.style.display = 'none';
-        } catch (err) {
-          startBtn.disabled = false;
-          startStatus.textContent = `Error: ${err.message}`;
-          logStep(`START ERROR: ${err.message}`);
-          logBox.classList.add('open');
-        }
-      });
-
-      window.addEventListener('orientationchange', () => setTimeout(scheduleChromeFade, 300));
-      window.addEventListener('resize', () => {
-        if (!window.matchMedia('(orientation: landscape)').matches) topChrome.classList.remove('dimmed');
-      });
-    })();
-  </script>
+  <!-- "slam" is the compatibility name that loads the local xr-tracking.js chunk. -->
+  <script>window.AR_ASSET_PREFIX = '';</script>
+  <script src="external/xr/xr.js" async data-preload-chunks="slam"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+  <script src="ar_clean/js/app.js"></script>
 </body>
 </html>
