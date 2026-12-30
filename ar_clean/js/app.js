@@ -1,48 +1,67 @@
-// Base: TakashiYoshinaga/8thwall-template (MIT) + 8thwall/web examples/threejs/flyer VideoTexture pattern.
-// Asset prefix allows running identically from ar_clean/index.html ('../') or root ar.html ('').
+// Page-Scoped Single-Target 8th Wall AR (TakashiYoshinaga/8thwall-template + 8thwall/web flyer math)
+// Loads STRICTLY 1 target JSON per URL (?p=<page_num>) — zero batch cycling, zero target-cap drops.
 const ASSET_PREFIX = window.AR_ASSET_PREFIX !== undefined ? window.AR_ASSET_PREFIX : '../'
 const TARGETS_BUNDLE = `${ASSET_PREFIX}data/page_targets.json`
-const IS_DEBUG = new URLSearchParams(window.location.search).get('debug') === '1'
+const PARAMS = new URLSearchParams(window.location.search)
+const IS_DEBUG = PARAMS.get('debug') === '1'
 const IS_ANDROID = /Android/i.test(navigator.userAgent)
-const BATCH_INTERVAL_MS = 1400
 
 ;(function () {
   const statusEl = document.getElementById('status')
   const debugEl = document.getElementById('debug-line')
+  const loadingEl = document.getElementById('loading-pill')
   const canvas = document.getElementById('canvas')
   const controlsEl = document.getElementById('controls')
   const chipsEl = document.getElementById('chips')
   const muteBtn = document.getElementById('mute-btn')
   const pauseBtn = document.getElementById('pause-btn')
   const openBtn = document.getElementById('open-btn')
+  const prevBtn = document.getElementById('prev-btn')
+  const nextBtn = document.getElementById('next-btn')
+  const pageLabelBtn = document.getElementById('page-label-btn')
+  const pageMenu = document.getElementById('page-menu')
 
   if (IS_DEBUG && debugEl) debugEl.classList.add('show')
 
-  const pageMap = new Map() // target_name -> {page, group, targetBox, slots: [], sw, sh, lastScale}
+  let pageInfo = null
+  let pageGroup = null
+  let targetBox = null
+  let slots = []         // [{tile, holder, hitPlane, wire, posX, posY, planeW, planeH, aspect}]
+  let baseW = 1.0
+  let baseH = 0.75
+  let slotsSized = false
+  let lastScale = 1.0
+  let scanCount = 0
+  let trackStatus = 'init'
+
   let video = null
   let texture = null
   let videoObj = null
   let cameraRef = null
   let raycaster = null
-  let activePage = null
   let activeClipId = null
   let activeAspect = 1.5
   let isMuted = true
+  let lostTimer = null
+  let rvfcHandle = null
+  const arBlobCache = new Map()
+  const prefetching = new Set()
 
-  // 3 preloaded batches of <= 10 targets (8th Wall disableWorldTracking: true cap is 10 active targets)
-  let batches = []
-  let batchIdx = 0
-  let batchTimer = null
-  let lastScanCount = 0
+  function pageHref(pnum) {
+    return `${window.location.pathname}?p=${pnum}${IS_DEBUG ? '&debug=1' : ''}`
+  }
 
-  function setDebug(text) {
-    if (IS_DEBUG && debugEl) debugEl.textContent = text
+  function setDebug() {
+    if (!IS_DEBUG || !debugEl || !pageInfo) return
+    debugEl.textContent = `Page ${pageInfo.page_num} | scanning: ${scanCount} | ${trackStatus} | ${baseW.toFixed(3)}x${baseH.toFixed(3)} | scale=${lastScale.toFixed(3)}`
   }
 
   function showError(error) {
     const message = error && error.message ? error.message : String(error)
     console.error(error)
     statusEl.textContent = `Error: ${message}`
+    trackStatus = 'error'
+    setDebug()
   }
 
   function ytUrlForDevice(rawUrl) {
@@ -53,6 +72,16 @@ const BATCH_INTERVAL_MS = 1400
       return `intent://youtu.be/${m[1]}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${fb};end`
     }
     return rawUrl
+  }
+
+  function prefetchClip(url) {
+    if (!url || arBlobCache.has(url) || prefetching.has(url)) return
+    prefetching.add(url)
+    fetch(url)
+      .then((r) => (r.ok ? r.blob() : null))
+      .then((b) => { if (b) arBlobCache.set(url, URL.createObjectURL(b)) })
+      .catch(() => {})
+      .finally(() => prefetching.delete(url))
   }
 
   function updateUVCrop() {
@@ -73,61 +102,53 @@ const BATCH_INTERVAL_MS = 1400
       new THREE.Vector3(-0.5,  0.5, z),
     ]
     const geom = new THREE.BufferGeometry().setFromPoints(pts)
-    const mat = new THREE.LineBasicMaterial({color})
-    return new THREE.LineLoop(geom, mat)
+    return new THREE.LineLoop(geom, new THREE.LineBasicMaterial({color}))
   }
 
-  function renderChips(entry) {
-    chipsEl.innerHTML = ''
-    if (!entry || entry.page.tiles.length < 2) {
-      chipsEl.classList.remove('show')
-      return
+  // Size child slots ONCE in xrimagescanning base units (zero double-scaling!)
+  function sizeSlotsOnce(bw, bh) {
+    baseW = bw
+    baseH = bh
+    if (targetBox) {
+      targetBox.scale.set(baseW, baseH, 1)
+      targetBox.visible = IS_DEBUG
     }
-    chipsEl.classList.add('show')
-    entry.page.tiles.forEach((tile) => {
-      const btn = document.createElement('button')
-      btn.type = 'button'
-      btn.className = 'ar-btn' + (tile.clip_id === activeClipId ? ' active' : '')
-      btn.textContent = `▶ ${tile.badge_num}`
-      btn.addEventListener('click', (e) => {
-        e.stopPropagation()
-        activateTile(entry, tile, true)
-      })
-      chipsEl.appendChild(btn)
-    })
-  }
-
-  // Planar target coordinate math (verified directly against external/xr/xr-tracking.js):
-  //   detail.scaledWidth  = isRotated ? 1 : width/height   (constant 1.0 for A4 landscape)
-  //   detail.scaledHeight = isRotated ? width/height : 1   (constant 0.75 for 4:3 crop)
-  //   detail.scale        = Math.max(widthInMeters, heightInMeters)
-  // Placing entry.group.scale = detail.scale and children in [-scaledWidth/2..+scaledWidth/2] x
-  // [-scaledHeight/2..+scaledHeight/2] is single-scaled (world size = scaledDim * detail.scale).
-  function computeSlotTransform(tile, sw, sh) {
-    const cx = tile.tx + tile.tw / 2
-    const cy = tile.ty + tile.th / 2
-    return {
-      posX: (cx - 0.5) * sw,
-      posY: (0.5 - cy) * sh, // +Y points UP toward top of page
-      meshW: tile.tw * sw,
-      meshH: tile.th * sh,
-    }
-  }
-
-  function layoutEntrySlots(entry, sw, sh) {
-    entry.sw = sw
-    entry.sh = sh
-    if (entry.targetBox) {
-      entry.targetBox.scale.set(sw, sh, 1)
-      entry.targetBox.visible = IS_DEBUG
-    }
-    entry.slots.forEach((slot) => {
-      const tf = computeSlotTransform(slot.tile, sw, sh)
-      slot.holder.position.set(tf.posX, tf.posY, 0.001)
-      slot.holder.scale.set(tf.meshW, tf.meshH, 1)
-      slot.tf = tf
+    slots.forEach((slot) => {
+      const t = slot.tile
+      slot.planeW = t.tw * baseW * 1.015
+      slot.planeH = t.th * baseH * 1.015
+      slot.posX = ((t.tx + t.tw / 2) - 0.5) * baseW
+      slot.posY = (0.5 - (t.ty + t.th / 2)) * baseH
+      slot.aspect = (t.tw * baseW) / Math.max(1e-5, t.th * baseH)
+      slot.holder.position.set(slot.posX, slot.posY, 0.001)
+      slot.holder.scale.set(slot.planeW, slot.planeH, 1)
       if (slot.wire) slot.wire.visible = IS_DEBUG
     })
+    slotsSized = true
+    setDebug()
+  }
+
+  function revealWhenFrameReady() {
+    if (rvfcHandle && typeof video.cancelVideoFrameCallback === 'function') {
+      video.cancelVideoFrameCallback(rvfcHandle)
+      rvfcHandle = null
+    }
+    const reveal = () => {
+      if (!activeClipId || !videoObj) return
+      if (loadingEl) loadingEl.classList.remove('show')
+      updateUVCrop()
+      videoObj.visible = true
+    }
+    if (video.readyState >= 3 && !video.paused) {
+      reveal()
+    } else if (typeof video.requestVideoFrameCallback === 'function') {
+      rvfcHandle = video.requestVideoFrameCallback(() => {
+        rvfcHandle = null
+        reveal()
+      })
+    } else {
+      video.addEventListener('playing', reveal, {once: true})
+    }
   }
 
   function updateOpenButton(tile) {
@@ -149,25 +170,44 @@ const BATCH_INTERVAL_MS = 1400
     }
   }
 
-  function activateTile(entry, tile, unmute) {
-    if (!video || !videoObj) return
-    activePage = entry.page.target_name
+  function renderChips() {
+    chipsEl.innerHTML = ''
+    if (!slots || slots.length < 2) {
+      chipsEl.classList.remove('show')
+      return
+    }
+    chipsEl.classList.add('show')
+    slots.forEach((slot) => {
+      const btn = document.createElement('button')
+      btn.type = 'button'
+      btn.className = 'ar-btn' + (slot.tile.clip_id === activeClipId ? ' active' : '')
+      btn.textContent = `▶ ${slot.tile.badge_num}`
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation()
+        activateSlot(slot, true)
+      })
+      chipsEl.appendChild(btn)
+    })
+  }
+
+  function activateSlot(slot, unmute) {
+    if (!video || !videoObj || !pageGroup || !slot) return
+    const tile = slot.tile
     activeClipId = tile.clip_id
+    activeAspect = slot.aspect
 
-    const sw = entry.sw || 1
-    const sh = entry.sh || (1 / (entry.page.tracked_aspect || 1.3333))
-    const tf = computeSlotTransform(tile, sw, sh)
-    activeAspect = tf.meshW / Math.max(1e-5, tf.meshH)
+    // Attach single shared VideoTexture mesh cleanly to this slot's exact transform
+    pageGroup.add(videoObj)
+    videoObj.position.set(slot.posX, slot.posY, 0.002)
+    videoObj.scale.set(slot.planeW, slot.planeH, 1)
+    videoObj.visible = false
+    if (loadingEl) loadingEl.classList.add('show')
 
-    entry.group.add(videoObj)
-    videoObj.position.set(tf.posX, tf.posY, 0.002)
-    videoObj.scale.set(tf.meshW, tf.meshH, 1)
-    videoObj.visible = true
-
-    const src = `${ASSET_PREFIX}${tile.ar_video_url}`
-    if (video.getAttribute('src') !== src) {
+    const rawUrl = `${ASSET_PREFIX}${tile.ar_video_url}`
+    const playUrl = arBlobCache.get(rawUrl) || rawUrl
+    if (video.getAttribute('src') !== playUrl) {
       video.pause()
-      video.setAttribute('src', src)
+      video.setAttribute('src', playUrl)
       video.load()
     } else {
       updateUVCrop()
@@ -181,115 +221,61 @@ const BATCH_INTERVAL_MS = 1400
     }
     pauseBtn.textContent = 'Pause'
     video.play().catch(() => {})
+    revealWhenFrameReady()
 
     updateOpenButton(tile)
     controlsEl.classList.add('show')
-    renderChips(entry)
-    statusEl.textContent = `Page ${entry.page.page_num} • Clip ${tile.badge_num}`
+    renderChips()
+    statusEl.textContent = `Page ${pageInfo.page_num} • Clip ${tile.badge_num}`
   }
 
-  function pauseBatchCycler() {
-    if (batchTimer) {
-      clearInterval(batchTimer)
-      batchTimer = null
-    }
-  }
+  function setupStepper(allPages, currentPage) {
+    const idx = allPages.findIndex((p) => p.page_num === currentPage.page_num)
+    const prevP = allPages[(idx - 1 + allPages.length) % allPages.length]
+    const nextP = allPages[(idx + 1) % allPages.length]
+    prevBtn.href = pageHref(prevP.page_num)
+    nextBtn.href = pageHref(nextP.page_num)
+    pageLabelBtn.textContent = `Page ${currentPage.page_num} ▾`
 
-  function startBatchCycler() {
-    if (batchTimer || batches.length <= 1) return
-    batchTimer = setInterval(() => {
-      if (activePage !== null) return
-      batchIdx = (batchIdx + 1) % batches.length
-      try {
-        XR8.XrController.configure({imageTargetData: batches[batchIdx]})
-        if (IS_DEBUG) {
-          setDebug(`scan=${lastScanCount} batch=${batchIdx + 1}/${batches.length} (${batches[batchIdx].map(t => t.name.slice(5)).join(',')})`)
-        }
-      } catch (err) {
-        console.warn('Batch swap failed:', err)
-      }
-    }, BATCH_INTERVAL_MS)
-  }
-
-  function updateTarget(detail, isFound) {
-    const entry = pageMap.get(detail.name)
-    if (!entry) return
-
-    const {position, rotation, scale = 1, scaledWidth = 1, scaledHeight = 0.75} = detail
-    entry.group.position.copy(position)
-    entry.group.quaternion.copy(rotation)
-    entry.group.scale.setScalar(scale)
-    entry.group.visible = true
-    entry.lastScale = scale
-    layoutEntrySlots(entry, scaledWidth, scaledHeight)
-
-    if (isFound) {
-      pauseBatchCycler()
-      activateTile(entry, entry.page.tiles[0], false)
-    } else if (activePage === detail.name && activeClipId) {
-      const tile = entry.page.tiles.find((t) => t.clip_id === activeClipId)
-      if (tile && videoObj) {
-        const tf = computeSlotTransform(tile, scaledWidth, scaledHeight)
-        videoObj.position.set(tf.posX, tf.posY, 0.002)
-        videoObj.scale.set(tf.meshW, tf.meshH, 1)
-      }
-    }
-
-    if (IS_DEBUG && entry.slots.length > 0) {
-      const s0 = entry.slots[0].tf
-      setDebug(
-        `${detail.name} | sw=${scaledWidth.toFixed(3)} sh=${scaledHeight.toFixed(3)} scale=${scale.toFixed(3)} | scan=${lastScanCount} b=${batchIdx + 1}/${batches.length}\n` +
-        `slot0=(x=${s0.posX.toFixed(3)}, y=${s0.posY.toFixed(3)}, w=${s0.meshW.toFixed(3)}, h=${s0.meshH.toFixed(3)})`
-      )
-    }
-  }
-
-  function hideTarget(detail) {
-    const entry = pageMap.get(detail.name)
-    if (!entry) return
-    entry.group.visible = false
-    if (activePage === detail.name) {
-      if (video) video.pause()
-      if (videoObj) videoObj.visible = false
-      activePage = null
-      activeClipId = null
-      controlsEl.classList.remove('show')
-      chipsEl.classList.remove('show')
-      statusEl.textContent = 'Point at any photo page...'
-      startBatchCycler()
-    }
+    pageMenu.innerHTML = ''
+    allPages.forEach((p) => {
+      const a = document.createElement('a')
+      a.className = 'pm-item' + (p.page_num === currentPage.page_num ? ' current' : '')
+      a.href = pageHref(p.page_num)
+      a.textContent = `p.${p.page_num}`
+      pageMenu.appendChild(a)
+    })
+    pageLabelBtn.addEventListener('click', (e) => {
+      e.stopPropagation()
+      pageMenu.classList.toggle('open')
+    })
+    document.addEventListener('click', () => pageMenu.classList.remove('open'))
   }
 
   function handleCanvasTap(ev) {
-    if (!cameraRef || !raycaster || !activePage) return
-    const entry = pageMap.get(activePage)
-    if (!entry || !entry.group.visible) return
-
+    if (!cameraRef || !raycaster || !pageGroup || !pageGroup.visible) return
     const rect = canvas.getBoundingClientRect()
     const cx = ev.clientX - rect.left
     const cy = ev.clientY - rect.top
     const ndc = new THREE.Vector2((cx / rect.width) * 2 - 1, -(cy / rect.height) * 2 + 1)
 
-    // 1. Three.js Raycaster against visible slot hit planes
     raycaster.setFromCamera(ndc, cameraRef)
-    const hitPlanes = entry.slots.map((s) => s.hitPlane)
-    const hits = raycaster.intersectObjects(hitPlanes, false)
+    const hits = raycaster.intersectObjects(slots.map((s) => s.hitPlane), false)
     if (hits.length > 0) {
-      const slot = entry.slots.find((s) => s.hitPlane === hits[0].object)
+      const slot = slots.find((s) => s.hitPlane === hits[0].object)
       if (slot) {
         if (slot.tile.clip_id === activeClipId) {
           if (video.paused) { video.play().catch(() => {}); pauseBtn.textContent = 'Pause' }
           else { video.pause(); pauseBtn.textContent = 'Play' }
         } else {
-          activateTile(entry, slot.tile, true)
+          activateSlot(slot, true)
         }
         return
       }
     }
 
-    // 2. 2D projected bounding-box fallback for generous mobile touch targets
     const v = new THREE.Vector3()
-    for (const slot of entry.slots) {
+    for (const slot of slots) {
       const corners = [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]].map(([x, y]) => {
         v.set(x, y, 0)
         slot.holder.localToWorld(v)
@@ -303,7 +289,7 @@ const BATCH_INTERVAL_MS = 1400
           if (video.paused) { video.play().catch(() => {}); pauseBtn.textContent = 'Pause' }
           else { video.pause(); pauseBtn.textContent = 'Play' }
         } else {
-          activateTile(entry, slot.tile, true)
+          activateSlot(slot, true)
         }
         return
       }
@@ -338,9 +324,7 @@ const BATCH_INTERVAL_MS = 1400
   function syncCanvasSize() {
     const width = window.innerWidth
     const height = window.innerHeight
-
     if (canvas.width === width && canvas.height === height) return
-
     canvas.width = width
     canvas.height = height
   }
@@ -361,15 +345,15 @@ const BATCH_INTERVAL_MS = 1400
     },
   }
 
-  function createImageTrackingModule(pagesData) {
+  function createSinglePageModule(singleTarget) {
     return {
-      name: 'photobook-page-tracking',
+      name: 'single-page-tracker',
       onStart: () => {
         const {scene, camera} = XR8.Threejs.xrScene()
         cameraRef = camera
         raycaster = new THREE.Raycaster()
 
-        // Standard 8thwall/web examples/threejs/flyer VideoTexture pattern
+        // Single shared VideoTexture (official flyer pattern + zero stretch UV crop)
         video = document.createElement('video')
         video.setAttribute('preload', 'auto')
         video.setAttribute('loop', '')
@@ -378,44 +362,58 @@ const BATCH_INTERVAL_MS = 1400
         video.setAttribute('webkit-playsinline', '')
         video.muted = true
         video.addEventListener('loadedmetadata', updateUVCrop)
+        video.addEventListener('playing', () => {
+          if (activeClipId && videoObj) {
+            if (loadingEl) loadingEl.classList.remove('show')
+            updateUVCrop()
+            videoObj.visible = true
+          }
+        })
 
         texture = new THREE.VideoTexture(video)
+        if ('colorSpace' in texture) texture.colorSpace = THREE.SRGBColorSpace
+        else texture.encoding = THREE.sRGBEncoding
+        texture.generateMipmaps = false
         texture.minFilter = THREE.LinearFilter
         texture.magFilter = THREE.LinearFilter
         texture.crossOrigin = 'anonymous'
 
         videoObj = new THREE.Mesh(
           new THREE.PlaneGeometry(1, 1),
-          new THREE.MeshBasicMaterial({map: texture})
+          new THREE.MeshBasicMaterial({map: texture, toneMapped: false})
         )
         videoObj.visible = false
+
+        pageGroup = new THREE.Group()
+        pageGroup.visible = false
+        targetBox = makeWireRect(0x00ff66, 0.002)
+        targetBox.visible = false
+        pageGroup.add(targetBox)
+        scene.add(pageGroup)
 
         const hitGeom = new THREE.PlaneGeometry(1, 1)
         const hitMat = new THREE.MeshBasicMaterial({transparent: true, opacity: 0, depthWrite: false})
 
-        pagesData.forEach((page) => {
-          const group = new THREE.Group()
-          group.visible = false
-          const targetBox = makeWireRect(0x00ff66, 0.002)
-          targetBox.visible = false
-          group.add(targetBox)
-          scene.add(group)
-
-          const slots = page.tiles.map((tile) => {
-            const holder = new THREE.Group()
-            const hitPlane = new THREE.Mesh(hitGeom, hitMat)
-            const wire = makeWireRect(0xffdd00, 0.003)
-            wire.visible = false
-            holder.add(hitPlane)
-            holder.add(wire)
-            group.add(holder)
-            return {tile, holder, hitPlane, wire, tf: null}
-          })
-
-          pageMap.set(page.target_name, {page, group, targetBox, slots, sw: 1, sh: 0.75, lastScale: 1})
+        slots = pageInfo.tiles.map((tile) => {
+          const holder = new THREE.Group()
+          const hitPlane = new THREE.Mesh(hitGeom, hitMat)
+          const wire = makeWireRect(0xffdd00, 0.003)
+          wire.visible = false
+          holder.add(hitPlane)
+          holder.add(wire)
+          pageGroup.add(holder)
+          return {tile, holder, hitPlane, wire, posX: 0, posY: 0, planeW: 0.3, planeH: 0.2, aspect: 1.5}
         })
 
-        // Sync XR camera projection matrix cleanly
+        // Default base dimensions from CLI JSON properties until imagescanning fires
+        const p = singleTarget.properties
+        const initW = p.isRotated ? 1.0 : p.width / p.height
+        const initH = p.isRotated ? p.width / p.height : 1.0
+        sizeSlotsOnce(initW, initH)
+
+        // Prefetch clips for this single page gently in the background
+        slots.forEach((s) => prefetchClip(`${ASSET_PREFIX}${s.tile.ar_video_url}`))
+
         XR8.XrController.updateCameraProjectionMatrix({
           origin: camera.position,
           facing: camera.quaternion,
@@ -427,7 +425,7 @@ const BATCH_INTERVAL_MS = 1400
         if (status === 'requesting') {
           statusEl.textContent = 'Please allow camera access...'
         } else if (status === 'hasVideo') {
-          statusEl.textContent = 'Loading page targets...'
+          statusEl.textContent = `Loading Page ${pageInfo.page_num}...`
         } else if (status === 'failed') {
           const message = reason === 'DENY_CAMERA'
             ? 'Camera access was denied'
@@ -444,28 +442,66 @@ const BATCH_INTERVAL_MS = 1400
         {
           event: 'reality.imagescanning',
           process: ({detail}) => {
-            const n = detail && Array.isArray(detail.imageTargets) ? detail.imageTargets.length : 0
-            lastScanCount = n
-            console.log(`[XR] imagescanning: ${n} active targets (batch ${batchIdx + 1}/${batches.length})`)
-            if (activePage === null) {
-              statusEl.textContent = 'Point at any photo page...'
+            const list = detail && Array.isArray(detail.imageTargets) ? detail.imageTargets : []
+            scanCount = list.length
+            const tgt = list.find((t) => t.name === pageInfo.target_name) || list[0]
+            if (tgt && tgt.geometry && tgt.geometry.scaledWidth && tgt.geometry.scaledHeight) {
+              sizeSlotsOnce(tgt.geometry.scaledWidth, tgt.geometry.scaledHeight)
             }
-            if (IS_DEBUG && activePage === null) {
-              setDebug(`scan=${n} batch=${batchIdx + 1}/${batches.length} (${(batches[batchIdx] || []).map(t => t.name.slice(5)).join(',')})`)
-            }
+            trackStatus = 'scanning'
+            statusEl.textContent = `Point at Page ${pageInfo.page_num}`
+            setDebug()
           },
         },
         {
           event: 'reality.imagefound',
-          process: ({detail}) => updateTarget(detail, true),
+          process: ({detail}) => {
+            if (detail.name !== pageInfo.target_name) return
+            if (lostTimer) { clearTimeout(lostTimer); lostTimer = null }
+            if (!slotsSized && detail.scaledWidth && detail.scaledHeight) {
+              sizeSlotsOnce(detail.scaledWidth, detail.scaledHeight)
+            }
+            lastScale = detail.scale || 1
+            // Official 8thwall/web flyer transform (ZERO double-scaling!)
+            pageGroup.position.copy(detail.position)
+            pageGroup.quaternion.copy(detail.rotation)
+            pageGroup.scale.set(lastScale, lastScale, lastScale)
+            pageGroup.visible = true
+            trackStatus = 'locked'
+            setDebug()
+            const activeSlot = slots.find((s) => s.tile.clip_id === activeClipId) || slots[0]
+            activateSlot(activeSlot, false)
+          },
         },
         {
           event: 'reality.imageupdated',
-          process: ({detail}) => updateTarget(detail, false),
+          process: ({detail}) => {
+            if (detail.name !== pageInfo.target_name) return
+            if (lostTimer) { clearTimeout(lostTimer); lostTimer = null }
+            lastScale = detail.scale || 1
+            pageGroup.position.copy(detail.position)
+            pageGroup.quaternion.copy(detail.rotation)
+            pageGroup.scale.set(lastScale, lastScale, lastScale)
+            pageGroup.visible = true
+            trackStatus = 'locked'
+            setDebug()
+          },
         },
         {
           event: 'reality.imagelost',
-          process: ({detail}) => hideTarget(detail),
+          process: ({detail}) => {
+            if (detail.name !== pageInfo.target_name) return
+            pageGroup.visible = false
+            if (loadingEl) loadingEl.classList.remove('show')
+            trackStatus = 'lost'
+            statusEl.textContent = `Point at Page ${pageInfo.page_num}`
+            setDebug()
+            if (lostTimer) clearTimeout(lostTimer)
+            lostTimer = setTimeout(() => {
+              if (!pageGroup.visible && video) video.pause()
+              lostTimer = null
+            }, 800)
+          },
         },
       ],
     }
@@ -477,25 +513,29 @@ const BATCH_INTERVAL_MS = 1400
         throw new Error('Open this page over HTTPS or on localhost to use the camera')
       }
 
-      const res = await fetch(TARGETS_BUNDLE)
-      if (!res.ok) throw new Error(`Failed to fetch ${TARGETS_BUNDLE} (HTTP ${res.status})`)
-      const bundle = await res.json()
+      const bRes = await fetch(TARGETS_BUNDLE)
+      if (!bRes.ok) throw new Error(`Failed to fetch ${TARGETS_BUNDLE} (HTTP ${bRes.status})`)
+      const bundle = await bRes.json()
+      const allPages = bundle.pages.slice().sort((a, b) => a.page_num - b.page_num)
 
-      const allTargets = bundle.imageTargetData.map((t) => ({
-        ...t,
-        imagePath: `${ASSET_PREFIX}${t.imagePath}`,
-      }))
+      const requested = parseInt(PARAMS.get('p') || '', 10)
+      pageInfo = allPages.find((p) => p.page_num === requested) || allPages[0]
+      setupStepper(allPages, pageInfo)
+      setDebug()
 
-      // 3 overlapping batches of <= 10 targets covering all 22 pages cleanly
-      batches = [
-        allTargets.slice(0, 10),
-        allTargets.slice(10, 20),
-        allTargets.slice(Math.max(0, allTargets.length - 10)),
-      ].filter((b) => b.length > 0)
+      // Fetch ONLY this page's standalone official CLI target JSON
+      const targetJsonUrl = `${ASSET_PREFIX}image-targets/${pageInfo.target_name}.json`
+      const tRes = await fetch(targetJsonUrl)
+      if (!tRes.ok) throw new Error(`Failed to fetch ${targetJsonUrl} (HTTP ${tRes.status})`)
+      const rawTarget = await tRes.json()
+      const singleTarget = {
+        ...rawTarget,
+        imagePath: `${ASSET_PREFIX}${rawTarget.imagePath}`,
+      }
 
       XR8.XrController.configure({
         disableWorldTracking: true,
-        imageTargetData: batches[0],
+        imageTargetData: [singleTarget],
       })
 
       XR8.addCameraPipelineModules([
@@ -503,16 +543,15 @@ const BATCH_INTERVAL_MS = 1400
         XR8.GlTextureRenderer.pipelineModule(),
         XR8.Threejs.pipelineModule(),
         XR8.XrController.pipelineModule(),
-        createImageTrackingModule(bundle.pages),
+        createSinglePageModule(singleTarget),
       ])
 
-      statusEl.textContent = 'Starting the camera...'
+      statusEl.textContent = `Starting camera for Page ${pageInfo.page_num}...`
       syncCanvasSize()
       XR8.run({
         canvas,
         allowedDevices: XR8.XrConfig.device().ANY,
       })
-      startBatchCycler()
     } catch (error) {
       showError(error)
     }
