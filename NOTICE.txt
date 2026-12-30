@@ -1,0 +1,16 @@
+8th Wall Engine Binary — Attribution Notice
+===========================================
+This WebAR experience utilizes the 8th Wall XR Engine Binary created by
+Niantic Spatial, Inc.
+
+Copyright (c) 2026 Niantic Spatial, Inc. All rights reserved.
+
+The Software is licensed under the XR Engine License Agreement (see
+external/xr/LICENSE and https://github.com/8thwall/engine/blob/main/LICENSE).
+
+THE SOFTWARE AND DOCUMENTATION ARE PROVIDED "AS IS" WITHOUT ANY WARRANTIES.
+NIANTIC SPATIAL DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT.
+
+This application is an independent personal family travel photo book and is
+not sponsored, endorsed, or granted official status by Niantic Spatial, Inc.

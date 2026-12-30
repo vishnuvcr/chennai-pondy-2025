@@ -1,0 +1,23 @@
+{
+  "imagePath": "image-targets/page_21_luminance.jpg",
+  "metadata": null,
+  "name": "page_21",
+  "type": "PLANAR",
+  "properties": {
+    "left": 0,
+    "top": 101,
+    "width": 2480,
+    "height": 3307,
+    "isRotated": true,
+    "originalWidth": 2480,
+    "originalHeight": 3508
+  },
+  "resources": {
+    "originalImage": "page_21_original.jpg",
+    "croppedImage": "page_21_cropped.jpg",
+    "thumbnailImage": "page_21_thumbnail.jpg",
+    "luminanceImage": "page_21_luminance.jpg"
+  },
+  "created": 1798669036922,
+  "updated": 1798669036922
+}
