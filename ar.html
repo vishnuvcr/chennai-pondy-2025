@@ -4,257 +4,771 @@
   <meta charset="utf-8">
   <meta name="robots" content="noindex, nofollow">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-  <title>Chennai &amp; Pondicherry — Page AR</title>
+  <title>Chennai &amp; Pondicherry — Auto Living Photo Book AR</title>
   <style>
-    * {
-      box-sizing: border-box;
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0; width: 100vw; height: 100dvh;
+      overflow: hidden; background: #000;
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      color: #fff; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
     }
 
-    html,
-    body {
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      overflow: hidden;
-      background: #000;
+    /* Native full-screen camera stream — zero WebGL clearing or smearing */
+    #cam {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh;
+      object-fit: cover; z-index: 0; background: #000;
     }
 
-    #canvas {
-      position: fixed;
-      inset: 0;
-      display: block;
-      width: 100vw;
-      height: 100dvh;
+    /* Optional ?debug=1 overlay canvas */
+    #debug-canvas {
+      position: fixed; inset: 0; width: 100vw; height: 100dvh;
+      z-index: 4; pointer-events: none; display: none;
     }
+    #debug-canvas.show { display: block; }
 
+    /* Hardware-accelerated native <video> projected via exact CSS matrix3d() */
+    #ar-video {
+      position: fixed; left: 0; top: 0; z-index: 2;
+      transform-origin: 0 0; object-fit: cover;
+      border-radius: 6px; opacity: 0; pointer-events: auto;
+      background: #000; transition: opacity 0.14s ease;
+      will-change: transform, opacity;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
+    }
+    #ar-video.visible { opacity: 1; }
+
+    /* Upright screen-space ▶ 1 / ▶ 2 tap badges on non-playing slots */
+    #badge-layer {
+      position: fixed; inset: 0; z-index: 5; pointer-events: none; overflow: hidden;
+    }
+    .slot-badge {
+      position: absolute; transform: translate(-50%, -50%); pointer-events: auto;
+      border: 2px solid #E8B03B; background: rgba(15, 23, 42, 0.88); color: #fff;
+      font: inherit; font-size: 13px; font-weight: 800;
+      padding: 6px 12px; border-radius: 99px; cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45); white-space: nowrap;
+    }
+    .slot-badge .tri { color: #E8B03B; margin-right: 4px; }
+
+    /* Brief buffering spinner */
+    #spinner {
+      position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      z-index: 7; width: 42px; height: 42px; border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.25); border-top-color: #E8B03B;
+      animation: spin 0.7s linear infinite; display: none; pointer-events: none;
+    }
+    #spinner.show { display: block; }
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    /* Minimal HUD */
     #top-bar {
       position: fixed;
       top: calc(env(safe-area-inset-top) + 10px);
       left: calc(env(safe-area-inset-left) + 10px);
       right: calc(env(safe-area-inset-right) + 10px);
-      z-index: 5;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-      pointer-events: none;
+      z-index: 10; display: flex; justify-content: space-between; align-items: center;
+      pointer-events: none; gap: 8px;
     }
-
-    .pill-link,
-    .step-btn,
-    #page-label-btn {
-      pointer-events: auto;
-      background: rgba(0, 0, 0, 0.68);
-      color: #fff;
-      text-decoration: none;
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 6px 11px;
-      border-radius: 20px;
-      cursor: pointer;
-      white-space: nowrap;
-      line-height: 1.2;
+    .pill {
+      pointer-events: auto; background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.24); color: #fff;
+      text-decoration: none; font: inherit; font-size: 12.5px; font-weight: 700;
+      padding: 6px 12px; border-radius: 99px; white-space: nowrap;
     }
+    #page-pill { pointer-events: none; color: #FDE7B4; border-color: rgba(232, 176, 59, 0.45); }
 
-    #stepper {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      pointer-events: auto;
-    }
-
-    .step-btn {
-      padding: 6px 10px;
-      min-width: 32px;
-      text-align: center;
-    }
-
-    #page-menu {
-      position: fixed;
-      top: calc(env(safe-area-inset-top) + 50px);
-      right: calc(env(safe-area-inset-right) + 10px);
-      z-index: 8;
-      display: none;
-      grid-template-columns: repeat(4, minmax(56px, 1fr));
-      gap: 6px;
-      padding: 10px;
-      max-height: 60dvh;
-      overflow-y: auto;
-      background: rgba(12, 22, 34, 0.94);
-      border: 1px solid rgba(232, 176, 59, 0.6);
-      border-radius: 14px;
-    }
-
-    #page-menu.open {
-      display: grid;
-    }
-
-    .pm-item {
-      background: rgba(255, 255, 255, 0.1);
-      color: #fff;
-      text-decoration: none;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 7px 6px;
-      border-radius: 8px;
-      text-align: center;
-    }
-
-    .pm-item.current {
-      background: #e8b03b;
-      color: #13293d;
-    }
-
-    #status {
-      position: fixed;
-      top: calc(env(safe-area-inset-top) + 48px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-      background: rgba(0, 0, 0, 0.62);
-      color: #fff;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 13px;
-      padding: 5px 13px;
-      border-radius: 20px;
-      pointer-events: none;
-      white-space: nowrap;
-    }
-
-    #debug-line {
-      position: fixed;
-      top: calc(env(safe-area-inset-top) + 80px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
-      display: none;
-      max-width: 96vw;
-      background: rgba(0, 0, 0, 0.82);
-      color: #6cff8d;
-      font-family: ui-monospace, monospace;
-      font-size: 11px;
-      line-height: 1.3;
-      padding: 4px 10px;
-      border-radius: 8px;
-      pointer-events: none;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    #debug-line.show {
-      display: block;
-    }
-
-    #loading-pill {
-      position: fixed;
-      left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
-      z-index: 6;
-      display: none;
-      background: rgba(0, 0, 0, 0.72);
-      color: #fde7b4;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 8px 16px;
-      border-radius: 20px;
-      pointer-events: none;
-    }
-
-    #loading-pill.show {
-      display: block;
-    }
-
-    #controls {
+    #bottom-bar {
       position: fixed;
       bottom: calc(env(safe-area-inset-bottom) + 12px);
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 5;
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 7px;
+      left: 50%; transform: translateX(-50%);
+      z-index: 10; display: none; flex-direction: column; align-items: center; gap: 7px;
       max-width: 96vw;
     }
-
-    #controls.show {
-      display: flex;
+    #bottom-bar.show { display: flex; }
+    #chips { display: none; gap: 6px; overflow-x: auto; max-width: 96vw; scrollbar-width: none; }
+    #chips::-webkit-scrollbar { display: none; }
+    #chips.show { display: flex; }
+    #actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
+    .btn {
+      border: 1px solid rgba(255, 255, 255, 0.3); background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      color: #fff; text-decoration: none; font: inherit; font-size: 12.5px; font-weight: 700;
+      padding: 7px 13px; border-radius: 99px; cursor: pointer; white-space: nowrap;
     }
+    .btn.active { background: #E8B03B; color: #0F172A; border-color: #E8B03B; }
 
-    #chips {
-      display: none;
-      gap: 6px;
-      overflow-x: auto;
-      max-width: 96vw;
+    #start-overlay {
+      position: fixed; inset: 0; z-index: 20;
+      background: linear-gradient(160deg, rgba(15, 23, 42, 0.96), rgba(24, 111, 126, 0.94));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 24px;
     }
-
-    #chips.show {
-      display: flex;
+    #start-overlay h1 { font-size: 1.55rem; margin: 0 0 8px; color: #E8B03B; }
+    #start-overlay p { max-width: 360px; font-size: 0.9rem; line-height: 1.45; color: rgba(255,255,255,0.9); margin: 0 0 18px; }
+    #start-btn {
+      border: none; border-radius: 99px; padding: 14px 28px; cursor: pointer;
+      background: #D45B56; color: #fff; font: inherit; font-size: 1rem; font-weight: 800;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
     }
+    #start-err { margin-top: 12px; font-size: 0.8rem; color: #FFD1C9; min-height: 1.2em; }
 
-    #action-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
+    #debug-stats {
+      position: fixed; top: calc(env(safe-area-inset-top) + 46px); left: 50%; transform: translateX(-50%);
+      z-index: 12; display: none; background: rgba(0,0,0,0.82); color: #6cff8d;
+      font-family: ui-monospace, monospace; font-size: 11px; padding: 4px 10px;
+      border-radius: 8px; pointer-events: none; white-space: nowrap;
     }
+    #debug-stats.show { display: block; }
 
-    .ar-btn {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(0, 0, 0, 0.7);
-      color: #fff;
-      text-decoration: none;
-      font-family: system-ui, -apple-system, sans-serif;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 13px;
-      border-radius: 20px;
-      cursor: pointer;
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: center;
-    }
-
-    .ar-btn.active {
-      background: #e8b03b;
-      color: #13293d;
-      border-color: #e8b03b;
+    @media (orientation: landscape) {
+      #bottom-bar { flex-direction: row; gap: 6px; }
+      .btn { padding: 5px 11px; font-size: 12px; }
     }
   </style>
 </head>
 <body>
-  <canvas id="canvas"></canvas>
+  <video id="cam" autoplay playsinline muted></video>
+  <canvas id="debug-canvas"></canvas>
+  <video id="ar-video" playsinline webkit-playsinline muted loop crossorigin="anonymous" preload="none"></video>
+  <div id="badge-layer"></div>
+  <div id="spinner"></div>
+
   <div id="top-bar">
-    <a id="back-btn" class="pill-link" href="index.html">&#8592; Book</a>
-    <div id="stepper">
-      <a id="prev-btn" class="step-btn" href="#" aria-label="Previous page">&#9664;</a>
-      <button id="page-label-btn" type="button">Page —</button>
-      <a id="next-btn" class="step-btn" href="#" aria-label="Next page">&#9654;</a>
-    </div>
+    <a class="pill" href="index.html">&#8592; Book</a>
+    <span class="pill" id="page-pill">Scanning...</span>
   </div>
-  <div id="page-menu"></div>
-  <div id="status">Starting AR...</div>
-  <div id="debug-line"></div>
-  <div id="loading-pill">Loading...</div>
-  <div id="controls">
+  <div id="debug-stats"></div>
+
+  <div id="bottom-bar">
     <div id="chips"></div>
-    <div id="action-row">
-      <button id="mute-btn" class="ar-btn active" type="button">Unmute</button>
-      <button id="pause-btn" class="ar-btn" type="button">Pause</button>
-      <a id="open-btn" class="ar-btn" href="#">Fullscreen &#8594;</a>
+    <div id="actions">
+      <button class="btn active" id="mute-btn" type="button">Unmute</button>
+      <button class="btn" id="pause-btn" type="button">Pause</button>
+      <a class="btn" id="open-btn" href="#">Fullscreen &#8594;</a>
     </div>
   </div>
 
-  <!-- "slam" is the compatibility name that loads the local xr-tracking.js chunk. -->
-  <script>window.AR_ASSET_PREFIX = '';</script>
-  <script src="external/xr/xr.js" async data-preload-chunks="slam"></script>
-  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
-  <script src="ar_clean/js/app.js"></script>
+  <div id="start-overlay">
+    <h1>Auto Living Photo Book</h1>
+    <p>Point your camera at any tagged page — the 4 tiny corner markers auto-detect the page and lock the video directly onto each photo.</p>
+    <button id="start-btn" type="button">Launch AR Camera</button>
+    <div id="start-err"></div>
+  </div>
+
+  <!-- Vendored js-aruco2 (single source of truth ARUCO_MIP_36h12) -->
+  <script src="external/aruco/cv.js"></script>
+  <script src="external/aruco/aruco.js"></script>
+  <script src="external/aruco/dictionaries/aruco_mip_36h12.js"></script>
+
+  <script>
+    (() => {
+      const IS_DEBUG = new URLSearchParams(window.location.search).get('debug') === '1';
+      const IS_ANDROID = /Android/i.test(navigator.userAgent);
+      const PROC_WIDTH = 720;
+      const HOLD_MS = 350;
+      const SWITCH_FRAMES = 2;
+      const MAX_REPROJ_PX = 12.0;
+
+      const cam = document.getElementById('cam');
+      const arVideo = document.getElementById('ar-video');
+      const dbgCanvas = document.getElementById('debug-canvas');
+      const dbgStats = document.getElementById('debug-stats');
+      const badgeLayer = document.getElementById('badge-layer');
+      const spinner = document.getElementById('spinner');
+      const pagePill = document.getElementById('page-pill');
+      const bottomBar = document.getElementById('bottom-bar');
+      const chipsEl = document.getElementById('chips');
+      const muteBtn = document.getElementById('mute-btn');
+      const pauseBtn = document.getElementById('pause-btn');
+      const openBtn = document.getElementById('open-btn');
+      const startOverlay = document.getElementById('start-overlay');
+      const startBtn = document.getElementById('start-btn');
+      const startErr = document.getElementById('start-err');
+
+      if (IS_DEBUG) {
+        dbgCanvas.classList.add('show');
+        dbgStats.classList.add('show');
+      }
+
+      const procCanvas = document.createElement('canvas');
+      const procCtx = procCanvas.getContext('2d', { willReadFrequently: true });
+      // Tight maxHammingDistance=2 eliminates false positives from tau=12 dictionary on photo clutter!
+      const detector = new AR.Detector({ dictionaryName: 'ARUCO_MIP_36h12', maxHammingDistance: 2 });
+
+      let layouts = null;
+      let validMarkerMap = new Map(); // marker_id -> {pageNum, cornersMm}
+      let activePageNum = null;
+      let activeSlotNum = 1;
+      let pendingPageNum = null;
+      let pendingFrames = 0;
+      let lastSeenTs = 0;
+      let smoothQuad = null; // [{x,y}, {x,y}, {x,y}, {x,y}]
+      let smoothTs = 0;
+      let isMuted = true;
+      let running = false;
+      let rvfcHandle = null;
+      const arBlobCache = new Map();
+      const prefetching = new Set();
+      const badgeEls = new Map();
+
+      // ---- Linear algebra: Gaussian elimination + Normalized DLT Homography ----
+      function solveLinear(A, b) {
+        const n = b.length;
+        const M = A.map((row, i) => row.concat([b[i]]));
+        for (let col = 0; col < n; col++) {
+          let pivot = col;
+          for (let r = col + 1; r < n; r++) {
+            if (Math.abs(M[r][col]) > Math.abs(M[pivot][col])) pivot = r;
+          }
+          if (Math.abs(M[pivot][col]) < 1e-12) return null;
+          [M[col], M[pivot]] = [M[pivot], M[col]];
+          const div = M[col][col];
+          for (let j = col; j <= n; j++) M[col][j] /= div;
+          for (let r = 0; r < n; r++) {
+            if (r === col) continue;
+            const f = M[r][col];
+            for (let j = col; j <= n; j++) M[r][j] -= f * M[col][j];
+          }
+        }
+        return M.map((row) => row[n]);
+      }
+
+      function normalizePts(pts) {
+        let mx = 0, my = 0;
+        for (const p of pts) { mx += p[0]; my += p[1]; }
+        mx /= pts.length; my /= pts.length;
+        let d = 0;
+        for (const p of pts) d += Math.hypot(p[0] - mx, p[1] - my);
+        const s = d > 1e-9 ? (Math.SQRT2 * pts.length) / d : 1;
+        const norm = pts.map((p) => [(p[0] - mx) * s, (p[1] - my) * s]);
+        return { norm, T: [[s, 0, -s * mx], [0, s, -s * my], [0, 0, 1]] };
+      }
+
+      function mul3(A, B) {
+        const C = [[0,0,0],[0,0,0],[0,0,0]];
+        for (let i = 0; i < 3; i++)
+          for (let j = 0; j < 3; j++)
+            for (let k = 0; k < 3; k++)
+              C[i][j] += A[i][k] * B[k][j];
+        return C;
+      }
+
+      function inv3(m) {
+        const [a,b,c] = m[0], [d,e,f] = m[1], [g,h,i] = m[2];
+        const det = a*(e*i - f*h) - b*(d*i - f*g) + c*(d*h - e*g);
+        if (Math.abs(det) < 1e-12) return null;
+        return [
+          [(e*i - f*h)/det, (c*h - b*i)/det, (b*f - c*e)/det],
+          [(f*g - d*i)/det, (a*i - c*g)/det, (c*d - a*f)/det],
+          [(d*h - e*g)/det, (b*g - a*h)/det, (a*e - b*d)/det],
+        ];
+      }
+
+      function computeHomography(srcPts, dstPts) {
+        if (srcPts.length < 4) return null;
+        const ns = normalizePts(srcPts);
+        const nd = normalizePts(dstPts);
+        // Normal equations (A^T A) h = A^T b for 8 unknowns (h22 = 1 in normalized frame)
+        const ATA = Array.from({ length: 8 }, () => new Array(8).fill(0));
+        const ATb = new Array(8).fill(0);
+        for (let i = 0; i < srcPts.length; i++) {
+          const [x, y] = ns.norm[i];
+          const [u, v] = nd.norm[i];
+          const r1 = [x, y, 1, 0, 0, 0, -u * x, -u * y];
+          const r2 = [0, 0, 0, x, y, 1, -v * x, -v * y];
+          for (let j = 0; j < 8; j++) {
+            ATb[j] += r1[j] * u + r2[j] * v;
+            for (let k = 0; k < 8; k++) ATA[j][k] += r1[j] * r1[k] + r2[j] * r2[k];
+          }
+        }
+        const h = solveLinear(ATA, ATb);
+        if (!h) return null;
+        const Hn = [[h[0], h[1], h[2]], [h[3], h[4], h[5]], [h[6], h[7], 1]];
+        const invTd = inv3(nd.T);
+        if (!invTd) return null;
+        const H = mul3(mul3(invTd, Hn), ns.T);
+        const s = H[2][2];
+        if (Math.abs(s) < 1e-12) return null;
+        return H.map((r) => r.map((v) => v / s));
+      }
+
+      function projectPt(H, x, y) {
+        const w = H[2][0] * x + H[2][1] * y + H[2][2];
+        if (Math.abs(w) < 1e-9) return null;
+        return { x: (H[0][0] * x + H[0][1] * y + H[0][2]) / w, y: (H[1][0] * x + H[1][1] * y + H[1][2]) / w };
+      }
+
+      function fitHomographyRobust(srcPts, dstPts) {
+        let H = computeHomography(srcPts, dstPts);
+        if (!H) return null;
+        const errs = srcPts.map((p, i) => {
+          const pr = projectPt(H, p[0], p[1]);
+          return pr ? Math.hypot(pr.x - dstPts[i][0], pr.y - dstPts[i][1]) : 9999;
+        });
+        if (srcPts.length > 4) {
+          const keptS = [], keptD = [];
+          for (let i = 0; i < srcPts.length; i++) {
+            if (errs[i] <= MAX_REPROJ_PX) { keptS.push(srcPts[i]); keptD.push(dstPts[i]); }
+          }
+          if (keptS.length >= 4 && keptS.length < srcPts.length) {
+            const H2 = computeHomography(keptS, keptD);
+            if (H2) H = H2;
+          }
+        }
+        const finalErrs = srcPts.map((p, i) => {
+          const pr = projectPt(H, p[0], p[1]);
+          return pr ? Math.hypot(pr.x - dstPts[i][0], pr.y - dstPts[i][1]) : 9999;
+        }).filter((e) => e <= MAX_REPROJ_PX);
+        if (finalErrs.length < 4) return null;
+        const meanErr = finalErrs.reduce((a, b) => a + b, 0) / finalErrs.length;
+        return { H, meanErr };
+      }
+
+      function quadToMatrix3d(W, H, quad) {
+        const src = [[0, 0], [W, 0], [W, H], [0, H]];
+        const dst = quad.map((p) => [p.x, p.y]);
+        const T = computeHomography(src, dst);
+        if (!T) return null;
+        return `matrix3d(${T[0][0]},${T[1][0]},0,${T[2][0]},${T[0][1]},${T[1][1]},0,${T[2][1]},0,0,1,0,${T[0][2]},${T[1][2]},0,1)`;
+      }
+
+      // ---- App Helpers ----
+      function ytUrlForDevice(rawUrl) {
+        if (!rawUrl) return '';
+        const m = rawUrl.match(/youtu\.be\/([A-Za-z0-9_-]{6,})/) || rawUrl.match(/[?&]v=([A-Za-z0-9_-]{6,})/);
+        if (m && IS_ANDROID) {
+          const fb = encodeURIComponent(`https://youtu.be/${m[1]}`);
+          return `intent://youtu.be/${m[1]}#Intent;scheme=https;package=com.google.android.youtube;S.browser_fallback_url=${fb};end`;
+        }
+        return rawUrl;
+      }
+
+      function prefetchClip(url) {
+        if (!url || arBlobCache.has(url) || prefetching.has(url)) return;
+        prefetching.add(url);
+        fetch(url)
+          .then((r) => (r.ok ? r.blob() : null))
+          .then((b) => { if (b) arBlobCache.set(url, URL.createObjectURL(b)); })
+          .catch(() => {})
+          .finally(() => prefetching.delete(url));
+      }
+
+      function clearBadges() {
+        badgeEls.forEach((el) => el.remove());
+        badgeEls.clear();
+      }
+
+      function ensureBadge(slot) {
+        if (badgeEls.has(slot.slot_num)) return badgeEls.get(slot.slot_num);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'slot-badge';
+        btn.innerHTML = `<span class="tri">&#9654;</span>${slot.slot_num}${slot.is_360 ? ' 360°' : ''}`;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          selectSlot(activePageNum, slot.slot_num, true);
+        });
+        badgeLayer.appendChild(btn);
+        badgeEls.set(slot.slot_num, btn);
+        return btn;
+      }
+
+      function renderChips(pageObj) {
+        chipsEl.innerHTML = '';
+        if (!pageObj || pageObj.tiles.length < 2) {
+          chipsEl.classList.remove('show');
+          return;
+        }
+        chipsEl.classList.add('show');
+        pageObj.tiles.forEach((t) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'btn' + (t.slot_num === activeSlotNum ? ' active' : '');
+          b.textContent = `▶ ${t.slot_num}`;
+          b.addEventListener('click', (e) => {
+            e.stopPropagation();
+            selectSlot(pageObj.page_num, t.slot_num, true);
+          });
+          chipsEl.appendChild(b);
+        });
+      }
+
+      function updateOpenBtn(tile) {
+        if (tile.is_360 && tile.youtube_url) {
+          openBtn.href = ytUrlForDevice(tile.youtube_url);
+          openBtn.target = IS_ANDROID ? '_self' : '_blank';
+          openBtn.rel = 'noopener';
+          openBtn.textContent = 'Open 360° ↗';
+        } else if (tile.youtube_url) {
+          openBtn.href = ytUrlForDevice(tile.youtube_url);
+          openBtn.target = IS_ANDROID ? '_self' : '_blank';
+          openBtn.rel = 'noopener';
+          openBtn.textContent = 'Full Video ↗';
+        } else {
+          openBtn.href = tile.full_page_url;
+          openBtn.removeAttribute('target');
+          openBtn.textContent = 'Fullscreen →';
+        }
+      }
+
+      function revealVideoWhenReady() {
+        if (rvfcHandle && typeof arVideo.cancelVideoFrameCallback === 'function') {
+          arVideo.cancelVideoFrameCallback(rvfcHandle);
+          rvfcHandle = null;
+        }
+        const reveal = () => {
+          spinner.classList.remove('show');
+          if (activePageNum !== null) arVideo.classList.add('visible');
+        };
+        if (arVideo.readyState >= 3 && !arVideo.paused) reveal();
+        else if (typeof arVideo.requestVideoFrameCallback === 'function') {
+          rvfcHandle = arVideo.requestVideoFrameCallback(() => { rvfcHandle = null; reveal(); });
+        } else {
+          arVideo.addEventListener('playing', reveal, { once: true });
+        }
+      }
+
+      function selectSlot(pnum, slotNum, unmute) {
+        const pageObj = layouts && layouts.pages[String(pnum)];
+        if (!pageObj) return;
+        const tile = pageObj.tiles.find((t) => t.slot_num === slotNum) || pageObj.tiles[0];
+        activePageNum = pnum;
+        activeSlotNum = tile.slot_num;
+        smoothQuad = null;
+
+        // Size native <video> element in exact proportional CSS px before matrix3d
+        const baseW = 480;
+        const baseH = Math.max(120, Math.round(baseW * (tile.h_mm / Math.max(1e-3, tile.w_mm))));
+        arVideo.style.width = `${baseW}px`;
+        arVideo.style.height = `${baseH}px`;
+        arVideo.dataset.bw = String(baseW);
+        arVideo.dataset.bh = String(baseH);
+
+        arVideo.classList.remove('visible');
+        spinner.classList.add('show');
+
+        const playUrl = arBlobCache.get(tile.ar_video_url) || tile.ar_video_url;
+        if (arVideo.getAttribute('src') !== playUrl) {
+          arVideo.pause();
+          arVideo.setAttribute('src', playUrl);
+          arVideo.load();
+        }
+        if (unmute) {
+          isMuted = false;
+          arVideo.muted = false;
+          muteBtn.textContent = 'Mute';
+          muteBtn.classList.remove('active');
+        }
+        pauseBtn.textContent = 'Pause';
+        arVideo.play().catch(() => {});
+        revealVideoWhenReady();
+
+        pageObj.tiles.forEach((t) => prefetchClip(t.ar_video_url));
+        updateOpenBtn(tile);
+        renderChips(pageObj);
+        bottomBar.classList.add('show');
+        pagePill.textContent = `Page ${pnum} • Auto`;
+      }
+
+      arVideo.addEventListener('click', () => {
+        if (arVideo.paused) { arVideo.play().catch(() => {}); pauseBtn.textContent = 'Pause'; }
+        else { arVideo.pause(); pauseBtn.textContent = 'Play'; }
+      });
+      muteBtn.addEventListener('click', () => {
+        isMuted = !isMuted;
+        arVideo.muted = isMuted;
+        muteBtn.textContent = isMuted ? 'Unmute' : 'Mute';
+        muteBtn.classList.toggle('active', isMuted);
+        if (!isMuted && arVideo.paused) { arVideo.play().catch(() => {}); pauseBtn.textContent = 'Pause'; }
+      });
+      pauseBtn.addEventListener('click', () => {
+        if (arVideo.paused) { arVideo.play().catch(() => {}); pauseBtn.textContent = 'Pause'; }
+        else { arVideo.pause(); pauseBtn.textContent = 'Play'; }
+      });
+
+      function buildMarkerIndex() {
+        validMarkerMap.clear();
+        Object.values(layouts.pages).forEach((p) => {
+          Object.values(p.markers).forEach((m) => {
+            validMarkerMap.set(m.id, { pageNum: p.page_num, cornersMm: m.corners_mm });
+          });
+        });
+      }
+
+      function applySmoothing(targetQuad, now) {
+        if (!smoothQuad) {
+          smoothQuad = targetQuad.map((p) => ({ x: p.x, y: p.y }));
+          smoothTs = now;
+          return smoothQuad;
+        }
+        const dt = Math.max(0.008, Math.min(0.1, (now - smoothTs) / 1000));
+        smoothTs = now;
+        // Responsive One-Euro-style adaptive alpha: steady when still, snappy when moving
+        let maxJump = 0;
+        for (let i = 0; i < 4; i++) {
+          maxJump = Math.max(maxJump, Math.hypot(targetQuad[i].x - smoothQuad[i].x, targetQuad[i].y - smoothQuad[i].y));
+        }
+        if (maxJump > 220) {
+          smoothQuad = targetQuad.map((p) => ({ x: p.x, y: p.y }));
+          return smoothQuad;
+        }
+        const cutoff = 1.6 + Math.min(18, maxJump * 0.25);
+        const alpha = 1 / (1 + (1 / (2 * Math.PI * cutoff * dt)));
+        for (let i = 0; i < 4; i++) {
+          smoothQuad[i].x += (targetQuad[i].x - smoothQuad[i].x) * alpha;
+          smoothQuad[i].y += (targetQuad[i].y - smoothQuad[i].y) * alpha;
+        }
+        return smoothQuad;
+      }
+
+      function processFrame() {
+        if (!running) return;
+        requestAnimationFrame(processFrame);
+
+        const vw = cam.videoWidth, vh = cam.videoHeight;
+        if (!vw || !vh || cam.readyState < 2) return;
+
+        const sw = window.innerWidth, sh = window.innerHeight;
+        const pw = PROC_WIDTH;
+        const ph = Math.max(180, Math.round(PROC_WIDTH * (vh / vw)));
+        if (procCanvas.width !== pw || procCanvas.height !== ph) {
+          procCanvas.width = pw; procCanvas.height = ph;
+        }
+        procCtx.drawImage(cam, 0, 0, pw, ph);
+        const imgData = procCtx.getImageData(0, 0, pw, ph);
+        const markers = detector.detect(imgData);
+
+        // Exact object-fit: cover mapping from processing canvas px -> screen CSS px
+        const coverScale = Math.max(sw / vw, sh / vh);
+        const offsetX = (sw - vw * coverScale) / 2;
+        const offsetY = (sh - vh * coverScale) / 2;
+        const toScreen = (cx, cy) => [
+          cx * (vw / pw) * coverScale + offsetX,
+          cy * (vh / ph) * coverScale + offsetY,
+        ];
+
+        // Deduplicate markers by id (keep lowest hammingDistance, largest perimeter) and group by page_num
+        const bestById = new Map();
+        for (const m of markers) {
+          const info = validMarkerMap.get(m.id);
+          if (!info) continue;
+          const prev = bestById.get(m.id);
+          const hd = m.hammingDistance != null ? m.hammingDistance : 0;
+          if (!prev || hd < prev.hd) bestById.set(m.id, { marker: m, info, hd });
+        }
+        const byPage = new Map();
+        bestById.forEach((entry) => {
+          const pn = entry.info.pageNum;
+          if (!byPage.has(pn)) byPage.set(pn, []);
+          byPage.get(pn).push({ marker: entry.marker, info: entry.info });
+        });
+
+        let bestPage = null, bestCount = 0;
+        byPage.forEach((arr, pn) => {
+          if (arr.length > bestCount) { bestCount = arr.length; bestPage = pn; }
+        });
+
+        const now = performance.now();
+        let dctx = null;
+        if (IS_DEBUG) {
+          if (dbgCanvas.width !== sw || dbgCanvas.height !== sh) { dbgCanvas.width = sw; dbgCanvas.height = sh; }
+          dctx = dbgCanvas.getContext('2d');
+          dctx.clearRect(0, 0, sw, sh);
+        }
+
+        if (bestPage !== null) {
+          // Require 2 consecutive frames before switching pages
+          if (bestPage !== activePageNum) {
+            if (pendingPageNum === bestPage) pendingFrames++;
+            else { pendingPageNum = bestPage; pendingFrames = 1; }
+            if (pendingFrames >= SWITCH_FRAMES) {
+              clearBadges();
+              selectSlot(bestPage, 1, false);
+            }
+          } else {
+            pendingPageNum = null; pendingFrames = 0;
+          }
+
+          if (activePageNum === bestPage) {
+            const group = byPage.get(bestPage);
+            const srcPts = [], dstPts = [];
+            for (const g of group) {
+              for (let c = 0; c < 4; c++) {
+                srcPts.push(g.info.cornersMm[c]);
+                dstPts.push(toScreen(g.marker.corners[c].x, g.marker.corners[c].y));
+              }
+              if (dctx) {
+                dctx.strokeStyle = '#00ff66'; dctx.lineWidth = 3;
+                dctx.beginPath();
+                g.marker.corners.forEach((pt, idx) => {
+                  const [sx, sy] = toScreen(pt.x, pt.y);
+                  if (idx === 0) dctx.moveTo(sx, sy); else dctx.lineTo(sx, sy);
+                });
+                dctx.closePath(); dctx.stroke();
+              }
+            }
+
+            const fit = fitHomographyRobust(srcPts, dstPts);
+            if (fit) {
+              lastSeenTs = now;
+              const pageObj = layouts.pages[String(activePageNum)];
+              const activeTile = pageObj.tiles.find((t) => t.slot_num === activeSlotNum) || pageObj.tiles[0];
+              // 1.015x subtle overscan so sub-millimeter edges never peek underneath
+              const padX = activeTile.w_mm * 0.0075;
+              const padY = activeTile.h_mm * 0.0075;
+              const qRaw = [
+                projectPt(fit.H, activeTile.x_mm - padX, activeTile.y_mm - padY),
+                projectPt(fit.H, activeTile.x_mm + activeTile.w_mm + padX, activeTile.y_mm - padY),
+                projectPt(fit.H, activeTile.x_mm + activeTile.w_mm + padX, activeTile.y_mm + activeTile.h_mm + padY),
+                projectPt(fit.H, activeTile.x_mm - padX, activeTile.y_mm + activeTile.h_mm + padY),
+              ];
+              if (qRaw.every(Boolean)) {
+                const q = applySmoothing(qRaw, now);
+                const bw = Number(arVideo.dataset.bw || 480);
+                const bh = Number(arVideo.dataset.bh || 320);
+                const mat = quadToMatrix3d(bw, bh, q);
+                if (mat) arVideo.style.transform = mat;
+              }
+
+              // Update upright ▶ N tap badges on non-playing slots + ?debug=1 yellow boxes
+              const activeSlots = new Set();
+              for (const t of pageObj.tiles) {
+                const cs = [
+                  projectPt(fit.H, t.x_mm, t.y_mm),
+                  projectPt(fit.H, t.x_mm + t.w_mm, t.y_mm),
+                  projectPt(fit.H, t.x_mm + t.w_mm, t.y_mm + t.h_mm),
+                  projectPt(fit.H, t.x_mm, t.y_mm + t.h_mm),
+                ];
+                if (dctx && cs.every(Boolean)) {
+                  dctx.strokeStyle = '#ffdd00'; dctx.lineWidth = 2;
+                  dctx.beginPath();
+                  dctx.moveTo(cs[0].x, cs[0].y);
+                  cs.slice(1).forEach((p) => dctx.lineTo(p.x, p.y));
+                  dctx.closePath(); dctx.stroke();
+                }
+                if (t.slot_num !== activeSlotNum && cs.every(Boolean)) {
+                  activeSlots.add(t.slot_num);
+                  const ctr = projectPt(fit.H, t.x_mm + t.w_mm / 2, t.y_mm + t.h_mm / 2);
+                  if (ctr) {
+                    const el = ensureBadge(t);
+                    el.style.left = `${ctr.x}px`;
+                    el.style.top = `${ctr.y}px`;
+                  }
+                }
+              }
+              for (const [sn, el] of badgeEls.entries()) {
+                if (!activeSlots.has(sn)) { el.remove(); badgeEls.delete(sn); }
+              }
+
+              if (IS_DEBUG) {
+                dbgStats.textContent = `p.${activePageNum} | markers=${group.length}/4 | err=${fit.meanErr.toFixed(1)}px | slot=${activeSlotNum}`;
+              }
+            }
+          }
+        } else if (activePageNum !== null && now - lastSeenTs > HOLD_MS) {
+          arVideo.classList.remove('visible');
+          spinner.classList.remove('show');
+          arVideo.pause();
+          clearBadges();
+          bottomBar.classList.remove('show');
+          activePageNum = null;
+          smoothQuad = null;
+          pagePill.textContent = 'Scanning...';
+          if (IS_DEBUG) dbgStats.textContent = 'No markers';
+        }
+      }
+
+      // Expose deterministic test hook for Playwright image-to-homography verification
+      window.__arucoTest = {
+        loadLayouts: async () => {
+          const r = await fetch('page_layouts_mm.json');
+          layouts = await r.json();
+          buildMarkerIndex();
+          return Object.keys(layouts.pages).length;
+        },
+        detectFromImageUrl: async (url) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
+          const pw = 1280;
+          const ph = Math.round(pw * (img.naturalHeight / img.naturalWidth));
+          procCanvas.width = pw; procCanvas.height = ph;
+          procCtx.drawImage(img, 0, 0, pw, ph);
+          const markers = detector.detect(procCtx.getImageData(0, 0, pw, ph));
+          const bestById = new Map();
+          for (const m of markers) {
+            const info = validMarkerMap.get(m.id);
+            if (!info) continue;
+            const prev = bestById.get(m.id);
+            const hd = m.hammingDistance != null ? m.hammingDistance : 0;
+            if (!prev || hd < prev.hd) bestById.set(m.id, { marker: m, info, hd });
+          }
+          const byPage = new Map();
+          bestById.forEach((entry) => {
+            const pn = entry.info.pageNum;
+            if (!byPage.has(pn)) byPage.set(pn, []);
+            byPage.get(pn).push({ marker: entry.marker, info: entry.info });
+          });
+          let bestPage = null, bestArr = [];
+          byPage.forEach((arr, pn) => { if (arr.length > bestArr.length) { bestArr = arr; bestPage = pn; } });
+          if (bestPage === null) return { detectedPage: null, markerCount: 0, totalRawMarkers: markers.length };
+          const srcPts = [], dstPts = [];
+          for (const g of bestArr) {
+            for (let c = 0; c < 4; c++) {
+              srcPts.push(g.info.cornersMm[c]);
+              dstPts.push([g.marker.corners[c].x, g.marker.corners[c].y]);
+            }
+          }
+          const fit = fitHomographyRobust(srcPts, dstPts);
+          return {
+            detectedPage: bestPage,
+            markerIds: bestArr.map((g) => g.marker.id),
+            markerCount: bestArr.length,
+            meanReprojErrPx: fit ? Number(fit.meanErr.toFixed(3)) : null,
+          };
+        },
+      };
+
+      startBtn.addEventListener('click', async () => {
+        startErr.textContent = '';
+        if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+          startErr.textContent = 'Camera requires HTTPS (open in Chrome / Safari).';
+          return;
+        }
+        // Unlock video decoder inside user gesture
+        arVideo.muted = true;
+        arVideo.play().then(() => arVideo.pause()).catch(() => {});
+
+        try {
+          if (!layouts) {
+            const r = await fetch('page_layouts_mm.json');
+            if (!r.ok) throw new Error(`HTTP ${r.status} loading page_layouts_mm.json`);
+            layouts = await r.json();
+            buildMarkerIndex();
+          }
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
+            audio: false,
+          });
+          cam.srcObject = stream;
+          await cam.play();
+          const track = stream.getVideoTracks()[0];
+          if (track && track.getCapabilities) {
+            const caps = track.getCapabilities();
+            if (caps.focusMode && caps.focusMode.includes('continuous')) {
+              track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+            }
+          }
+          startOverlay.style.display = 'none';
+          running = true;
+          requestAnimationFrame(processFrame);
+        } catch (err) {
+          startErr.textContent = `Camera error: ${err.message}`;
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
