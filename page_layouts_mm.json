@@ -1,18 +1,19 @@
 {
+  "edition": "layflat_190_picks_5ch",
   "page_w_mm": 297.0,
   "page_h_mm": 210.0,
   "marker_black_mm": 11.5,
   "quiet_zone_mm": 1.5,
   "dictionary": "ARUCO_MIP_36h12",
-  "total_video_pages": 22,
+  "total_video_pages": 21,
   "total_mapped_clips": 46,
   "pages": {
-    "7": {
-      "page_num": 7,
-      "printo_jpeg": "output/printo_upload/06_page.jpg",
+    "4": {
+      "page_num": 4,
+      "printo_jpeg": "output/layflat_printo_upload/03_page.jpg",
       "markers": {
         "TL": {
-          "id": 28,
+          "id": 16,
           "center_mm": [
             11.5,
             11.5
@@ -37,7 +38,7 @@
           ]
         },
         "TR": {
-          "id": 29,
+          "id": 17,
           "center_mm": [
             285.5,
             11.5
@@ -62,7 +63,7 @@
           ]
         },
         "BR": {
-          "id": 30,
+          "id": 18,
           "center_mm": [
             285.5,
             198.5
@@ -87,7 +88,7 @@
           ]
         },
         "BL": {
-          "id": 31,
+          "id": 19,
           "center_mm": [
             11.5,
             198.5
@@ -114,23 +115,23 @@
       },
       "tiles": [
         {
-          "clip_id": "2864a556a7f3",
+          "clip_id": "f11e84089777",
           "slot_num": 1,
-          "x_mm": 0,
-          "y_mm": 0,
-          "w_mm": 297,
-          "h_mm": 210,
-          "ar_video_url": "clips/2864a556a7f3.mp4",
-          "full_page_url": "v/2864a556a7f3.html",
+          "x_mm": 77.561,
+          "y_mm": 6.97,
+          "w_mm": 67.131,
+          "h_mm": 39.171,
+          "ar_video_url": "clips/f11e84089777.mp4",
+          "full_page_url": "v/f11e84089777.html",
           "is_360": false,
           "youtube_url": "",
-          "caption": "Every turn brought open sky."
+          "caption": "Wide horizons and bright skies."
         }
       ]
     },
     "8": {
       "page_num": 8,
-      "printo_jpeg": "output/printo_upload/07_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/07_page.jpg",
       "markers": {
         "TL": {
           "id": 32,
@@ -237,34 +238,21 @@
         {
           "clip_id": "bce5cce9baf7",
           "slot_num": 1,
-          "x_mm": 150.999,
-          "y_mm": 0,
-          "w_mm": 145.997,
-          "h_mm": 210,
+          "x_mm": 26.864,
+          "y_mm": 129.255,
+          "w_mm": 27.922,
+          "h_mm": 49.647,
           "ar_video_url": "clips/bce5cce9baf7.mp4",
           "full_page_url": "v/bce5cce9baf7.html",
           "is_360": false,
           "youtube_url": "",
           "caption": "Easy steps toward the water."
-        },
-        {
-          "clip_id": "5552e13567db",
-          "slot_num": 2,
-          "x_mm": 70.983,
-          "y_mm": 134.493,
-          "w_mm": 60.156,
-          "h_mm": 33.838,
-          "ar_video_url": "clips/5552e13567db.mp4",
-          "full_page_url": "v/5552e13567db.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Slow afternoons worth keeping."
         }
       ]
     },
     "9": {
       "page_num": 9,
-      "printo_jpeg": "output/printo_upload/08_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/08_page.jpg",
       "markers": {
         "TL": {
           "id": 36,
@@ -369,23 +357,49 @@
       },
       "tiles": [
         {
-          "clip_id": "1e2e8233181a",
+          "clip_id": "5552e13567db",
           "slot_num": 1,
-          "x_mm": 110.771,
-          "y_mm": 66.83,
-          "w_mm": 75.472,
-          "h_mm": 44.302,
-          "ar_video_url": "clips/1e2e8233181a.mp4",
-          "full_page_url": "v/1e2e8233181a.html",
+          "x_mm": 36.587,
+          "y_mm": 65.841,
+          "w_mm": 69.417,
+          "h_mm": 40.852,
+          "ar_video_url": "clips/5552e13567db.mp4",
+          "full_page_url": "v/5552e13567db.html",
           "is_360": false,
           "youtube_url": "",
-          "caption": "Salt air and quiet coastal light."
+          "caption": "Slow afternoons worth keeping."
+        },
+        {
+          "clip_id": "bb36abc362b0",
+          "slot_num": 2,
+          "x_mm": 113.932,
+          "y_mm": 71.078,
+          "w_mm": 69.166,
+          "h_mm": 40.367,
+          "ar_video_url": "clips/bb36abc362b0.mp4",
+          "full_page_url": "v/bb36abc362b0.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Sunlight softening every corner."
+        },
+        {
+          "clip_id": "2864a556a7f3",
+          "slot_num": 3,
+          "x_mm": 191.001,
+          "y_mm": 67.421,
+          "w_mm": 68.785,
+          "h_mm": 39.686,
+          "ar_video_url": "clips/2864a556a7f3.mp4",
+          "full_page_url": "v/2864a556a7f3.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Every turn brought open sky."
         }
       ]
     },
     "10": {
       "page_num": 10,
-      "printo_jpeg": "output/printo_upload/09_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/09_page.jpg",
       "markers": {
         "TL": {
           "id": 40,
@@ -490,49 +504,62 @@
       },
       "tiles": [
         {
-          "clip_id": "d53047f4c7c2",
+          "clip_id": "1e2e8233181a",
           "slot_num": 1,
-          "x_mm": 11.997,
-          "y_mm": 30.705,
-          "w_mm": 58.167,
-          "h_mm": 58.168,
-          "ar_video_url": "clips/d53047f4c7c2.mp4",
-          "full_page_url": "v/d53047f4c7c2.html",
+          "x_mm": 4.002,
+          "y_mm": 21.006,
+          "w_mm": 143.248,
+          "h_mm": 80.579,
+          "ar_video_url": "clips/1e2e8233181a.mp4",
+          "full_page_url": "v/1e2e8233181a.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Salt air and quiet coastal light."
+        },
+        {
+          "clip_id": "e74542fb99d6",
+          "slot_num": 2,
+          "x_mm": 149.746,
+          "y_mm": 21.006,
+          "w_mm": 143.248,
+          "h_mm": 80.579,
+          "ar_video_url": "clips/e74542fb99d6.mp4",
+          "full_page_url": "v/e74542fb99d6.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Easy steps toward the water."
+        },
+        {
+          "clip_id": "bfa859a63f66",
+          "slot_num": 3,
+          "x_mm": 104.569,
+          "y_mm": 104.082,
+          "w_mm": 55.158,
+          "h_mm": 73.547,
+          "ar_video_url": "clips/bfa859a63f66.mp4",
+          "full_page_url": "v/bfa859a63f66.html",
           "is_360": false,
           "youtube_url": "",
           "caption": "Sunlight softening every corner."
         },
         {
-          "clip_id": "fc8f5ffb9bcb",
-          "slot_num": 2,
-          "x_mm": 74.162,
-          "y_mm": 30.705,
-          "w_mm": 103.419,
-          "h_mm": 58.168,
-          "ar_video_url": "clips/fc8f5ffb9bcb.mp4",
-          "full_page_url": "v/fc8f5ffb9bcb.html",
+          "clip_id": "082c76157be9",
+          "slot_num": 4,
+          "x_mm": 162.223,
+          "y_mm": 104.082,
+          "w_mm": 130.758,
+          "h_mm": 73.547,
+          "ar_video_url": "clips/082c76157be9.mp4",
+          "full_page_url": "v/082c76157be9.html",
           "is_360": false,
           "youtube_url": "",
-          "caption": "Slow afternoons worth keeping."
-        },
-        {
-          "clip_id": "a6cc8efb42f1",
-          "slot_num": 3,
-          "x_mm": 181.579,
-          "y_mm": 30.705,
-          "w_mm": 103.419,
-          "h_mm": 58.168,
-          "ar_video_url": "clips/a6cc8efb42f1.mp4",
-          "full_page_url": "v/a6cc8efb42f1.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Footprints faded, laughter stayed."
+          "caption": "Waves rolling in, zero hurry."
         }
       ]
     },
     "11": {
       "page_num": 11,
-      "printo_jpeg": "output/printo_upload/10_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/10_page.jpg",
       "markers": {
         "TL": {
           "id": 44,
@@ -637,356 +664,209 @@
       },
       "tiles": [
         {
-          "clip_id": "082c76157be9",
+          "clip_id": "d53047f4c7c2",
           "slot_num": 1,
-          "x_mm": 12.001,
-          "y_mm": 42.041,
-          "w_mm": 93.187,
-          "h_mm": 52.417,
-          "ar_video_url": "clips/082c76157be9.mp4",
-          "full_page_url": "v/082c76157be9.html",
+          "x_mm": 4.006,
+          "y_mm": 24.904,
+          "w_mm": 62.326,
+          "h_mm": 62.327,
+          "ar_video_url": "clips/d53047f4c7c2.mp4",
+          "full_page_url": "v/d53047f4c7c2.html",
           "is_360": false,
           "youtube_url": "",
-          "caption": "Waves rolling in, zero hurry."
+          "caption": "Sunlight softening every corner."
+        },
+        {
+          "clip_id": "a6cc8efb42f1",
+          "slot_num": 2,
+          "x_mm": 68.829,
+          "y_mm": 24.904,
+          "w_mm": 110.857,
+          "h_mm": 62.327,
+          "ar_video_url": "clips/a6cc8efb42f1.mp4",
+          "full_page_url": "v/a6cc8efb42f1.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Footprints faded, laughter stayed."
         },
         {
           "clip_id": "fa17c976626f",
-          "slot_num": 2,
-          "x_mm": 109.186,
-          "y_mm": 42.041,
-          "w_mm": 93.187,
-          "h_mm": 52.417,
+          "slot_num": 3,
+          "x_mm": 182.183,
+          "y_mm": 24.904,
+          "w_mm": 110.807,
+          "h_mm": 62.327,
           "ar_video_url": "clips/fa17c976626f.mp4",
           "full_page_url": "v/fa17c976626f.html",
           "is_360": false,
           "youtube_url": "",
           "caption": "Morning breeze along the shoreline."
+        }
+      ]
+    },
+    "15": {
+      "page_num": 15,
+      "printo_jpeg": "output/layflat_printo_upload/14_page.jpg",
+      "markers": {
+        "TL": {
+          "id": 60,
+          "center_mm": [
+            11.5,
+            11.5
+          ],
+          "corners_mm": [
+            [
+              5.75,
+              5.75
+            ],
+            [
+              17.25,
+              5.75
+            ],
+            [
+              17.25,
+              17.25
+            ],
+            [
+              5.75,
+              17.25
+            ]
+          ]
         },
-        {
-          "clip_id": "aa2b09b2ccb5",
-          "slot_num": 3,
-          "x_mm": 206.372,
-          "y_mm": 42.041,
-          "w_mm": 78.627,
-          "h_mm": 52.417,
-          "ar_video_url": "clips/aa2b09b2ccb5_flat.mp4",
-          "full_page_url": "v/aa2b09b2ccb5.html",
-          "is_360": true,
-          "youtube_url": "https://youtu.be/K6qqDkyBHrQ",
-          "caption": "Salt air and quiet coastal light."
+        "TR": {
+          "id": 61,
+          "center_mm": [
+            285.5,
+            11.5
+          ],
+          "corners_mm": [
+            [
+              279.75,
+              5.75
+            ],
+            [
+              291.25,
+              5.75
+            ],
+            [
+              291.25,
+              17.25
+            ],
+            [
+              279.75,
+              17.25
+            ]
+          ]
         },
+        "BR": {
+          "id": 62,
+          "center_mm": [
+            285.5,
+            198.5
+          ],
+          "corners_mm": [
+            [
+              279.75,
+              192.75
+            ],
+            [
+              291.25,
+              192.75
+            ],
+            [
+              291.25,
+              204.25
+            ],
+            [
+              279.75,
+              204.25
+            ]
+          ]
+        },
+        "BL": {
+          "id": 63,
+          "center_mm": [
+            11.5,
+            198.5
+          ],
+          "corners_mm": [
+            [
+              5.75,
+              192.75
+            ],
+            [
+              17.25,
+              192.75
+            ],
+            [
+              17.25,
+              204.25
+            ],
+            [
+              5.75,
+              204.25
+            ]
+          ]
+        }
+      },
+      "tiles": [
         {
-          "clip_id": "929550d6eed8",
-          "slot_num": 4,
-          "x_mm": 11.997,
-          "y_mm": 98.456,
-          "w_mm": 83.199,
-          "h_mm": 55.468,
-          "ar_video_url": "clips/929550d6eed8_flat.mp4",
-          "full_page_url": "v/929550d6eed8.html",
-          "is_360": true,
-          "youtube_url": "https://youtu.be/wcEyyhslFDI",
+          "clip_id": "6101a2ea9401",
+          "slot_num": 1,
+          "x_mm": 46.798,
+          "y_mm": 85.859,
+          "w_mm": 24.949,
+          "h_mm": 44.356,
+          "ar_video_url": "clips/6101a2ea9401.mp4",
+          "full_page_url": "v/6101a2ea9401.html",
+          "is_360": false,
+          "youtube_url": "",
           "caption": "Morning breeze along the shoreline."
         },
         {
-          "clip_id": "f11e84089777",
-          "slot_num": 5,
-          "x_mm": 99.194,
-          "y_mm": 98.456,
-          "w_mm": 98.607,
-          "h_mm": 55.468,
-          "ar_video_url": "clips/f11e84089777.mp4",
-          "full_page_url": "v/f11e84089777.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Wide horizons and bright skies."
-        },
-        {
-          "clip_id": "255a661e6dd9",
-          "slot_num": 6,
-          "x_mm": 201.799,
-          "y_mm": 98.456,
-          "w_mm": 83.199,
-          "h_mm": 55.468,
-          "ar_video_url": "clips/255a661e6dd9_flat.mp4",
-          "full_page_url": "v/255a661e6dd9.html",
-          "is_360": true,
-          "youtube_url": "https://youtu.be/S0hwZOCetJM",
-          "caption": "Waves rolling in, zero hurry."
-        }
-      ]
-    },
-    "12": {
-      "page_num": 12,
-      "printo_jpeg": "output/printo_upload/11_page.jpg",
-      "markers": {
-        "TL": {
-          "id": 48,
-          "center_mm": [
-            11.5,
-            11.5
-          ],
-          "corners_mm": [
-            [
-              5.75,
-              5.75
-            ],
-            [
-              17.25,
-              5.75
-            ],
-            [
-              17.25,
-              17.25
-            ],
-            [
-              5.75,
-              17.25
-            ]
-          ]
-        },
-        "TR": {
-          "id": 49,
-          "center_mm": [
-            285.5,
-            11.5
-          ],
-          "corners_mm": [
-            [
-              279.75,
-              5.75
-            ],
-            [
-              291.25,
-              5.75
-            ],
-            [
-              291.25,
-              17.25
-            ],
-            [
-              279.75,
-              17.25
-            ]
-          ]
-        },
-        "BR": {
-          "id": 50,
-          "center_mm": [
-            285.5,
-            198.5
-          ],
-          "corners_mm": [
-            [
-              279.75,
-              192.75
-            ],
-            [
-              291.25,
-              192.75
-            ],
-            [
-              291.25,
-              204.25
-            ],
-            [
-              279.75,
-              204.25
-            ]
-          ]
-        },
-        "BL": {
-          "id": 51,
-          "center_mm": [
-            11.5,
-            198.5
-          ],
-          "corners_mm": [
-            [
-              5.75,
-              192.75
-            ],
-            [
-              17.25,
-              192.75
-            ],
-            [
-              17.25,
-              204.25
-            ],
-            [
-              5.75,
-              204.25
-            ]
-          ]
-        }
-      },
-      "tiles": [
-        {
-          "clip_id": "bb36abc362b0",
-          "slot_num": 1,
-          "x_mm": 12.006,
-          "y_mm": 64.464,
-          "w_mm": 109.418,
-          "h_mm": 61.546,
-          "ar_video_url": "clips/bb36abc362b0.mp4",
-          "full_page_url": "v/bb36abc362b0.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Sunlight softening every corner."
-        },
-        {
-          "clip_id": "e74542fb99d6",
+          "clip_id": "076534930b6c",
           "slot_num": 2,
-          "x_mm": 125.421,
-          "y_mm": 64.464,
-          "w_mm": 109.418,
-          "h_mm": 61.546,
-          "ar_video_url": "clips/e74542fb99d6.mp4",
-          "full_page_url": "v/e74542fb99d6.html",
+          "x_mm": 74.245,
+          "y_mm": 85.859,
+          "w_mm": 78.85,
+          "h_mm": 44.356,
+          "ar_video_url": "clips/076534930b6c.mp4",
+          "full_page_url": "v/076534930b6c.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Ch2 Vgp Snow"
+        },
+        {
+          "clip_id": "ab2809bb3abc",
+          "slot_num": 3,
+          "x_mm": 10.914,
+          "y_mm": 132.711,
+          "w_mm": 56.605,
+          "h_mm": 31.837,
+          "ar_video_url": "clips/ab2809bb3abc.mp4",
+          "full_page_url": "v/ab2809bb3abc.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Ch2 Vgp Snow"
+        },
+        {
+          "clip_id": "9cf847a0b88b",
+          "slot_num": 4,
+          "x_mm": 96.482,
+          "y_mm": 132.711,
+          "w_mm": 56.605,
+          "h_mm": 31.837,
+          "ar_video_url": "clips/9cf847a0b88b.mp4",
+          "full_page_url": "v/9cf847a0b88b.html",
           "is_360": false,
           "youtube_url": "",
           "caption": "Easy steps toward the water."
-        },
-        {
-          "clip_id": "bfa859a63f66",
-          "slot_num": 3,
-          "x_mm": 238.837,
-          "y_mm": 64.464,
-          "w_mm": 46.158,
-          "h_mm": 61.546,
-          "ar_video_url": "clips/bfa859a63f66.mp4",
-          "full_page_url": "v/bfa859a63f66.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Sunlight softening every corner."
-        }
-      ]
-    },
-    "14": {
-      "page_num": 14,
-      "printo_jpeg": "output/printo_upload/13_page.jpg",
-      "markers": {
-        "TL": {
-          "id": 56,
-          "center_mm": [
-            11.5,
-            11.5
-          ],
-          "corners_mm": [
-            [
-              5.75,
-              5.75
-            ],
-            [
-              17.25,
-              5.75
-            ],
-            [
-              17.25,
-              17.25
-            ],
-            [
-              5.75,
-              17.25
-            ]
-          ]
-        },
-        "TR": {
-          "id": 57,
-          "center_mm": [
-            285.5,
-            11.5
-          ],
-          "corners_mm": [
-            [
-              279.75,
-              5.75
-            ],
-            [
-              291.25,
-              5.75
-            ],
-            [
-              291.25,
-              17.25
-            ],
-            [
-              279.75,
-              17.25
-            ]
-          ]
-        },
-        "BR": {
-          "id": 58,
-          "center_mm": [
-            285.5,
-            198.5
-          ],
-          "corners_mm": [
-            [
-              279.75,
-              192.75
-            ],
-            [
-              291.25,
-              192.75
-            ],
-            [
-              291.25,
-              204.25
-            ],
-            [
-              279.75,
-              204.25
-            ]
-          ]
-        },
-        "BL": {
-          "id": 59,
-          "center_mm": [
-            11.5,
-            198.5
-          ],
-          "corners_mm": [
-            [
-              5.75,
-              192.75
-            ],
-            [
-              17.25,
-              192.75
-            ],
-            [
-              17.25,
-              204.25
-            ],
-            [
-              5.75,
-              204.25
-            ]
-          ]
-        }
-      },
-      "tiles": [
-        {
-          "clip_id": "617c4754eae7",
-          "slot_num": 1,
-          "x_mm": 175.002,
-          "y_mm": 0,
-          "w_mm": 121.998,
-          "h_mm": 210,
-          "ar_video_url": "clips/617c4754eae7.mp4",
-          "full_page_url": "v/617c4754eae7.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Golden moments by the bay."
         }
       ]
     },
     "16": {
       "page_num": 16,
-      "printo_jpeg": "output/printo_upload/15_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/15_page.jpg",
       "markers": {
         "TL": {
           "id": 64,
@@ -1091,38 +971,12 @@
       },
       "tiles": [
         {
-          "clip_id": "6101a2ea9401",
-          "slot_num": 1,
-          "x_mm": 14.56,
-          "y_mm": 67.619,
-          "w_mm": 22.002,
-          "h_mm": 39.118,
-          "ar_video_url": "clips/6101a2ea9401.mp4",
-          "full_page_url": "v/6101a2ea9401.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Morning breeze along the shoreline."
-        },
-        {
-          "clip_id": "9cf847a0b88b",
-          "slot_num": 2,
-          "x_mm": 73.893,
-          "y_mm": 67.619,
-          "w_mm": 69.54,
-          "h_mm": 39.118,
-          "ar_video_url": "clips/9cf847a0b88b.mp4",
-          "full_page_url": "v/9cf847a0b88b.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Easy steps toward the water."
-        },
-        {
           "clip_id": "817bd3f22826",
-          "slot_num": 3,
-          "x_mm": 14.99,
-          "y_mm": 110.734,
-          "w_mm": 94.209,
-          "h_mm": 52.992,
+          "slot_num": 1,
+          "x_mm": 17.826,
+          "y_mm": 22.912,
+          "w_mm": 85.039,
+          "h_mm": 47.833,
           "ar_video_url": "clips/817bd3f22826.mp4",
           "full_page_url": "v/817bd3f22826.html",
           "is_360": false,
@@ -1131,22 +985,35 @@
         },
         {
           "clip_id": "d66a262a856e",
-          "slot_num": 4,
-          "x_mm": 113.197,
-          "y_mm": 110.734,
-          "w_mm": 29.807,
-          "h_mm": 52.992,
+          "slot_num": 2,
+          "x_mm": 105.263,
+          "y_mm": 22.912,
+          "w_mm": 26.905,
+          "h_mm": 47.833,
           "ar_video_url": "clips/d66a262a856e.mp4",
           "full_page_url": "v/d66a262a856e.html",
           "is_360": false,
           "youtube_url": "",
           "caption": "Sunlight softening every corner."
+        },
+        {
+          "clip_id": "c904b6a9a240",
+          "slot_num": 3,
+          "x_mm": 68.159,
+          "y_mm": 142.898,
+          "w_mm": 64.009,
+          "h_mm": 36.005,
+          "ar_video_url": "clips/c904b6a9a240.mp4",
+          "full_page_url": "v/c904b6a9a240.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Easy steps toward the water."
         }
       ]
     },
     "17": {
       "page_num": 17,
-      "printo_jpeg": "output/printo_upload/16_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/16_page.jpg",
       "markers": {
         "TL": {
           "id": 68,
@@ -1253,10 +1120,10 @@
         {
           "clip_id": "5eb57d88903e",
           "slot_num": 1,
-          "x_mm": 96.176,
-          "y_mm": 62.935,
-          "w_mm": 25.727,
-          "h_mm": 45.736,
+          "x_mm": 63.339,
+          "y_mm": 54.62,
+          "w_mm": 37.234,
+          "h_mm": 63.294,
           "ar_video_url": "clips/5eb57d88903e.mp4",
           "full_page_url": "v/5eb57d88903e.html",
           "is_360": false,
@@ -1267,7 +1134,7 @@
     },
     "18": {
       "page_num": 18,
-      "printo_jpeg": "output/printo_upload/17_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/17_page.jpg",
       "markers": {
         "TL": {
           "id": 72,
@@ -1374,21 +1241,47 @@
         {
           "clip_id": "ef2fb97d03db",
           "slot_num": 1,
-          "x_mm": 143.598,
-          "y_mm": 57.362,
-          "w_mm": 37.128,
-          "h_mm": 63.237,
+          "x_mm": 42.259,
+          "y_mm": 57.316,
+          "w_mm": 47.249,
+          "h_mm": 83.998,
           "ar_video_url": "clips/ef2fb97d03db.mp4",
           "full_page_url": "v/ef2fb97d03db.html",
           "is_360": false,
           "youtube_url": "",
           "caption": "Waves rolling in, zero hurry."
+        },
+        {
+          "clip_id": "da2a8efb0480",
+          "slot_num": 2,
+          "x_mm": 157.742,
+          "y_mm": 57.316,
+          "w_mm": 47.249,
+          "h_mm": 83.998,
+          "ar_video_url": "clips/da2a8efb0480.mp4",
+          "full_page_url": "v/da2a8efb0480.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Wide horizons and bright skies."
+        },
+        {
+          "clip_id": "6dc9868945d0",
+          "slot_num": 3,
+          "x_mm": 207.488,
+          "y_mm": 57.316,
+          "w_mm": 47.249,
+          "h_mm": 83.998,
+          "ar_video_url": "clips/6dc9868945d0.mp4",
+          "full_page_url": "v/6dc9868945d0.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Every turn brought open sky."
         }
       ]
     },
     "19": {
       "page_num": 19,
-      "printo_jpeg": "output/printo_upload/18_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/18_page.jpg",
       "markers": {
         "TL": {
           "id": 76,
@@ -1493,38 +1386,12 @@
       },
       "tiles": [
         {
-          "clip_id": "da2a8efb0480",
-          "slot_num": 1,
-          "x_mm": 53.239,
-          "y_mm": 27.984,
-          "w_mm": 41.147,
-          "h_mm": 73.15,
-          "ar_video_url": "clips/da2a8efb0480.mp4",
-          "full_page_url": "v/da2a8efb0480.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Wide horizons and bright skies."
-        },
-        {
-          "clip_id": "6dc9868945d0",
-          "slot_num": 2,
-          "x_mm": 98.384,
-          "y_mm": 27.984,
-          "w_mm": 41.147,
-          "h_mm": 73.15,
-          "ar_video_url": "clips/6dc9868945d0.mp4",
-          "full_page_url": "v/6dc9868945d0.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Every turn brought open sky."
-        },
-        {
           "clip_id": "14f832c02543",
-          "slot_num": 3,
-          "x_mm": 143.529,
-          "y_mm": 27.984,
-          "w_mm": 41.147,
-          "h_mm": 73.15,
+          "slot_num": 1,
+          "x_mm": 9.967,
+          "y_mm": 21.568,
+          "w_mm": 47.249,
+          "h_mm": 83.998,
           "ar_video_url": "clips/14f832c02543.mp4",
           "full_page_url": "v/14f832c02543.html",
           "is_360": false,
@@ -1532,12 +1399,25 @@
           "caption": "Cool shade and ocean whispers."
         },
         {
+          "clip_id": "8975533ae9fb",
+          "slot_num": 2,
+          "x_mm": 59.713,
+          "y_mm": 21.568,
+          "w_mm": 47.249,
+          "h_mm": 83.998,
+          "ar_video_url": "clips/8975533ae9fb.mp4",
+          "full_page_url": "v/8975533ae9fb.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Cool shade and ocean whispers."
+        },
+        {
           "clip_id": "8243691b69a0",
-          "slot_num": 4,
-          "x_mm": 116.797,
-          "y_mm": 105.132,
-          "w_mm": 111.737,
-          "h_mm": 62.848,
+          "slot_num": 3,
+          "x_mm": 4.01,
+          "y_mm": 108.063,
+          "w_mm": 122.598,
+          "h_mm": 69,
           "ar_video_url": "clips/8243691b69a0.mp4",
           "full_page_url": "v/8243691b69a0.html",
           "is_360": false,
@@ -1546,22 +1426,35 @@
         },
         {
           "clip_id": "a055e8883996",
-          "slot_num": 5,
-          "x_mm": 232.532,
-          "y_mm": 105.132,
-          "w_mm": 35.347,
-          "h_mm": 62.848,
+          "slot_num": 4,
+          "x_mm": 129.105,
+          "y_mm": 108.063,
+          "w_mm": 38.807,
+          "h_mm": 69,
           "ar_video_url": "clips/a055e8883996.mp4",
           "full_page_url": "v/a055e8883996.html",
           "is_360": false,
           "youtube_url": "",
           "caption": "Footprints faded, laughter stayed."
+        },
+        {
+          "clip_id": "9853a757b2e4",
+          "slot_num": 5,
+          "x_mm": 170.409,
+          "y_mm": 108.063,
+          "w_mm": 122.577,
+          "h_mm": 69,
+          "ar_video_url": "clips/9853a757b2e4.mp4",
+          "full_page_url": "v/9853a757b2e4.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Golden moments by the bay."
         }
       ]
     },
     "20": {
       "page_num": 20,
-      "printo_jpeg": "output/printo_upload/19_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/19_page.jpg",
       "markers": {
         "TL": {
           "id": 80,
@@ -1666,38 +1559,12 @@
       },
       "tiles": [
         {
-          "clip_id": "199421276f54",
-          "slot_num": 1,
-          "x_mm": 12.001,
-          "y_mm": 29.729,
-          "w_mm": 134.5,
-          "h_mm": 75.66,
-          "ar_video_url": "clips/199421276f54.mp4",
-          "full_page_url": "v/199421276f54.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Salt air and quiet coastal light."
-        },
-        {
-          "clip_id": "9853a757b2e4",
-          "slot_num": 2,
-          "x_mm": 150.499,
-          "y_mm": 29.729,
-          "w_mm": 134.5,
-          "h_mm": 75.66,
-          "ar_video_url": "clips/9853a757b2e4.mp4",
-          "full_page_url": "v/9853a757b2e4.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Golden moments by the bay."
-        },
-        {
           "clip_id": "3426092814cc",
-          "slot_num": 3,
-          "x_mm": 12.006,
-          "y_mm": 109.386,
-          "w_mm": 101.079,
-          "h_mm": 56.849,
+          "slot_num": 1,
+          "x_mm": 16.094,
+          "y_mm": 24.516,
+          "w_mm": 149.337,
+          "h_mm": 83.998,
           "ar_video_url": "clips/3426092814cc.mp4",
           "full_page_url": "v/3426092814cc.html",
           "is_360": false,
@@ -1706,11 +1573,11 @@
         },
         {
           "clip_id": "6e2328b25f22",
-          "slot_num": 4,
-          "x_mm": 117.083,
-          "y_mm": 109.386,
-          "w_mm": 31.977,
-          "h_mm": 56.849,
+          "slot_num": 2,
+          "x_mm": 167.928,
+          "y_mm": 24.516,
+          "w_mm": 47.237,
+          "h_mm": 83.998,
           "ar_video_url": "clips/6e2328b25f22.mp4",
           "full_page_url": "v/6e2328b25f22.html",
           "is_360": false,
@@ -1721,7 +1588,7 @@
     },
     "21": {
       "page_num": 21,
-      "printo_jpeg": "output/printo_upload/20_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/20_page.jpg",
       "markers": {
         "TL": {
           "id": 84,
@@ -1828,10 +1695,10 @@
         {
           "clip_id": "d0132e1f96d3",
           "slot_num": 1,
-          "x_mm": 243.798,
-          "y_mm": 26.508,
-          "w_mm": 41.188,
-          "h_mm": 73.229,
+          "x_mm": 165.543,
+          "y_mm": 57.316,
+          "w_mm": 47.249,
+          "h_mm": 83.998,
           "ar_video_url": "clips/d0132e1f96d3.mp4",
           "full_page_url": "v/d0132e1f96d3.html",
           "is_360": false,
@@ -1841,10 +1708,10 @@
         {
           "clip_id": "5da801e1296a",
           "slot_num": 2,
-          "x_mm": 12.006,
-          "y_mm": 103.735,
-          "w_mm": 36.967,
-          "h_mm": 65.717,
+          "x_mm": 215.289,
+          "y_mm": 57.316,
+          "w_mm": 47.249,
+          "h_mm": 83.998,
           "ar_video_url": "clips/5da801e1296a.mp4",
           "full_page_url": "v/5da801e1296a.html",
           "is_360": false,
@@ -1855,7 +1722,7 @@
     },
     "22": {
       "page_num": 22,
-      "printo_jpeg": "output/printo_upload/21_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/21_page.jpg",
       "markers": {
         "TL": {
           "id": 88,
@@ -1960,170 +1827,49 @@
       },
       "tiles": [
         {
-          "clip_id": "d58f40f3c444",
+          "clip_id": "137ea5ab8ad5",
           "slot_num": 1,
-          "x_mm": 184.386,
-          "y_mm": 36.335,
-          "w_mm": 100.608,
-          "h_mm": 56.589,
-          "ar_video_url": "clips/d58f40f3c444.mp4",
-          "full_page_url": "v/d58f40f3c444.html",
+          "x_mm": 42.379,
+          "y_mm": 57.316,
+          "w_mm": 47.249,
+          "h_mm": 83.998,
+          "ar_video_url": "clips/137ea5ab8ad5.mp4",
+          "full_page_url": "v/137ea5ab8ad5.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Cool shade and ocean whispers."
+        },
+        {
+          "clip_id": "68cb05538538",
+          "slot_num": 2,
+          "x_mm": 92.125,
+          "y_mm": 57.316,
+          "w_mm": 47.249,
+          "h_mm": 83.998,
+          "ar_video_url": "clips/68cb05538538.mp4",
+          "full_page_url": "v/68cb05538538.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Ripples answering the oar."
+        },
+        {
+          "clip_id": "617c4754eae7",
+          "slot_num": 3,
+          "x_mm": 141.871,
+          "y_mm": 57.316,
+          "w_mm": 47.249,
+          "h_mm": 83.998,
+          "ar_video_url": "clips/617c4754eae7.mp4",
+          "full_page_url": "v/617c4754eae7.html",
           "is_360": false,
           "youtube_url": "",
           "caption": "Golden moments by the bay."
         }
       ]
     },
-    "23": {
-      "page_num": 23,
-      "printo_jpeg": "output/printo_upload/22_page.jpg",
-      "markers": {
-        "TL": {
-          "id": 92,
-          "center_mm": [
-            11.5,
-            11.5
-          ],
-          "corners_mm": [
-            [
-              5.75,
-              5.75
-            ],
-            [
-              17.25,
-              5.75
-            ],
-            [
-              17.25,
-              17.25
-            ],
-            [
-              5.75,
-              17.25
-            ]
-          ]
-        },
-        "TR": {
-          "id": 93,
-          "center_mm": [
-            285.5,
-            11.5
-          ],
-          "corners_mm": [
-            [
-              279.75,
-              5.75
-            ],
-            [
-              291.25,
-              5.75
-            ],
-            [
-              291.25,
-              17.25
-            ],
-            [
-              279.75,
-              17.25
-            ]
-          ]
-        },
-        "BR": {
-          "id": 94,
-          "center_mm": [
-            285.5,
-            198.5
-          ],
-          "corners_mm": [
-            [
-              279.75,
-              192.75
-            ],
-            [
-              291.25,
-              192.75
-            ],
-            [
-              291.25,
-              204.25
-            ],
-            [
-              279.75,
-              204.25
-            ]
-          ]
-        },
-        "BL": {
-          "id": 95,
-          "center_mm": [
-            11.5,
-            198.5
-          ],
-          "corners_mm": [
-            [
-              5.75,
-              192.75
-            ],
-            [
-              17.25,
-              192.75
-            ],
-            [
-              17.25,
-              204.25
-            ],
-            [
-              5.75,
-              204.25
-            ]
-          ]
-        }
-      },
-      "tiles": [
-        {
-          "clip_id": "d4893693edbe",
-          "slot_num": 1,
-          "x_mm": 12.006,
-          "y_mm": 24.743,
-          "w_mm": 122.089,
-          "h_mm": 68.669,
-          "ar_video_url": "clips/d4893693edbe.mp4",
-          "full_page_url": "v/d4893693edbe.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Ripples answering the oar."
-        },
-        {
-          "clip_id": "c904b6a9a240",
-          "slot_num": 2,
-          "x_mm": 108.26,
-          "y_mm": 97.41,
-          "w_mm": 131.217,
-          "h_mm": 73.808,
-          "ar_video_url": "clips/c904b6a9a240.mp4",
-          "full_page_url": "v/c904b6a9a240.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Easy steps toward the water."
-        },
-        {
-          "clip_id": "8975533ae9fb",
-          "slot_num": 3,
-          "x_mm": 243.475,
-          "y_mm": 97.41,
-          "w_mm": 41.519,
-          "h_mm": 73.808,
-          "ar_video_url": "clips/8975533ae9fb.mp4",
-          "full_page_url": "v/8975533ae9fb.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Cool shade and ocean whispers."
-        }
-      ]
-    },
     "24": {
       "page_num": 24,
-      "printo_jpeg": "output/printo_upload/23_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/23_page.jpg",
       "markers": {
         "TL": {
           "id": 96,
@@ -2228,39 +1974,39 @@
       },
       "tiles": [
         {
-          "clip_id": "137ea5ab8ad5",
+          "clip_id": "d58f40f3c444",
           "slot_num": 1,
-          "x_mm": 111.299,
-          "y_mm": 30.333,
-          "w_mm": 83.997,
-          "h_mm": 149.331,
-          "ar_video_url": "clips/137ea5ab8ad5.mp4",
-          "full_page_url": "v/137ea5ab8ad5.html",
+          "x_mm": 8.095,
+          "y_mm": 24.049,
+          "w_mm": 149.337,
+          "h_mm": 83.998,
+          "ar_video_url": "clips/d58f40f3c444.mp4",
+          "full_page_url": "v/d58f40f3c444.html",
           "is_360": false,
           "youtube_url": "",
-          "caption": "Cool shade and ocean whispers."
+          "caption": "Golden moments by the bay."
         },
         {
-          "clip_id": "68cb05538538",
+          "clip_id": "d4893693edbe",
           "slot_num": 2,
-          "x_mm": 199.794,
-          "y_mm": 30.333,
-          "w_mm": 83.997,
-          "h_mm": 149.331,
-          "ar_video_url": "clips/68cb05538538.mp4",
-          "full_page_url": "v/68cb05538538.html",
+          "x_mm": 179.132,
+          "y_mm": 110.544,
+          "w_mm": 113.85,
+          "h_mm": 64.039,
+          "ar_video_url": "clips/d4893693edbe.mp4",
+          "full_page_url": "v/d4893693edbe.html",
           "is_360": false,
           "youtube_url": "",
           "caption": "Ripples answering the oar."
         }
       ]
     },
-    "26": {
-      "page_num": 26,
-      "printo_jpeg": "output/printo_upload/25_page.jpg",
+    "25": {
+      "page_num": 25,
+      "printo_jpeg": "output/layflat_printo_upload/24_page.jpg",
       "markers": {
         "TL": {
-          "id": 104,
+          "id": 100,
           "center_mm": [
             11.5,
             11.5
@@ -2285,7 +2031,7 @@
           ]
         },
         "TR": {
-          "id": 105,
+          "id": 101,
           "center_mm": [
             285.5,
             11.5
@@ -2310,7 +2056,7 @@
           ]
         },
         "BR": {
-          "id": 106,
+          "id": 102,
           "center_mm": [
             285.5,
             198.5
@@ -2335,7 +2081,7 @@
           ]
         },
         "BL": {
-          "id": 107,
+          "id": 103,
           "center_mm": [
             11.5,
             198.5
@@ -2362,23 +2108,23 @@
       },
       "tiles": [
         {
-          "clip_id": "df82449ea041",
+          "clip_id": "44a2a1fee80a",
           "slot_num": 1,
-          "x_mm": 175.002,
-          "y_mm": 0,
-          "w_mm": 121.998,
-          "h_mm": 210,
-          "ar_video_url": "clips/df82449ea041.mp4",
-          "full_page_url": "v/df82449ea041.html",
+          "x_mm": 4.01,
+          "y_mm": 32.561,
+          "w_mm": 130.829,
+          "h_mm": 73.588,
+          "ar_video_url": "clips/44a2a1fee80a.mp4",
+          "full_page_url": "v/44a2a1fee80a.html",
           "is_360": false,
-          "youtube_url": "https://youtu.be/2z_oIFvur54",
-          "caption": "Wide horizons and bright skies."
+          "youtube_url": "",
+          "caption": "Ch2 Vgp Snow"
         }
       ]
     },
     "28": {
       "page_num": 28,
-      "printo_jpeg": "output/printo_upload/27_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/27_page.jpg",
       "markers": {
         "TL": {
           "id": 112,
@@ -2483,144 +2229,36 @@
       },
       "tiles": [
         {
-          "clip_id": "31ca13dadbb9",
+          "clip_id": "2efa44ff753a",
           "slot_num": 1,
-          "x_mm": 99.198,
-          "y_mm": 27.232,
-          "w_mm": 30.282,
-          "h_mm": 53.835,
-          "ar_video_url": "clips/31ca13dadbb9.mp4",
-          "full_page_url": "v/31ca13dadbb9.html",
-          "is_360": false,
-          "youtube_url": "",
-          "caption": "Slow afternoons worth keeping."
-        }
-      ]
-    },
-    "30": {
-      "page_num": 30,
-      "printo_jpeg": "output/printo_upload/29_page.jpg",
-      "markers": {
-        "TL": {
-          "id": 120,
-          "center_mm": [
-            11.5,
-            11.5
-          ],
-          "corners_mm": [
-            [
-              5.75,
-              5.75
-            ],
-            [
-              17.25,
-              5.75
-            ],
-            [
-              17.25,
-              17.25
-            ],
-            [
-              5.75,
-              17.25
-            ]
-          ]
-        },
-        "TR": {
-          "id": 121,
-          "center_mm": [
-            285.5,
-            11.5
-          ],
-          "corners_mm": [
-            [
-              279.75,
-              5.75
-            ],
-            [
-              291.25,
-              5.75
-            ],
-            [
-              291.25,
-              17.25
-            ],
-            [
-              279.75,
-              17.25
-            ]
-          ]
-        },
-        "BR": {
-          "id": 122,
-          "center_mm": [
-            285.5,
-            198.5
-          ],
-          "corners_mm": [
-            [
-              279.75,
-              192.75
-            ],
-            [
-              291.25,
-              192.75
-            ],
-            [
-              291.25,
-              204.25
-            ],
-            [
-              279.75,
-              204.25
-            ]
-          ]
-        },
-        "BL": {
-          "id": 123,
-          "center_mm": [
-            11.5,
-            198.5
-          ],
-          "corners_mm": [
-            [
-              5.75,
-              192.75
-            ],
-            [
-              17.25,
-              192.75
-            ],
-            [
-              17.25,
-              204.25
-            ],
-            [
-              5.75,
-              204.25
-            ]
-          ]
-        }
-      },
-      "tiles": [
-        {
-          "clip_id": "fc882e7fdbff",
-          "slot_num": 1,
-          "x_mm": 33.478,
-          "y_mm": 53.236,
-          "w_mm": 47.249,
+          "x_mm": 132.784,
+          "y_mm": 112.065,
+          "w_mm": 47.208,
           "h_mm": 83.998,
-          "ar_video_url": "clips/fc882e7fdbff.mp4",
-          "full_page_url": "v/fc882e7fdbff.html",
+          "ar_video_url": "clips/2efa44ff753a.mp4",
+          "full_page_url": "v/2efa44ff753a.html",
           "is_360": false,
           "youtube_url": "",
-          "caption": "Golden moments by the bay."
+          "caption": "Ch3 Vandalur"
+        },
+        {
+          "clip_id": "1a04f16395c5",
+          "slot_num": 2,
+          "x_mm": 182.489,
+          "y_mm": 112.065,
+          "w_mm": 47.22,
+          "h_mm": 83.998,
+          "ar_video_url": "clips/1a04f16395c5.mp4",
+          "full_page_url": "v/1a04f16395c5.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Ch3 Vandalur"
         }
       ]
     },
     "32": {
       "page_num": 32,
-      "printo_jpeg": "output/printo_upload/31_page.jpg",
+      "printo_jpeg": "output/layflat_printo_upload/31_page.jpg",
       "markers": {
         "TL": {
           "id": 128,
@@ -2725,26 +2363,26 @@
       },
       "tiles": [
         {
-          "clip_id": "c9eaad76ba8a",
+          "clip_id": "df82449ea041",
           "slot_num": 1,
-          "x_mm": 131.588,
-          "y_mm": 41.426,
-          "w_mm": 33.815,
-          "h_mm": 57.268,
-          "ar_video_url": "clips/c9eaad76ba8a.mp4",
-          "full_page_url": "v/c9eaad76ba8a.html",
+          "x_mm": 25.003,
+          "y_mm": 22.912,
+          "w_mm": 26.661,
+          "h_mm": 47.398,
+          "ar_video_url": "clips/df82449ea041.mp4",
+          "full_page_url": "v/df82449ea041.html",
           "is_360": false,
-          "youtube_url": "",
-          "caption": "Ripples answering the oar."
+          "youtube_url": "https://youtu.be/2z_oIFvur54",
+          "caption": "Wide horizons and bright skies."
         }
       ]
     },
-    "34": {
-      "page_num": 34,
-      "printo_jpeg": "output/printo_upload/33_page.jpg",
+    "33": {
+      "page_num": 33,
+      "printo_jpeg": "output/layflat_printo_upload/32_page.jpg",
       "markers": {
         "TL": {
-          "id": 136,
+          "id": 132,
           "center_mm": [
             11.5,
             11.5
@@ -2769,7 +2407,7 @@
           ]
         },
         "TR": {
-          "id": 137,
+          "id": 133,
           "center_mm": [
             285.5,
             11.5
@@ -2794,7 +2432,7 @@
           ]
         },
         "BR": {
-          "id": 138,
+          "id": 134,
           "center_mm": [
             285.5,
             198.5
@@ -2819,7 +2457,7 @@
           ]
         },
         "BL": {
-          "id": 139,
+          "id": 135,
           "center_mm": [
             11.5,
             198.5
@@ -2846,26 +2484,39 @@
       },
       "tiles": [
         {
-          "clip_id": "5edb2c1fe67a",
+          "clip_id": "fc882e7fdbff",
           "slot_num": 1,
-          "x_mm": 71.814,
-          "y_mm": 9.996,
-          "w_mm": 72.583,
-          "h_mm": 40.825,
-          "ar_video_url": "clips/5edb2c1fe67a.mp4",
-          "full_page_url": "v/5edb2c1fe67a.html",
+          "x_mm": 137.964,
+          "y_mm": 68.644,
+          "w_mm": 74.497,
+          "h_mm": 41.925,
+          "ar_video_url": "clips/fc882e7fdbff.mp4",
+          "full_page_url": "v/fc882e7fdbff.html",
           "is_360": false,
           "youtube_url": "",
-          "caption": "Every turn brought open sky."
+          "caption": "Golden moments by the bay."
+        },
+        {
+          "clip_id": "31ca13dadbb9",
+          "slot_num": 2,
+          "x_mm": 214.958,
+          "y_mm": 68.644,
+          "w_mm": 74.534,
+          "h_mm": 41.925,
+          "ar_video_url": "clips/31ca13dadbb9.mp4",
+          "full_page_url": "v/31ca13dadbb9.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Slow afternoons worth keeping."
         }
       ]
     },
-    "42": {
-      "page_num": 42,
-      "printo_jpeg": "output/printo_upload/41_page.jpg",
+    "37": {
+      "page_num": 37,
+      "printo_jpeg": "output/layflat_printo_upload/36_page.jpg",
       "markers": {
         "TL": {
-          "id": 168,
+          "id": 148,
           "center_mm": [
             11.5,
             11.5
@@ -2890,7 +2541,7 @@
           ]
         },
         "TR": {
-          "id": 169,
+          "id": 149,
           "center_mm": [
             285.5,
             11.5
@@ -2915,7 +2566,7 @@
           ]
         },
         "BR": {
-          "id": 170,
+          "id": 150,
           "center_mm": [
             285.5,
             198.5
@@ -2940,7 +2591,128 @@
           ]
         },
         "BL": {
-          "id": 171,
+          "id": 151,
+          "center_mm": [
+            11.5,
+            198.5
+          ],
+          "corners_mm": [
+            [
+              5.75,
+              192.75
+            ],
+            [
+              17.25,
+              192.75
+            ],
+            [
+              17.25,
+              204.25
+            ],
+            [
+              5.75,
+              204.25
+            ]
+          ]
+        }
+      },
+      "tiles": [
+        {
+          "clip_id": "c9eaad76ba8a",
+          "slot_num": 1,
+          "x_mm": 10.91,
+          "y_mm": 18.232,
+          "w_mm": 37.414,
+          "h_mm": 66.519,
+          "ar_video_url": "clips/c9eaad76ba8a.mp4",
+          "full_page_url": "v/c9eaad76ba8a.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Ripples answering the oar."
+        }
+      ]
+    },
+    "43": {
+      "page_num": 43,
+      "printo_jpeg": "output/layflat_printo_upload/42_page.jpg",
+      "markers": {
+        "TL": {
+          "id": 172,
+          "center_mm": [
+            11.5,
+            11.5
+          ],
+          "corners_mm": [
+            [
+              5.75,
+              5.75
+            ],
+            [
+              17.25,
+              5.75
+            ],
+            [
+              17.25,
+              17.25
+            ],
+            [
+              5.75,
+              17.25
+            ]
+          ]
+        },
+        "TR": {
+          "id": 173,
+          "center_mm": [
+            285.5,
+            11.5
+          ],
+          "corners_mm": [
+            [
+              279.75,
+              5.75
+            ],
+            [
+              291.25,
+              5.75
+            ],
+            [
+              291.25,
+              17.25
+            ],
+            [
+              279.75,
+              17.25
+            ]
+          ]
+        },
+        "BR": {
+          "id": 174,
+          "center_mm": [
+            285.5,
+            198.5
+          ],
+          "corners_mm": [
+            [
+              279.75,
+              192.75
+            ],
+            [
+              291.25,
+              192.75
+            ],
+            [
+              291.25,
+              204.25
+            ],
+            [
+              279.75,
+              204.25
+            ]
+          ]
+        },
+        "BL": {
+          "id": 175,
           "center_mm": [
             11.5,
             198.5
@@ -2969,12 +2741,133 @@
         {
           "clip_id": "7be0c02c6fa7",
           "slot_num": 1,
-          "x_mm": 85.275,
-          "y_mm": 30.146,
-          "w_mm": 120.89,
-          "h_mm": 67.999,
+          "x_mm": 164.927,
+          "y_mm": 97.054,
+          "w_mm": 128.067,
+          "h_mm": 72.038,
           "ar_video_url": "clips/7be0c02c6fa7.mp4",
           "full_page_url": "v/7be0c02c6fa7.html",
+          "is_360": false,
+          "youtube_url": "",
+          "caption": "Every turn brought open sky."
+        }
+      ]
+    },
+    "44": {
+      "page_num": 44,
+      "printo_jpeg": "output/layflat_printo_upload/43_page.jpg",
+      "markers": {
+        "TL": {
+          "id": 176,
+          "center_mm": [
+            11.5,
+            11.5
+          ],
+          "corners_mm": [
+            [
+              5.75,
+              5.75
+            ],
+            [
+              17.25,
+              5.75
+            ],
+            [
+              17.25,
+              17.25
+            ],
+            [
+              5.75,
+              17.25
+            ]
+          ]
+        },
+        "TR": {
+          "id": 177,
+          "center_mm": [
+            285.5,
+            11.5
+          ],
+          "corners_mm": [
+            [
+              279.75,
+              5.75
+            ],
+            [
+              291.25,
+              5.75
+            ],
+            [
+              291.25,
+              17.25
+            ],
+            [
+              279.75,
+              17.25
+            ]
+          ]
+        },
+        "BR": {
+          "id": 178,
+          "center_mm": [
+            285.5,
+            198.5
+          ],
+          "corners_mm": [
+            [
+              279.75,
+              192.75
+            ],
+            [
+              291.25,
+              192.75
+            ],
+            [
+              291.25,
+              204.25
+            ],
+            [
+              279.75,
+              204.25
+            ]
+          ]
+        },
+        "BL": {
+          "id": 179,
+          "center_mm": [
+            11.5,
+            198.5
+          ],
+          "corners_mm": [
+            [
+              5.75,
+              192.75
+            ],
+            [
+              17.25,
+              192.75
+            ],
+            [
+              17.25,
+              204.25
+            ],
+            [
+              5.75,
+              204.25
+            ]
+          ]
+        }
+      },
+      "tiles": [
+        {
+          "clip_id": "5edb2c1fe67a",
+          "slot_num": 1,
+          "x_mm": 4.006,
+          "y_mm": 21.126,
+          "w_mm": 124.247,
+          "h_mm": 69.888,
+          "ar_video_url": "clips/5edb2c1fe67a.mp4",
+          "full_page_url": "v/5edb2c1fe67a.html",
           "is_360": false,
           "youtube_url": "",
           "caption": "Every turn brought open sky."
