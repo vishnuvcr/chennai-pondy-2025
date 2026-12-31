@@ -166,7 +166,7 @@
     (() => {
       const IS_DEBUG = new URLSearchParams(window.location.search).get('debug') === '1';
       const IS_ANDROID = /Android/i.test(navigator.userAgent);
-      const PROC_WIDTH = 720;
+      const PROC_WIDTH = 640;
       const HOLD_MS = 350;
       const SWITCH_FRAMES = 2;
       const MAX_REPROJ_PX = 12.0;
@@ -663,7 +663,7 @@
               }
 
               if (IS_DEBUG) {
-                dbgStats.textContent = `p.${activePageNum} | markers=${group.length}/4 | err=${fit.meanErr.toFixed(1)}px | slot=${activeSlotNum}`;
+                dbgStats.textContent = `p.${activePageNum} | ${cam.videoWidth}x${cam.videoHeight} | m=${group.length}/4 | err=${fit.meanErr.toFixed(1)}px | slot=${activeSlotNum}`;
               }
             }
           }
@@ -748,17 +748,38 @@
             layouts = await r.json();
             buildMarkerIndex();
           }
-          const stream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } },
-            audio: false,
-          });
+          let stream;
+          try {
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: {
+                facingMode: { ideal: 'environment' },
+                width: { ideal: 1920, min: 1280 },
+                height: { ideal: 1080, min: 720 },
+                frameRate: { ideal: 30 },
+              },
+              audio: false,
+            });
+          } catch (_) {
+            stream = await navigator.mediaDevices.getUserMedia({
+              video: {
+                facingMode: { ideal: 'environment' },
+                width: { ideal: 1280 },
+                height: { ideal: 720 },
+              },
+              audio: false,
+            });
+          }
           cam.srcObject = stream;
           await cam.play();
           const track = stream.getVideoTracks()[0];
           if (track && track.getCapabilities) {
             const caps = track.getCapabilities();
-            if (caps.focusMode && caps.focusMode.includes('continuous')) {
-              track.applyConstraints({ advanced: [{ focusMode: 'continuous' }] }).catch(() => {});
+            const adv = {};
+            if (caps.focusMode && caps.focusMode.includes('continuous')) adv.focusMode = 'continuous';
+            if (caps.exposureMode && caps.exposureMode.includes('continuous')) adv.exposureMode = 'continuous';
+            if (caps.whiteBalanceMode && caps.whiteBalanceMode.includes('continuous')) adv.whiteBalanceMode = 'continuous';
+            if (Object.keys(adv).length > 0) {
+              track.applyConstraints({ advanced: [adv] }).catch(() => {});
             }
           }
           startOverlay.style.display = 'none';
