@@ -166,10 +166,12 @@
     (() => {
       const IS_DEBUG = new URLSearchParams(window.location.search).get('debug') === '1';
       const IS_ANDROID = /Android/i.test(navigator.userAgent);
-      const PROC_WIDTH = 640;
-      const HOLD_MS = 350;
+      const PROC_LONG_EDGE = 960;
+      const HOLD_MS = 750;
       const SWITCH_FRAMES = 2;
-      const MAX_REPROJ_PX = 12.0;
+      const MAX_REPROJ_PX = 8.0;
+      const MAX_SINGLE_MARKER_SHIFT_PX = 40.0;
+      const MAX_CENTER_JUMP_PX = 120.0;
 
       const cam = document.getElementById('cam');
       const arVideo = document.getElementById('ar-video');
@@ -204,6 +206,13 @@
       let pendingPageNum = null;
       let pendingFrames = 0;
       let lastSeenTs = 0;
+      let lastH = null;
+      let lastValidQuad = null;
+      let lastValidEdges = null;
+      let lastValidCenter = null;
+      let lastMarkerCenters = new Map(); // marker_id -> {x, y}
+      let hasLockedQuad = false;
+      let videoDecoded = false;
       let smoothQuad = null; // [{x,y}, {x,y}, {x,y}, {x,y}]
       let smoothTs = 0;
       let isMuted = true;
@@ -413,14 +422,80 @@
         }
       }
 
+      function isConvexQuad(q) {
+        if (!q || q.length !== 4 || !q.every(Boolean)) return false;
+        let sign = 0;
+        for (let i = 0; i < 4; i++) {
+          const a = q[i], b = q[(i + 1) % 4], c = q[(i + 2) % 4];
+          const cross = (b.x - a.x) * (c.y - b.y) - (b.y - a.y) * (c.x - b.x);
+          if (Math.abs(cross) < 1e-4) return false;
+          const s = cross > 0 ? 1 : -1;
+          if (sign === 0) sign = s;
+          else if (sign !== s) return false;
+        }
+        return true;
+      }
+
+      function quadEdges(q) {
+        return [0, 1, 2, 3].map((i) => Math.hypot(q[(i + 1) % 4].x - q[i].x, q[(i + 1) % 4].y - q[i].y));
+      }
+
+      function quadCenter(q) {
+        return {
+          x: (q[0].x + q[1].x + q[2].x + q[3].x) / 4,
+          y: (q[0].y + q[1].y + q[2].y + q[3].y) / 4,
+        };
+      }
+
+      function tileCornersMm(tile, expandFactor = 1.015) {
+        const base = (tile.corners_mm && tile.corners_mm.length === 4)
+          ? tile.corners_mm
+          : [
+              [tile.x_mm, tile.y_mm],
+              [tile.x_mm + tile.w_mm, tile.y_mm],
+              [tile.x_mm + tile.w_mm, tile.y_mm + tile.h_mm],
+              [tile.x_mm, tile.y_mm + tile.h_mm],
+            ];
+        if (expandFactor === 1.0) return base;
+        const cx = base.reduce((a, p) => a + p[0], 0) / 4;
+        const cy = base.reduce((a, p) => a + p[1], 0) / 4;
+        return base.map(([x, y]) => [cx + (x - cx) * expandFactor, cy + (y - cy) * expandFactor]);
+      }
+
+      function isQuadSane(q) {
+        if (!isConvexQuad(q)) return false;
+        const edges = quadEdges(q);
+        if (edges.some((e) => !Number.isFinite(e) || e < 18 || e > 3200)) return false;
+        if (lastValidEdges) {
+          for (let i = 0; i < 4; i++) {
+            const ratio = edges[i] / Math.max(1e-3, lastValidEdges[i]);
+            if (ratio > 1.6 || ratio < 0.55) return false;
+          }
+        }
+        if (lastValidCenter) {
+          const c = quadCenter(q);
+          if (Math.hypot(c.x - lastValidCenter.x, c.y - lastValidCenter.y) > MAX_CENTER_JUMP_PX) return false;
+        }
+        return true;
+      }
+
+      function updateVideoVisibility() {
+        if (activePageNum !== null && hasLockedQuad && videoDecoded) {
+          spinner.classList.remove('show');
+          arVideo.classList.add('visible');
+        } else {
+          arVideo.classList.remove('visible');
+        }
+      }
+
       function revealVideoWhenReady() {
         if (rvfcHandle && typeof arVideo.cancelVideoFrameCallback === 'function') {
           arVideo.cancelVideoFrameCallback(rvfcHandle);
           rvfcHandle = null;
         }
         const reveal = () => {
-          spinner.classList.remove('show');
-          if (activePageNum !== null) arVideo.classList.add('visible');
+          videoDecoded = true;
+          updateVideoVisibility();
         };
         if (arVideo.readyState >= 3 && !arVideo.paused) reveal();
         else if (typeof arVideo.requestVideoFrameCallback === 'function') {
@@ -434,9 +509,19 @@
         const pageObj = layouts && layouts.pages[String(pnum)];
         if (!pageObj) return;
         const tile = pageObj.tiles.find((t) => t.slot_num === slotNum) || pageObj.tiles[0];
+        const pageChanged = (activePageNum !== pnum);
         activePageNum = pnum;
         activeSlotNum = tile.slot_num;
+        if (pageChanged) {
+          lastH = null;
+          lastMarkerCenters.clear();
+          hasLockedQuad = false;
+        }
+        lastValidQuad = null;
+        lastValidEdges = null;
+        lastValidCenter = null;
         smoothQuad = null;
+        videoDecoded = false;
 
         // Size native <video> element in exact proportional CSS px before matrix3d
         const baseW = 480;
@@ -454,6 +539,8 @@
           arVideo.pause();
           arVideo.setAttribute('src', playUrl);
           arVideo.load();
+        } else if (arVideo.readyState >= 3) {
+          videoDecoded = true;
         }
         if (unmute) {
           isMuted = false;
@@ -531,8 +618,10 @@
         if (!vw || !vh || cam.readyState < 2) return;
 
         const sw = window.innerWidth, sh = window.innerHeight;
-        const pw = PROC_WIDTH;
-        const ph = Math.max(180, Math.round(PROC_WIDTH * (vh / vw)));
+        // Scale long edge to 960px (keeps portrait & landscape phones crisp!)
+        const pScale = PROC_LONG_EDGE / Math.max(vw, vh);
+        const pw = Math.max(240, Math.round(vw * pScale));
+        const ph = Math.max(240, Math.round(vh * pScale));
         if (procCanvas.width !== pw || procCanvas.height !== ph) {
           procCanvas.width = pw; procCanvas.height = ph;
         }
@@ -579,27 +668,28 @@
         }
 
         if (bestPage !== null) {
-          // Require 2 consecutive frames before switching pages
+          const group = byPage.get(bestPage);
+          // Only switch/lock onto a new page when >= 2 markers agree for 2 consecutive frames
           if (bestPage !== activePageNum) {
-            if (pendingPageNum === bestPage) pendingFrames++;
-            else { pendingPageNum = bestPage; pendingFrames = 1; }
-            if (pendingFrames >= SWITCH_FRAMES) {
-              clearBadges();
-              selectSlot(bestPage, 1, false);
+            if (group.length >= 2) {
+              if (pendingPageNum === bestPage) pendingFrames++;
+              else { pendingPageNum = bestPage; pendingFrames = 1; }
+              if (pendingFrames >= SWITCH_FRAMES) {
+                clearBadges();
+                selectSlot(bestPage, 1, false);
+              }
             }
           } else {
             pendingPageNum = null; pendingFrames = 0;
           }
 
           if (activePageNum === bestPage) {
-            const group = byPage.get(bestPage);
-            const srcPts = [], dstPts = [];
-            for (const g of group) {
-              for (let c = 0; c < 4; c++) {
-                srcPts.push(g.info.cornersMm[c]);
-                dstPts.push(toScreen(g.marker.corners[c].x, g.marker.corners[c].y));
-              }
-              if (dctx) {
+            const pageObj = layouts.pages[String(activePageNum)];
+            const activeTile = pageObj.tiles.find((t) => t.slot_num === activeSlotNum) || pageObj.tiles[0];
+            const tileMm = tileCornersMm(activeTile, 1.015);
+
+            if (dctx) {
+              for (const g of group) {
                 dctx.strokeStyle = '#00ff66'; dctx.lineWidth = 3;
                 dctx.beginPath();
                 g.marker.corners.forEach((pt, idx) => {
@@ -610,37 +700,95 @@
               }
             }
 
-            const fit = fitHomographyRobust(srcPts, dstPts);
-            if (fit) {
-              lastSeenTs = now;
-              const pageObj = layouts.pages[String(activePageNum)];
-              const activeTile = pageObj.tiles.find((t) => t.slot_num === activeSlotNum) || pageObj.tiles[0];
-              // 1.015x subtle overscan so sub-millimeter edges never peek underneath
-              const padX = activeTile.w_mm * 0.0075;
-              const padY = activeTile.h_mm * 0.0075;
-              const qRaw = [
-                projectPt(fit.H, activeTile.x_mm - padX, activeTile.y_mm - padY),
-                projectPt(fit.H, activeTile.x_mm + activeTile.w_mm + padX, activeTile.y_mm - padY),
-                projectPt(fit.H, activeTile.x_mm + activeTile.w_mm + padX, activeTile.y_mm + activeTile.h_mm + padY),
-                projectPt(fit.H, activeTile.x_mm - padX, activeTile.y_mm + activeTile.h_mm + padY),
-              ];
-              if (qRaw.every(Boolean)) {
-                const q = applySmoothing(qRaw, now);
-                const bw = Number(arVideo.dataset.bw || 480);
-                const bh = Number(arVideo.dataset.bh || 320);
-                const mat = quadToMatrix3d(bw, bh, q);
-                if (mat) arVideo.style.transform = mat;
-              }
+            let activeH = null;
+            let qCandidate = null;
+            let modeLabel = '';
+            let errLabel = '-';
 
-              // Update upright ▶ N tap badges on non-playing slots + ?debug=1 yellow boxes
+            if (group.length >= 2) {
+              // Full 3x3 Normalized DLT solve ONLY with >= 2 distinct markers (>= 8 corner pts)
+              const srcPts = [], dstPts = [];
+              for (const g of group) {
+                for (let c = 0; c < 4; c++) {
+                  srcPts.push(g.info.cornersMm[c]);
+                  dstPts.push(toScreen(g.marker.corners[c].x, g.marker.corners[c].y));
+                }
+              }
+              const fit = fitHomographyRobust(srcPts, dstPts);
+              if (fit && fit.meanErr <= MAX_REPROJ_PX) {
+                const qProj = tileMm.map(([x, y]) => projectPt(fit.H, x, y));
+                if (isQuadSane(qProj)) {
+                  activeH = fit.H;
+                  qCandidate = qProj;
+                  lastH = fit.H;
+                  lastValidQuad = qProj;
+                  lastValidEdges = quadEdges(qProj);
+                  lastValidCenter = quadCenter(qProj);
+                  lastSeenTs = now;
+                  hasLockedQuad = true;
+                  lastMarkerCenters.clear();
+                  for (const g of group) {
+                    const cs = g.marker.corners.map((pt) => toScreen(pt.x, pt.y));
+                    lastMarkerCenters.set(g.marker.id, {
+                      x: cs.reduce((a, p) => a + p[0], 0) / 4,
+                      y: cs.reduce((a, p) => a + p[1], 0) / 4,
+                    });
+                  }
+                  modeLabel = 'DLT';
+                  errLabel = `${fit.meanErr.toFixed(1)}px`;
+                }
+              }
+            } else if (group.length === 1 && lastH && lastValidQuad) {
+              // NEVER run unconstrained 8-DOF DLT from 1 marker! Gentle capped 2D translation only.
+              const g = group[0];
+              const prevC = lastMarkerCenters.get(g.marker.id);
+              const cs = g.marker.corners.map((pt) => toScreen(pt.x, pt.y));
+              const curC = {
+                x: cs.reduce((a, p) => a + p[0], 0) / 4,
+                y: cs.reduce((a, p) => a + p[1], 0) / 4,
+              };
+              if (prevC) {
+                let dx = curC.x - prevC.x;
+                let dy = curC.y - prevC.y;
+                const dLen = Math.hypot(dx, dy);
+                if (dLen > MAX_SINGLE_MARKER_SHIFT_PX) {
+                  dx = (dx / dLen) * MAX_SINGLE_MARKER_SHIFT_PX;
+                  dy = (dy / dLen) * MAX_SINGLE_MARKER_SHIFT_PX;
+                }
+                const shifted = lastValidQuad.map((p) => ({ x: p.x + dx, y: p.y + dy }));
+                if (isConvexQuad(shifted)) {
+                  qCandidate = shifted;
+                  lastValidQuad = shifted;
+                  lastValidCenter = quadCenter(shifted);
+                  lastMarkerCenters.set(g.marker.id, { x: prevC.x + dx, y: prevC.y + dy });
+                  lastSeenTs = now;
+                  activeH = lastH;
+                  modeLabel = '1M-shift';
+                }
+              } else {
+                // Hold last valid quad cleanly until 2+ markers return
+                qCandidate = lastValidQuad;
+                lastMarkerCenters.set(g.marker.id, curC);
+                lastSeenTs = now;
+                activeH = lastH;
+                modeLabel = '1M-hold';
+              }
+            }
+
+            if (qCandidate) {
+              const q = applySmoothing(qCandidate, now);
+              const bw = Number(arVideo.dataset.bw || 480);
+              const bh = Number(arVideo.dataset.bh || 320);
+              const mat = quadToMatrix3d(bw, bh, q);
+              if (mat) arVideo.style.transform = mat;
+              updateVideoVisibility();
+            }
+
+            if (activeH) {
               const activeSlots = new Set();
               for (const t of pageObj.tiles) {
-                const cs = [
-                  projectPt(fit.H, t.x_mm, t.y_mm),
-                  projectPt(fit.H, t.x_mm + t.w_mm, t.y_mm),
-                  projectPt(fit.H, t.x_mm + t.w_mm, t.y_mm + t.h_mm),
-                  projectPt(fit.H, t.x_mm, t.y_mm + t.h_mm),
-                ];
+                const csMm = tileCornersMm(t, 1.0);
+                const cs = csMm.map(([x, y]) => projectPt(activeH, x, y));
                 if (dctx && cs.every(Boolean)) {
                   dctx.strokeStyle = '#ffdd00'; dctx.lineWidth = 2;
                   dctx.beginPath();
@@ -650,21 +798,22 @@
                 }
                 if (t.slot_num !== activeSlotNum && cs.every(Boolean)) {
                   activeSlots.add(t.slot_num);
-                  const ctr = projectPt(fit.H, t.x_mm + t.w_mm / 2, t.y_mm + t.h_mm / 2);
-                  if (ctr) {
-                    const el = ensureBadge(t);
-                    el.style.left = `${ctr.x}px`;
-                    el.style.top = `${ctr.y}px`;
-                  }
+                  const ctr = {
+                    x: cs.reduce((a, p) => a + p.x, 0) / 4,
+                    y: cs.reduce((a, p) => a + p.y, 0) / 4,
+                  };
+                  const el = ensureBadge(t);
+                  el.style.left = `${ctr.x}px`;
+                  el.style.top = `${ctr.y}px`;
                 }
               }
               for (const [sn, el] of badgeEls.entries()) {
                 if (!activeSlots.has(sn)) { el.remove(); badgeEls.delete(sn); }
               }
+            }
 
-              if (IS_DEBUG) {
-                dbgStats.textContent = `p.${activePageNum} | ${cam.videoWidth}x${cam.videoHeight} | m=${group.length}/4 | err=${fit.meanErr.toFixed(1)}px | slot=${activeSlotNum}`;
-              }
+            if (IS_DEBUG) {
+              dbgStats.textContent = `p.${activePageNum} | ${cam.videoWidth}x${cam.videoHeight} | m=${group.length}/4 ${modeLabel} | err=${errLabel} | s=${activeSlotNum}`;
             }
           }
         } else if (activePageNum !== null && now - lastSeenTs > HOLD_MS) {
@@ -674,6 +823,13 @@
           clearBadges();
           bottomBar.classList.remove('show');
           activePageNum = null;
+          lastH = null;
+          lastValidQuad = null;
+          lastValidEdges = null;
+          lastValidCenter = null;
+          hasLockedQuad = false;
+          videoDecoded = false;
+          lastMarkerCenters.clear();
           smoothQuad = null;
           pagePill.textContent = 'Scanning...';
           if (IS_DEBUG) dbgStats.textContent = 'No markers';
@@ -688,15 +844,22 @@
           buildMarkerIndex();
           return Object.keys(layouts.pages).length;
         },
-        detectFromImageUrl: async (url) => {
+        detectFromImageUrl: async (url, rotateDeg = 0) => {
           const img = new Image();
           img.crossOrigin = 'anonymous';
           await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = url; });
-          const pw = 1280;
-          const ph = Math.round(pw * (img.naturalHeight / img.naturalWidth));
-          procCanvas.width = pw; procCanvas.height = ph;
-          procCtx.drawImage(img, 0, 0, pw, ph);
-          const markers = detector.detect(procCtx.getImageData(0, 0, pw, ph));
+          const pScale = PROC_LONG_EDGE / Math.max(img.naturalWidth, img.naturalHeight);
+          const rw = Math.round(img.naturalWidth * pScale);
+          const rh = Math.round(img.naturalHeight * pScale);
+          const rot90 = (rotateDeg === 90 || rotateDeg === 270);
+          procCanvas.width = rot90 ? rh : rw;
+          procCanvas.height = rot90 ? rw : rh;
+          procCtx.save();
+          procCtx.translate(procCanvas.width / 2, procCanvas.height / 2);
+          procCtx.rotate((rotateDeg * Math.PI) / 180);
+          procCtx.drawImage(img, -rw / 2, -rh / 2, rw, rh);
+          procCtx.restore();
+          const markers = detector.detect(procCtx.getImageData(0, 0, procCanvas.width, procCanvas.height));
           const bestById = new Map();
           for (const m of markers) {
             const info = validMarkerMap.get(m.id);
